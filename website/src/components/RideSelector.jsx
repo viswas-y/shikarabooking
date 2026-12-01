@@ -75,7 +75,7 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
   return (
     <section 
       id="rides" 
-      className="pt-6 sm:pt-8 md:pt-10 pb-2 sm:pb-4 px-3 sm:px-6 lg:px-8 max-w-[1360px] mx-auto scroll-mt-20 select-none overflow-hidden"
+      className="pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 px-3 sm:px-6 lg:px-8 max-w-[1360px] mx-auto scroll-mt-20 select-none overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >

@@ -250,7 +250,7 @@ export default function Gallery({ gallery }) {
   return (
     <section 
       id="gallery" 
-      className="relative w-full pt-2 sm:pt-4 pb-8 sm:pb-12 bg-[#fcfbf8] scroll-mt-20 overflow-x-clip select-none"
+      className="relative w-full pt-6 sm:pt-10 pb-10 sm:pb-14 bg-[#fcfbf8] scroll-mt-20 overflow-x-clip select-none"
       onMouseEnter={pauseAutoPlay}
       onMouseLeave={scheduleResume}
       aria-roledescription="carousel"

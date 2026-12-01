@@ -1,6 +1,7 @@
 import React from 'react';
 import { Check, ShieldCheck, HeartHandshake, AlertCircle } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
+import SectionHeader from './SectionHeader';
 
 export default function WhatIsIncluded() {
   return (
@@ -10,17 +11,12 @@ export default function WhatIsIncluded() {
       <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-card border border-slate-200/90">
 
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-          <div className="inline-block px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200/80 text-[11px] font-bold tracking-[0.2em] text-slate-500 uppercase mb-4">
-            TRANSPARENT PRICING & INCLUSIONS
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight font-sans">
-            What is Included in Every Booking
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-2 max-w-xl mx-auto">
-            Everything you need for a comfortable, safe, and memorable backwaters journey is included in your boat fare.
-          </p>
-        </div>
+        <SectionHeader
+          eyebrow="TRANSPARENT PRICING & INCLUSIONS"
+          title="What is Included in Every Booking"
+          subtitle="Everything you need for a comfortable, safe, and memorable backwaters journey is included in your boat fare."
+          className="mb-6 sm:mb-8"
+        />
 
         {/* 6 Inclusions Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -30,7 +26,7 @@ export default function WhatIsIncluded() {
                 <Check className="w-4 h-4 stroke-[3]" />
               </div>
               <div>
-                <h3 className="font-bold text-sm text-slate-900 font-sans">
+                <h3 className="font-bold text-base text-[#004730] font-serif">
                   {item.title}
                 </h3>
                 <p className="text-xs text-slate-600 mt-1 leading-relaxed">

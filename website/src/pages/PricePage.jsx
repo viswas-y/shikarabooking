@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowLeft, Check, Phone, ShieldCheck, Sparkles, AlertCircle } from 'lucide-react';
+import { ArrowLeft, Check, Phone, ShieldCheck, AlertCircle } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
+import SectionHeader from '../components/SectionHeader';
 
 export default function PricePage({ onNavigate }) {
   const whatsappUrl = `https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
@@ -21,21 +22,23 @@ export default function PricePage({ onNavigate }) {
       </button>
 
       {/* Page Title & H1 */}
-      <div className="mb-10">
-        <div className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
-          100% TRANSPARENT BOAT RATES
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-bold font-sans text-slate-900 tracking-tight leading-tight">
-          Shikara Ride Prices in Alleppey, Kerala
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-          Our prices are strictly <strong>per boat</strong>, not per person. A private Shikara comes with an experienced captain, full fuel, and life jackets for up to 6 guests included.
-        </p>
-      </div>
+      <SectionHeader
+        align="left"
+        as="h1"
+        eyebrow="100% TRANSPARENT BOAT RATES"
+        title="Shikara Ride Prices in Alleppey, Kerala"
+        subtitle={
+          <>
+            Our prices are strictly <strong>per boat</strong>, not per person. A private Shikara comes with an experienced captain, full fuel, and life jackets for up to 6 guests included.
+          </>
+        }
+        headingClassName="text-3xl sm:text-5xl lg:text-5xl"
+        className="mb-10"
+      />
 
       {/* Main Pricing Table (Per Boat) */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/90 mb-10">
-        <h2 className="text-xl font-bold font-sans text-slate-900 mb-4">
+        <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#004730] mb-4">
           1. Rates per Private Shikara Boat
         </h2>
         
@@ -84,7 +87,7 @@ export default function PricePage({ onNavigate }) {
 
       {/* Per-Person Split Table */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/90 mb-10">
-        <h2 className="text-xl font-bold font-sans text-slate-900 mb-4">
+        <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#004730] mb-4">
           2. Per-Person Split Cost Examples
         </h2>
         <p className="text-xs text-slate-500 mb-5">
@@ -118,7 +121,7 @@ export default function PricePage({ onNavigate }) {
 
       {/* Payment & Advance Terms */}
       <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-3xl p-6 sm:p-8 mb-10 text-emerald-950">
-        <h2 className="text-xl font-bold font-sans text-emerald-900 mb-3 flex items-center gap-2">
+        <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#004730] mb-3 flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-emerald-700" />
           <span>Advance & Payment Policy</span>
         </h2>
@@ -140,7 +143,7 @@ export default function PricePage({ onNavigate }) {
 
       {/* Call to Action */}
       <div className="text-center bg-white rounded-3xl p-8 border border-slate-200 shadow-card">
-        <h3 className="text-2xl font-bold font-sans text-slate-900 mb-2">
+        <h3 className="text-2xl font-bold font-serif text-[#004730] mb-2">
           Ready to Book Your Private Shikara?
         </h3>
         <p className="text-xs sm:text-sm text-slate-500 mb-6 max-w-md mx-auto">

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, MapPin, Check, ArrowRight } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
+import SectionHeader from '../components/SectionHeader';
 
 export default function RoutePage({ onNavigate }) {
   return (
@@ -17,26 +18,24 @@ export default function RoutePage({ onNavigate }) {
       </button>
 
       {/* Header */}
-      <div className="mb-10">
-        <div className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
-          CANAL NAVIGATION GUIDE
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-bold font-sans text-slate-900 tracking-tight leading-tight">
-          Alleppey Shikara Routes &amp; Canal Map
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-          All our rides depart from Jetty No. 4, Punnamada. All rides share the same classic starting route, and each extra hour ventures deeper into secluded waterways.
-        </p>
-      </div>
+      <SectionHeader
+        align="left"
+        as="h1"
+        eyebrow="CANAL NAVIGATION GUIDE"
+        title="Alleppey Shikara Routes & Canal Map"
+        subtitle="All our rides depart from Jetty No. 4, Punnamada. All rides share the same classic starting route, and each extra hour ventures deeper into secluded waterways."
+        headingClassName="text-3xl sm:text-5xl lg:text-5xl"
+        className="mb-10"
+      />
 
       {/* Master 13 Stops Overview Box */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/90 mb-10">
         <div className="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
           <div>
-            <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider block">
+            <span className="text-[11px] font-semibold text-[#004730] uppercase tracking-[0.2em] block">
               CANAL ITINERARY
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold font-sans text-slate-900 mt-0.5">
+            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#004730] mt-0.5">
               Route
             </h2>
           </div>

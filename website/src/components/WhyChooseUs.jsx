@@ -1,6 +1,7 @@
 import React from 'react';
 import { UserCheck, Lock, Compass } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
+import SectionHeader from './SectionHeader';
 
 export default function WhyChooseUs() {
   const icons = [UserCheck, Lock, Compass];
@@ -9,17 +10,16 @@ export default function WhyChooseUs() {
     <section id="why-us" className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto scroll-mt-20">
 
       {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-        <div className="inline-block px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200/80 text-[11px] font-bold tracking-[0.2em] text-slate-500 uppercase mb-4">
-          THE BOOKSHIKARA PROMISE
-        </div>
-        <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight font-sans leading-tight">
-          Why Choose Our <span className="font-serif italic font-normal text-slate-800">Private Shikara?</span>
-        </h2>
-        <p className="text-sm sm:text-base text-slate-600 font-normal mt-3 max-w-2xl mx-auto leading-relaxed">
-          Three fundamental reasons why travelers choose us over crowded tour boats and commercial houseboats.
-        </p>
-      </div>
+      <SectionHeader
+        eyebrow="THE BOOKSHIKARA PROMISE"
+        title={
+          <>
+            Why Choose Our <span className="italic font-normal text-[#16A34A]">Private Shikara?</span>
+          </>
+        }
+        subtitle="Three fundamental reasons why travelers choose us over crowded tour boats and commercial houseboats."
+        className="mb-6 sm:mb-8"
+      />
 
       {/* 3 Pillars Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -37,7 +37,7 @@ export default function WhyChooseUs() {
                 <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider block mb-1">
                   {pillar.subtitle}
                 </span>
-                <h3 className="text-xl font-bold text-slate-900 font-sans tracking-tight mb-3">
+                <h3 className="text-xl font-bold text-[#004730] font-serif tracking-tight mb-3">
                   {pillar.title}
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed font-normal">

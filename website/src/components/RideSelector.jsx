@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Star, ArrowUpRight } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
+import SectionHeader from './SectionHeader';
 
 export default function RideSelector({ onSelectDuration, onNavigate }) {
   const rides = shikaraConfig.rides || [];
@@ -80,17 +81,12 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
     >
       
       {/* Short & Clean Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-        <div className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10px] sm:text-[11px] font-bold tracking-[0.2em] text-[#163b2f] uppercase mb-2">
-          CRUISE DURATION
-        </div>
-        <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans leading-tight">
-          Choose Your Cruise
-        </h2>
-        <p className="text-xs sm:text-sm text-slate-500 font-normal mt-1.5 max-w-md mx-auto leading-relaxed">
-          Private Shikara rides from 2 to 4 hours. Tap any card to explore full route stops &amp; booking.
-        </p>
-      </div>
+      <SectionHeader
+        eyebrow="CRUISE DURATION"
+        title="Choose Your Cruise"
+        subtitle="Private Shikara rides from 2 to 4 hours. Tap any card to explore full route stops & booking."
+        className="mb-6 sm:mb-8"
+      />
 
       {/* Quick Duration Tabs Row */}
       <div className="flex items-center justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-8 overflow-x-auto no-scrollbar py-1 px-2">

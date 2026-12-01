@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, DollarSign, Clock, Sun, Map, Navigation, Split } from 'lucide-react';
+import SectionHeader from './SectionHeader';
 
 export default function RelatedPagesSection({ onNavigate }) {
   const pages = [
@@ -51,17 +52,12 @@ export default function RelatedPagesSection({ onNavigate }) {
     <section id="related-pages" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto scroll-mt-20">
 
       {/* Section Header */}
-      <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <div className="inline-block px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200/80 text-[11px] font-bold tracking-[0.2em] text-slate-500 uppercase mb-4">
-          EXPLORE RELATED TOPICS
-        </div>
-        <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight font-sans leading-tight">
-          Helpful Alleppey Backwaters Guides
-        </h2>
-        <p className="text-sm sm:text-base text-slate-600 font-normal mt-3 max-w-xl mx-auto leading-relaxed">
-          Read our in-depth guides on pricing, sunrise vs sunset slots, day trips from Kochi, and detailed canal maps.
-        </p>
-      </div>
+      <SectionHeader
+        eyebrow="EXPLORE RELATED TOPICS"
+        title="Helpful Alleppey Backwaters Guides"
+        subtitle="Read our in-depth guides on pricing, sunrise vs sunset slots, day trips from Kochi, and detailed canal maps."
+        className="mb-12 sm:mb-16 max-w-3xl"
+      />
 
       {/* 6 Related Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -77,7 +73,7 @@ export default function RelatedPagesSection({ onNavigate }) {
                 <div className={`w-11 h-11 rounded-2xl ${p.color} flex items-center justify-center mb-5 transition-transform group-hover:scale-105`}>
                   <IconComponent className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-lg text-slate-900 font-sans tracking-tight mb-2 group-hover:text-[#163b2f] transition-colors flex items-center justify-between">
+                <h3 className="font-bold text-lg text-[#004730] font-serif tracking-tight mb-2 group-hover:text-emerald-700 transition-colors flex items-center justify-between">
                   <span>{p.title}</span>
                   <span className="text-slate-400 group-hover:text-[#163b2f] group-hover:translate-x-1 transition-all">
                     →

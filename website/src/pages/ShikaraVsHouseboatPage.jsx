@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, Check, X, ArrowRight, ShieldCheck, Ship, Anchor } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
+import SectionHeader from '../components/SectionHeader';
 
 export default function ShikaraVsHouseboatPage({ onNavigate }) {
   const whatsappUrl = `https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
@@ -21,17 +22,15 @@ export default function ShikaraVsHouseboatPage({ onNavigate }) {
       </button>
 
       {/* Header */}
-      <div className="mb-10">
-        <div className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
-          HONEST COMPARISON
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-bold font-sans text-slate-900 tracking-tight leading-tight">
-          Shikara vs Houseboat in Alleppey
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-          Wondering whether to hire a private Shikara boat or a Houseboat for your daytime backwaters cruise? Here is a factual, side-by-side comparison to help you choose wisely.
-        </p>
-      </div>
+      <SectionHeader
+        align="left"
+        as="h1"
+        eyebrow="HONEST COMPARISON"
+        title="Shikara vs Houseboat in Alleppey"
+        subtitle="Wondering whether to hire a private Shikara boat or a Houseboat for your daytime backwaters cruise? Here is a factual, side-by-side comparison to help you choose wisely."
+        headingClassName="text-3xl sm:text-5xl lg:text-5xl"
+        className="mb-10"
+      />
 
       {/* Comparison Table */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/90 mb-10 overflow-hidden">
@@ -101,7 +100,7 @@ export default function ShikaraVsHouseboatPage({ onNavigate }) {
 
       {/* Summary Advice */}
       <div className="bg-slate-50 border border-slate-200 rounded-3xl p-7 sm:p-9 mb-10 text-slate-700">
-        <h2 className="text-xl font-bold font-sans text-slate-900 mb-3">
+        <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#004730] mb-3">
           Our Recommendation:
         </h2>
         <p className="text-xs sm:text-sm leading-relaxed mb-3">

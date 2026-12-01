@@ -243,7 +243,7 @@ export default function RideDetailPage({ initialDuration = 3, onNavigate }) {
         </div>
 
         {/* Main Title */}
-        <h1 className="text-2xl sm:text-4xl font-bold font-sans text-slate-900 tracking-tight leading-tight">
+        <h1 className="text-2xl sm:text-4xl font-bold font-serif text-[#004730] tracking-tight leading-[1.15]">
           {ride.name}
         </h1>
 
@@ -483,10 +483,13 @@ export default function RideDetailPage({ initialDuration = 3, onNavigate }) {
             {/* Header: "CANAL ITINERARY" / "Route" with "13 stops" */}
             <div className="flex items-center justify-between mb-4 pb-3 sm:pb-4 border-b border-slate-100">
               <div>
-                <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-emerald-700 block">
-                  CANAL ITINERARY
-                </span>
-                <h2 className="text-xl sm:text-3xl font-bold font-sans text-slate-900 mt-0.5">
+                <div className="flex items-center gap-2.5 mb-1">
+                  <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#004730]">
+                    CANAL ITINERARY
+                  </span>
+                  <span className="h-px w-8 bg-[#004730]/30" aria-hidden="true" />
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#004730] mt-0.5">
                   Route
                 </h2>
               </div>
@@ -555,7 +558,7 @@ export default function RideDetailPage({ initialDuration = 3, onNavigate }) {
 
           {/* Boarding Point & Useful Info */}
           <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-card border border-slate-200/90">
-            <h3 className="text-lg sm:text-xl font-bold font-sans text-slate-900 mb-2.5 flex items-center gap-2">
+            <h3 className="text-lg sm:text-xl font-bold font-serif text-[#004730] mb-2.5 flex items-center gap-2">
               <MapPin className="w-5 h-5 text-emerald-700" />
               <span>Boarding Location &amp; How to Reach</span>
             </h3>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, Navigation, Car, Train, Clock, ArrowRight } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
+import SectionHeader from '../components/SectionHeader';
 
 export default function FromKochiPage({ onNavigate }) {
   const whatsappUrl = `https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
@@ -21,17 +22,15 @@ export default function FromKochiPage({ onNavigate }) {
       </button>
 
       {/* Header */}
-      <div className="mb-10">
-        <div className="inline-block px-3.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-bold uppercase tracking-wider mb-3">
-          DAY TRIP GUIDE
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-bold font-sans text-slate-900 tracking-tight leading-tight">
-          Shikara Ride from Kochi: Complete Day Trip Guide
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-          Alleppey is situated just 55 km to 85 km south of Cochin (Fort Kochi / Ernakulam). A private Shikara ride is the top-rated day excursion for travelers staying in Kochi.
-        </p>
-      </div>
+      <SectionHeader
+        align="left"
+        as="h1"
+        eyebrow="DAY TRIP GUIDE"
+        title="Shikara Ride from Kochi: Complete Day Trip Guide"
+        subtitle="Alleppey is situated just 55 km to 85 km south of Cochin (Fort Kochi / Ernakulam). A private Shikara ride is the top-rated day excursion for travelers staying in Kochi."
+        headingClassName="text-3xl sm:text-5xl lg:text-5xl"
+        className="mb-10"
+      />
 
       {/* Travel Options Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
@@ -41,7 +40,7 @@ export default function FromKochiPage({ onNavigate }) {
           <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center mb-4">
             <Car className="w-5 h-5" />
           </div>
-          <h2 className="text-lg font-bold font-sans text-slate-900 mb-2">
+          <h2 className="text-lg font-bold font-serif text-[#004730] mb-2">
             By Private Taxi / Rental Car
           </h2>
           <ul className="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -56,7 +55,7 @@ export default function FromKochiPage({ onNavigate }) {
           <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center mb-4">
             <Train className="w-5 h-5" />
           </div>
-          <h2 className="text-lg font-bold font-sans text-slate-900 mb-2">
+          <h2 className="text-lg font-bold font-serif text-[#004730] mb-2">
             By Express Train
           </h2>
           <ul className="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -70,7 +69,7 @@ export default function FromKochiPage({ onNavigate }) {
 
       {/* Recommended Day Trip Itinerary */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/90 mb-10">
-        <h2 className="text-xl font-bold font-sans text-slate-900 mb-4 flex items-center gap-2">
+        <h2 className="text-xl font-bold font-serif text-[#004730] mb-4 flex items-center gap-2">
           <Clock className="w-5 h-5 text-emerald-700" />
           <span>Recommended 1-Day Itinerary from Kochi</span>
         </h2>

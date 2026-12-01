@@ -1,22 +1,18 @@
 import React from 'react';
 import { Anchor, Compass, Eye, ShieldCheck, Sun, Trees } from 'lucide-react';
+import SectionHeader from './SectionHeader';
 
 export default function ExperienceSection() {
   return (
     <section id="experience" className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto scroll-mt-20">
 
       {/* Short & Clean Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-        <div className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10px] sm:text-[11px] font-bold tracking-[0.2em] text-[#163b2f] uppercase mb-2">
-          THE EXPERIENCE
-        </div>
-        <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans leading-tight">
-          The Shikara Experience
-        </h2>
-        <p className="text-xs sm:text-sm text-slate-500 font-normal mt-1.5 max-w-md mx-auto leading-relaxed">
-          Quiet village canals, cool lake breezes, and authentic backwater life.
-        </p>
-      </div>
+      <SectionHeader
+        eyebrow="THE EXPERIENCE"
+        title="The Shikara Experience"
+        subtitle="Quiet village canals, cool lake breezes, and authentic backwater life."
+        className="mb-6 sm:mb-8"
+      />
 
       {/* Grid: 2 Main Cards (What is a Shikara + What You Experience) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
@@ -27,7 +23,7 @@ export default function ExperienceSection() {
             <div className="w-12 h-12 rounded-2xl bg-[#163b2f]/10 text-[#163b2f] flex items-center justify-center mb-6">
               <Anchor className="w-6 h-6" />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 font-sans tracking-tight mb-4">
+            <h3 className="text-2xl font-bold text-[#004730] font-serif tracking-tight mb-4">
               What is a Traditional Shikara Boat?
             </h3>
             <div className="space-y-4 text-sm text-slate-600 leading-relaxed font-normal">
@@ -61,7 +57,7 @@ export default function ExperienceSection() {
             <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-6">
               <Eye className="w-6 h-6" />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 font-sans tracking-tight mb-4">
+            <h3 className="text-2xl font-bold text-[#004730] font-serif tracking-tight mb-4">
               What Will You See Along the Route?
             </h3>
             <ul className="space-y-3.5 text-sm text-slate-600 leading-relaxed">

@@ -1,6 +1,7 @@
 import React, { useState, useId } from 'react';
-import { Calendar, Clock, Users, ArrowRight, ShieldCheck, Sparkles, Check, Phone, Zap } from 'lucide-react';
+import { Calendar, Clock, Users, ArrowRight, ShieldCheck, Check, Phone, Zap } from 'lucide-react';
 import { shikaraConfig, calculateRidePrice } from '../config/shikaraConfig';
+import SectionHeader from './SectionHeader';
 
 export default function BookingWidget({ 
   selectedDuration = 3, 
@@ -53,18 +54,15 @@ export default function BookingWidget({
         <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#163b2f] via-emerald-500 to-[#163b2f]" />
 
         {/* Section Header */}
-        <div className="mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Direct WhatsApp Reservation</span>
-          </div>
-          <h3 className="text-2xl sm:text-3xl font-bold font-sans text-slate-900 tracking-tight">
-            Configure Your Private Shikara Ride
-          </h3>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Pay a small ₹1,000 advance to hold the boat. Balance paid directly at check-in at the jetty.
-          </p>
-        </div>
+        <SectionHeader
+          align="left"
+          eyebrow="DIRECT WHATSAPP RESERVATION"
+          title="Configure Your Private Shikara Ride"
+          subtitle="Pay a small ₹1,000 advance to hold the boat. Balance paid directly at check-in at the jetty."
+          as="h3"
+          headingClassName="text-2xl sm:text-3xl lg:text-4xl"
+          className="mb-8"
+        />
 
         {/* 1. Step: Select Ride Duration */}
         <div className="mb-6">

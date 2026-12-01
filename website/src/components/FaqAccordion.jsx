@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
+import SectionHeader from './SectionHeader';
 
 export default function FaqAccordion() {
   const [openIdx, setOpenIdx] = useState(0); // Open first question by default
@@ -13,17 +14,12 @@ export default function FaqAccordion() {
     <section id="faqs" className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto scroll-mt-20">
       
       {/* Short & Clean Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-        <div className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10px] sm:text-[11px] font-bold tracking-[0.2em] text-[#163b2f] uppercase mb-2">
-          FAQS
-        </div>
-        <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans leading-tight">
-          Common Questions
-        </h2>
-        <p className="text-xs sm:text-sm text-slate-500 font-normal mt-1.5 max-w-md mx-auto leading-relaxed">
-          Clear, direct answers on boat pricing, routes, food, and check-in.
-        </p>
-      </div>
+      <SectionHeader
+        eyebrow="FAQS"
+        title="Common Questions"
+        subtitle="Clear, direct answers on boat pricing, routes, food, and check-in."
+        className="mb-6 sm:mb-8"
+      />
 
       {/* Accordion List */}
       <div className="max-w-4xl mx-auto space-y-3.5">

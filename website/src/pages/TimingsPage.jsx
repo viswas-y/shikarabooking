@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, Clock, Sun, Sunrise, Sunset, ShieldCheck, ArrowRight } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
+import SectionHeader from '../components/SectionHeader';
 
 export default function TimingsPage({ onNavigate }) {
   const whatsappUrl = `https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
@@ -21,17 +22,15 @@ export default function TimingsPage({ onNavigate }) {
       </button>
 
       {/* Page Title & H1 */}
-      <div className="mb-10">
-        <div className="inline-block px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold uppercase tracking-wider mb-3">
-          DAILY CRUISE SCHEDULE
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-bold font-sans text-slate-900 tracking-tight leading-tight">
-          Shikara Ride Timings in Alleppey
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-          Choosing the right departure time transforms your backwater experience. Here is an honest breakdown of our 4 daily departure slots.
-        </p>
-      </div>
+      <SectionHeader
+        align="left"
+        as="h1"
+        eyebrow="DAILY CRUISE SCHEDULE"
+        title="Shikara Ride Timings in Alleppey"
+        subtitle="Choosing the right departure time transforms your backwater experience. Here is an honest breakdown of our 4 daily departure slots."
+        headingClassName="text-3xl sm:text-5xl lg:text-5xl"
+        className="mb-10"
+      />
 
       {/* 4 Timings Cards */}
       <div className="space-y-6 mb-12">
@@ -46,7 +45,7 @@ export default function TimingsPage({ onNavigate }) {
                   {slot.tag}
                 </span>
               </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-1">
+              <h3 className="text-lg font-bold font-serif text-[#004730] mb-1">
                 {slot.label}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl">
@@ -73,7 +72,7 @@ export default function TimingsPage({ onNavigate }) {
 
       {/* Tips section */}
       <div className="bg-slate-50 border border-slate-200 rounded-3xl p-7 sm:p-9 text-slate-700">
-        <h2 className="text-xl font-bold font-sans text-slate-900 mb-3">
+        <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#004730] mb-3">
           Local Boatman Tips for Best Timings:
         </h2>
         <ul className="space-y-3 text-xs sm:text-sm leading-relaxed">

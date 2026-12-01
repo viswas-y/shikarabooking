@@ -1,24 +1,24 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
+import SectionHeader from './SectionHeader';
 
 export default function HowBookingWorks({ onBookNowClick }) {
   return (
     <section id="how-it-works" className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto scroll-mt-20">
       
       {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-        <div className="inline-block px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200/80 text-[11px] font-bold tracking-[0.2em] text-slate-500 uppercase mb-4">
-          SIMPLE 4-STEP RESERVATION
-        </div>
-        <h2 className="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight font-sans leading-tight">
-          How Booking Works <br />
-          <span className="font-serif italic font-normal text-slate-800">Direct on WhatsApp • Pay Balance at Jetty</span>
-        </h2>
-        <p className="text-sm sm:text-base text-slate-600 font-normal mt-3 max-w-2xl mx-auto leading-relaxed">
-          No complicated app downloads or online payment gateways. Just personal confirmation with your local boat captain.
-        </p>
-      </div>
+      <SectionHeader
+        eyebrow="SIMPLE 4-STEP RESERVATION"
+        title={
+          <>
+            How Booking Works <br />
+            <span className="italic font-normal text-[#16A34A] text-2xl sm:text-3xl lg:text-[2.15rem]">Direct on WhatsApp • Pay Balance at Jetty</span>
+          </>
+        }
+        subtitle="No complicated app downloads or online payment gateways. Just personal confirmation with your local boat captain."
+        className="mb-6 sm:mb-8"
+      />
 
       {/* 4 Steps Horizontal / Responsive Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -32,7 +32,7 @@ export default function HowBookingWorks({ onBookNowClick }) {
               <div className="w-10 h-10 rounded-2xl bg-[#163b2f] text-white font-mono font-bold text-sm flex items-center justify-center mb-5 shadow-sm">
                 {step.step}
               </div>
-              <h3 className="text-lg font-bold text-slate-900 font-sans tracking-tight mb-2">
+              <h3 className="text-lg font-bold text-[#004730] font-serif tracking-tight mb-2">
                 {step.title}
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">

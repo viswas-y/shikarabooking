@@ -240,10 +240,16 @@ export default function PolicyPages({ type, onNavigate }) {
 
       {/* Header */}
       <div className="mb-10">
-        <h1 className="text-3xl sm:text-5xl font-bold font-sans text-slate-900 tracking-tight leading-tight">
+        <div className="flex items-center gap-3 mb-3">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#004730] font-sans">
+            BOOKSHIKARA POLICIES
+          </span>
+          <span className="h-px w-10 bg-[#004730]/30" aria-hidden="true" />
+        </div>
+        <h1 className="text-3xl sm:text-5xl font-bold font-serif text-[#004730] tracking-tight leading-[1.12]">
           {page.title}
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-2">
+        <p className="text-sm sm:text-base text-slate-600 mt-3">
           {page.subtitle}
         </p>
       </div>

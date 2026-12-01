@@ -1,22 +1,18 @@
 import React from 'react';
 import { Compass, DollarSign, Ship, MapPin } from 'lucide-react';
+import SectionHeader from './SectionHeader';
 
 export default function SeoTextSection({ onNavigate }) {
   return (
     <section id="guide" className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto scroll-mt-20">
 
       {/* Short & Clean Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-        <div className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10px] sm:text-[11px] font-bold tracking-[0.2em] text-[#163b2f] uppercase mb-2">
-          TRAVEL GUIDE
-        </div>
-        <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans leading-tight">
-          Planning Guide
-        </h2>
-        <p className="text-xs sm:text-sm text-slate-500 font-normal mt-1.5 max-w-md mx-auto leading-relaxed">
-          Tips from local boatmen on ride timings, route stops, and booking.
-        </p>
-      </div>
+      <SectionHeader
+        eyebrow="TRAVEL GUIDE"
+        title="Planning Guide"
+        subtitle="Tips from local boatmen on ride timings, route stops, and booking."
+        className="mb-6 sm:mb-8"
+      />
 
       {/* 4 In-Depth Guide Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -26,7 +22,7 @@ export default function SeoTextSection({ onNavigate }) {
           <div className="w-10 h-10 rounded-2xl bg-[#163b2f]/10 text-[#163b2f] flex items-center justify-center mb-4">
             <Compass className="w-5 h-5" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900 font-sans tracking-tight mb-3">
+          <h3 className="text-xl font-bold text-[#004730] font-serif tracking-tight mb-3">
             Which Ride Duration Should You Choose?
           </h3>
           <div className="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
@@ -47,7 +43,7 @@ export default function SeoTextSection({ onNavigate }) {
           <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
             <DollarSign className="w-5 h-5" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900 font-sans tracking-tight mb-3">
+          <h3 className="text-xl font-bold text-[#004730] font-serif tracking-tight mb-3">
             How Much Does a Shikara Ride Cost Per Person?
           </h3>
           <div className="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
@@ -71,7 +67,7 @@ export default function SeoTextSection({ onNavigate }) {
           <div className="w-10 h-10 rounded-2xl bg-[#163b2f]/10 text-[#163b2f] flex items-center justify-center mb-4">
             <Ship className="w-5 h-5" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900 font-sans tracking-tight mb-3">
+          <h3 className="text-xl font-bold text-[#004730] font-serif tracking-tight mb-3">
             Shikara vs Houseboat: Which is Better for Day Cruising?
           </h3>
           <div className="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
@@ -92,7 +88,7 @@ export default function SeoTextSection({ onNavigate }) {
           <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
             <MapPin className="w-5 h-5" />
           </div>
-          <h3 className="text-xl font-bold text-slate-900 font-sans tracking-tight mb-3">
+          <h3 className="text-xl font-bold text-[#004730] font-serif tracking-tight mb-3">
             How to Reach Punnamada Jetty, Alleppey
           </h3>
           <div className="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">

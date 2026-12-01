@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { resolveImageUrl } from '../api';
+import SectionHeader from './SectionHeader';
 
 // ============================================================================
 // 1. TUNEABLE CONFIGURATION OBJECT
@@ -265,17 +266,12 @@ export default function Gallery({ gallery }) {
           NORMAL SECTION HEADING ABOVE CAROUSEL
           (Design system fonts, colors, spacing preserved. Only photos move below)
           ========================================================================= */}
-      <div className="text-center max-w-xl mx-auto mb-6 sm:mb-8 px-4">
-        <div className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10px] sm:text-[11px] font-bold tracking-[0.2em] text-[#163b2f] uppercase mb-2">
-          MOMENTS ON WATER
-        </div>
-        <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-sans leading-tight">
-          Backwaters in Pictures
-        </h2>
-        <p className="text-xs sm:text-sm text-slate-500 font-normal mt-1.5 max-w-md mx-auto leading-relaxed">
-          Glimpses of tranquil village canals, wide open lakes, and daily backwater life.
-        </p>
-      </div>
+      <SectionHeader
+        eyebrow="MOMENTS ON WATER"
+        title="Backwaters in Pictures"
+        subtitle="Glimpses of tranquil village canals, wide open lakes, and daily backwater life."
+        className="mb-6 sm:mb-8 px-4"
+      />
 
       {/* =========================================================================
           3D INVISIBLE CYLINDER CAROUSEL STAGE

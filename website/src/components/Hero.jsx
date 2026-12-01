@@ -28,7 +28,7 @@ export default function Hero({ hero }) {
   };
 
   return (
-    <section id="hero" className="relative min-h-[100svh] sm:min-h-screen h-[100svh] sm:h-screen w-full flex flex-col justify-between overflow-hidden bg-slate-950 text-white">
+    <section id="hero" className="relative min-h-[100svh] sm:min-h-screen h-[100svh] sm:h-screen w-full flex flex-col justify-between overflow-hidden bg-slate-950 text-white font-condensed">
 
       {/* Embedded Smooth Mouse Wheel Glide Keyframes */}
       <style>{`
@@ -111,7 +111,7 @@ export default function Hero({ hero }) {
         </h1>
 
         {/* 3. Subheading */}
-        <p className="text-xs sm:text-sm md:text-base text-slate-100/90 font-medium max-w-2xl mx-auto mt-4 sm:mt-5 leading-relaxed font-sans drop-shadow-sm">
+        <p className="text-xs sm:text-sm md:text-base text-slate-100/90 font-medium max-w-2xl mx-auto mt-4 sm:mt-5 leading-relaxed font-condensed drop-shadow-sm">
           Private village canals &amp; Vembanad Lake cruise • 2, 3 or 4 hours • Captain included
         </p>
 
@@ -164,7 +164,7 @@ export default function Hero({ hero }) {
           className="group flex flex-col items-center gap-2 cursor-pointer select-none transition-transform duration-300 hover:scale-105 active:scale-95 focus:outline-hidden"
           aria-label="Scroll down to explore shikara rides"
         >
-          <span className="font-sans text-[11px] font-medium tracking-[0.28em] uppercase text-white/90 group-hover:text-white transition-colors drop-shadow-md">
+          <span className="font-condensed text-[11px] font-medium tracking-[0.28em] uppercase text-white/90 group-hover:text-white transition-colors drop-shadow-md">
             Scroll Down
           </span>
           <div className="w-[22px] h-[36px] rounded-full border-[1.5px] border-white/60 group-hover:border-white/90 flex justify-center pt-1.5 backdrop-blur-xs transition-all bg-black/25 group-hover:bg-black/45 shadow-md">

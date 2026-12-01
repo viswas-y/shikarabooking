@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, Sun, Check, ArrowRight, ShieldCheck, Heart } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
+import SectionHeader from '../components/SectionHeader';
 
 export default function SunsetRidePage({ onNavigate }) {
   const whatsappUrl = `https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
@@ -21,21 +22,19 @@ export default function SunsetRidePage({ onNavigate }) {
       </button>
 
       {/* Header */}
-      <div className="mb-10">
-        <div className="inline-block px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold uppercase tracking-wider mb-3">
-          GOLDEN HOUR SPECIAL
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-bold font-sans text-slate-900 tracking-tight leading-tight">
-          Sunset Shikara Ride in Alleppey
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">
-          The most breathtaking backwater journey of the day. Watch the tropical sun set over the vast, calm waters of Vembanad Lake from the cushioned comfort of your private wooden boat.
-        </p>
-      </div>
+      <SectionHeader
+        align="left"
+        as="h1"
+        eyebrow="GOLDEN HOUR SPECIAL"
+        title="Sunset Shikara Ride in Alleppey"
+        subtitle="The most breathtaking backwater journey of the day. Watch the tropical sun set over the vast, calm waters of Vembanad Lake from the cushioned comfort of your private wooden boat."
+        headingClassName="text-3xl sm:text-5xl lg:text-5xl"
+        className="mb-10"
+      />
 
       {/* Highlights Box */}
       <div className="bg-white rounded-3xl p-6 sm:p-9 shadow-card border border-slate-200/90 mb-10 space-y-6">
-        <h2 className="text-xl font-bold font-sans text-slate-900">
+        <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#004730]">
           Why the Sunset Ride is Our Most Loved Experience:
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-600">

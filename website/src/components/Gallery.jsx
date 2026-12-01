@@ -1,20 +1,13 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
 import { resolveImageUrl } from '../api';
 import SectionHeader from './SectionHeader';
 
 // ============================================================================
-// GALLERY CAROUSEL CONFIGURATION
-// - Mobile (< 768px): Vertical Stepped-Depth Stack (video_3.mp4 model)
-// - Desktop (>= 768px): 3D Hinged Rolodex Flip-Down Stack (video.mp4 model)
+// SCROLL-DRIVEN GALLERY CAROUSEL
+// - Mobile (< 768px): Large Vertical Stepped-Depth Stack (video_3.mp4 model)
+// - Desktop (>= 768px): Large 3D Hinged Rolodex Flip-Down Deck (video.mp4 model)
+// - Driven continuously by page scroll; releases smoothly once all photos pass.
 // ============================================================================
-export const GALLERY_CONFIG = {
-  autoplayInterval: 2800,
-  transitionDuration: 750,
-  transitionEase: 'cubic-bezier(0.22, 1, 0.36, 1)',
-  resumeDelayAfterInteraction: 2200,
-};
-
 export const CAROUSEL_PHOTOS = [
   {
     id: 'photo-1',
@@ -79,7 +72,7 @@ export const CAROUSEL_PHOTOS = [
 ];
 
 export default function Gallery({ gallery }) {
-  const rawPhotos = (gallery && gallery.length > 0) ? gallery : CAROUSEL_PHOTOS;
+  const rawPhotos = gallery && gallery.length > 0 ? gallery : CAROUSEL_PHOTOS;
   const photos = rawPhotos.map((p, i) => {
     const rawSrc = p.src || p.imageUrl || p.url || (typeof p === 'string' ? p : '');
     return {
@@ -90,22 +83,13 @@ export default function Gallery({ gallery }) {
   });
   const totalPhotos = photos.length;
 
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const sectionRef = useRef(null);
+  const [floatIndex, setFloatIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
   );
-  const [isPaused, setIsPaused] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
 
-  const prefersReducedMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const resumeTimerRef = useRef(null);
-  const dragStartX = useRef(null);
-  const touchStartX = useRef(null);
-  const touchStartY = useRef(null);
-
+  // Track screen breakpoint
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
     handleResize();
@@ -113,356 +97,225 @@ export default function Gallery({ gallery }) {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const goToNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % totalPhotos);
-  }, [totalPhotos]);
-
-  const goToPrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev === 0 ? totalPhotos - 1 : prev - 1));
-  }, [totalPhotos]);
-
-  const pauseAutoPlay = useCallback(() => {
-    setIsPaused(true);
-    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
-  }, []);
-
-  const scheduleResume = useCallback(() => {
-    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
-    resumeTimerRef.current = setTimeout(() => {
-      setIsPaused(false);
-    }, GALLERY_CONFIG.resumeDelayAfterInteraction);
-  }, []);
-
+  // Continuous scroll-linked animation via requestAnimationFrame
   useEffect(() => {
-    if (isPaused || prefersReducedMotion || totalPhotos <= 1) return;
-    const timer = setInterval(goToNext, GALLERY_CONFIG.autoplayInterval);
-    return () => clearInterval(timer);
-  }, [isPaused, prefersReducedMotion, totalPhotos, goToNext]);
+    let rafId = null;
 
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'ArrowLeft') {
-        pauseAutoPlay();
-        goToPrev();
-        scheduleResume();
-      } else if (e.key === 'ArrowRight') {
-        pauseAutoPlay();
-        goToNext();
-        scheduleResume();
-      }
+    const updateProgress = () => {
+      const el = sectionRef.current;
+      if (!el) return;
+
+      const rect = el.getBoundingClientRect();
+      const maxScroll = Math.max(1, el.offsetHeight - window.innerHeight);
+      const scrolled = Math.min(maxScroll, Math.max(0, -rect.top));
+      const rawProgress = scrolled / maxScroll;
+
+      // Slight dwell at start (first 5%) and end (last 5%) so first & last photos settle nicely
+      const adjusted = Math.min(1, Math.max(0, (rawProgress - 0.05) / 0.9));
+      setFloatIndex(adjusted * (totalPhotos - 1));
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [goToPrev, goToNext, pauseAutoPlay, scheduleResume]);
 
-  const handleTouchStart = (e) => {
-    pauseAutoPlay();
-    touchStartX.current = e.touches[0].clientX;
-    touchStartY.current = e.touches[0].clientY;
-  };
+    const onScroll = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(updateProgress);
+    };
 
-  const handleTouchEnd = (e) => {
-    if (touchStartX.current !== null && touchStartY.current !== null) {
-      const diffX = touchStartX.current - e.changedTouches[0].clientX;
-      const diffY = touchStartY.current - e.changedTouches[0].clientY;
+    updateProgress();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
 
-      if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 35) {
-        if (diffX > 0) goToNext();
-        else goToPrev();
-      }
-    }
-    touchStartX.current = null;
-    touchStartY.current = null;
-    scheduleResume();
-  };
-
-  const handleMouseDown = (e) => {
-    pauseAutoPlay();
-    setIsDragging(true);
-    dragStartX.current = e.clientX;
-  };
-
-  const handleMouseUp = (e) => {
-    if (isDragging && dragStartX.current !== null) {
-      const diffX = dragStartX.current - e.clientX;
-      if (Math.abs(diffX) > 40) {
-        if (diffX > 0) goToNext();
-        else goToPrev();
-      }
-    }
-    setIsDragging(false);
-    dragStartX.current = null;
-    scheduleResume();
-  };
-
-  const handleCardClick = (offset) => {
-    pauseAutoPlay();
-    if (offset === 0) {
-      goToNext();
-    } else {
-      setCurrentIndex((prev) => (prev + offset + totalPhotos) % totalPhotos);
-    }
-    scheduleResume();
-  };
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [totalPhotos]);
 
   /**
-   * Compute card styles:
-   * - Mobile: Vertical stepped-width telescoping stack (video_3.mp4)
-   * - Desktop: 3D Hinged Flip-Down Card Stack (video.mp4)
+   * Continuous transform for each card based on d = idx - floatIndex
+   * - Mobile: Large vertical telescoping stack (video_3.mp4)
+   * - Desktop: Large 3D bottom-hinged flip-down stack (video.mp4)
    */
-  const getCardStyle = (offset) => {
+  const getCardStyle = (d) => {
     if (isMobile) {
-      const abs = Math.abs(offset);
-      const sign = offset < 0 ? -1 : 1;
+      const absD = Math.abs(d);
+      if (absD > 3.6) {
+        return {
+          transform: `translate3d(0, ${d < 0 ? -46 : 46}%, -120px) scale(0.52)`,
+          opacity: 0,
+          zIndex: 0,
+          filter: 'brightness(0.65)',
+        };
+      }
 
-      if (offset === 0) {
-        return {
-          transform: 'translate3d(0, 0, 0) scale(1)',
-          opacity: 1,
-          zIndex: 40,
-          filter: 'brightness(1)',
-          isClickable: true,
-        };
-      }
-      if (abs === 1) {
-        return {
-          transform: `translate3d(0, ${sign * 15}%, -30px) scale(0.88)`,
-          opacity: 1,
-          zIndex: 30,
-          filter: 'brightness(0.93)',
-          isClickable: true,
-        };
-      }
-      if (abs === 2) {
-        return {
-          transform: `translate3d(0, ${sign * 29}%, -60px) scale(0.76)`,
-          opacity: 0.96,
-          zIndex: 20,
-          filter: 'brightness(0.84)',
-          isClickable: true,
-        };
-      }
-      if (abs === 3) {
-        return {
-          transform: `translate3d(0, ${sign * 42}%, -90px) scale(0.64)`,
-          opacity: 0.88,
-          zIndex: 10,
-          filter: 'brightness(0.74)',
-          isClickable: true,
-        };
-      }
+      const sign = d < 0 ? -1 : 1;
+      const scale = Math.max(0.56, 1 - absD * 0.125);
+      // Smooth non-linear vertical step so +1/-1/+2/-2/+3/-3 tuck cleanly without overflowing
+      const yPct = sign * (absD * 14.5 - absD * absD * 0.95);
+      const zPx = -absD * 32;
+      const zIndex = Math.round(60 - absD * 12);
+      const brightness = Math.max(0.68, 1 - absD * 0.095);
+      const opacity = absD <= 3.0 ? 1 : Math.max(0, 1 - (absD - 3.0) / 0.6);
 
       return {
-        transform: `translate3d(0, ${sign * 48}%, -120px) scale(0.52)`,
-        opacity: 0,
-        zIndex: 0,
-        filter: 'brightness(0.6)',
-        isClickable: false,
+        transform: `translate3d(0, ${yPct.toFixed(2)}%, ${zPx.toFixed(1)}px) scale(${scale.toFixed(3)})`,
+        opacity,
+        zIndex,
+        filter: `brightness(${brightness.toFixed(2)})`,
       };
     }
 
     // DESKTOP: 3D Hinged Rolodex Flip-Down Stack (video.mp4 model)
-    // Pivot point is bottom center so outgoing front card flips down smoothly toward viewer
-    if (offset === 0) {
+    if (d >= 0) {
+      if (d > 4.6) {
+        return {
+          transform: 'translate3d(0, -110px, -280px) rotateX(0deg) scale(0.75)',
+          opacity: 0,
+          zIndex: 0,
+          filter: 'brightness(0.65)',
+        };
+      }
+
+      const yLift = -d * 22;
+      const zBack = -d * 56;
+      const sc = Math.max(0.72, 1 - d * 0.045);
+      const zIndex = Math.round(50 - d * 8);
+      const brightness = Math.max(0.68, 1 - d * 0.065);
+      const opacity = d <= 4.0 ? 1 : Math.max(0, 1 - (d - 4.0) / 0.6);
+
       return {
-        transform: 'translate3d(0, 0px, 0px) rotateX(0deg) scale(1)',
-        opacity: 1,
-        zIndex: 40,
-        filter: 'brightness(1)',
-        isClickable: true,
-      };
-    }
-    if (offset >= 1 && offset <= 4) {
-      const yLift = -offset * 22;
-      const zBack = -offset * 55;
-      const sc = 1 - offset * 0.045;
-      return {
-        transform: `translate3d(0, ${yLift}px, ${zBack}px) rotateX(0deg) scale(${sc})`,
-        opacity: 1,
-        zIndex: 40 - offset * 6,
-        filter: `brightness(${1 - offset * 0.06})`,
-        isClickable: true,
-      };
-    }
-    if (offset === -1) {
-      // Recently flipped card lying forward from bottom hinge
-      return {
-        transform: 'translate3d(0, 10px, 20px) rotateX(-78deg) scale(1.01)',
-        opacity: 0.96,
-        zIndex: 45,
-        filter: 'brightness(0.95)',
-        isClickable: true,
-      };
-    }
-    if (offset === -2) {
-      // Second fallen card visible just beneath -1
-      return {
-        transform: 'translate3d(0, 22px, 8px) rotateX(-84deg) scale(0.98)',
-        opacity: 0.58,
-        zIndex: 42,
-        filter: 'brightness(0.85)',
-        isClickable: true,
+        transform: `translate3d(0, ${yLift.toFixed(1)}px, ${zBack.toFixed(1)}px) rotateX(0deg) scale(${sc.toFixed(3)})`,
+        opacity,
+        zIndex,
+        filter: `brightness(${brightness.toFixed(2)})`,
       };
     }
 
-    // Hidden rear cards on the loop wrap-around
-    if (offset < -2) {
+    // Flipped / Flipping forward (d < 0)
+    if (d < -2.35) {
       return {
-        transform: 'translate3d(0, 24px, -10px) rotateX(-89deg) scale(0.92)',
+        transform: 'translate3d(0, 24px, -12px) rotateX(-89deg) scale(0.92)',
         opacity: 0,
         zIndex: 0,
-        filter: 'brightness(0.7)',
-        isClickable: false,
+        filter: 'brightness(0.75)',
       };
     }
 
+    if (d >= -1) {
+      // Currently hinging forward around bottom center (0deg -> -78deg)
+      const p = -d; // 0 to 1
+      const rotX = -p * 78;
+      const yDrop = p * 10;
+      const zFwd = p * 20;
+      const sc = 1 + p * 0.01;
+      const brightness = 1 - p * 0.05;
+
+      return {
+        transform: `translate3d(0, ${yDrop.toFixed(1)}px, ${zFwd.toFixed(1)}px) rotateX(${rotX.toFixed(1)}deg) scale(${sc.toFixed(3)})`,
+        opacity: 1,
+        zIndex: 55,
+        filter: `brightness(${brightness.toFixed(2)})`,
+      };
+    }
+
+    // Already flipped (-2.35 <= d < -1): tuck underneath newly falling card
+    const past = -d - 1; // 0 to 1.35
+    const rotX = -78 - past * 8;
+    const yDrop = 10 + past * 10;
+    const zFwd = 20 - past * 16;
+    const sc = 1.01 - past * 0.04;
+    const opacity = Math.max(0, 0.94 - past * 0.68);
+    const zIndex = Math.round(54 - past * 4);
+
     return {
-      transform: 'translate3d(0, -110px, -280px) rotateX(0deg) scale(0.76)',
-      opacity: 0,
-      zIndex: 0,
-      filter: 'brightness(0.7)',
-      isClickable: false,
+      transform: `translate3d(0, ${yDrop.toFixed(1)}px, ${zFwd.toFixed(1)}px) rotateX(${rotX.toFixed(1)}deg) scale(${sc.toFixed(3)})`,
+      opacity,
+      zIndex,
+      filter: `brightness(${Math.max(0.75, 0.95 - past * 0.12).toFixed(2)})`,
     };
   };
+
+  // Scroll travel height proportional to photo count so user smoothly scrolls through all images
+  const scrollTravelHeight = isMobile
+    ? `${totalPhotos * 220 + 200}px`
+    : `${totalPhotos * 250 + 220}px`;
 
   return (
     <section
       id="gallery"
-      className="relative w-full pt-6 sm:pt-10 pb-10 sm:pb-14 bg-[#fcfbf8] scroll-mt-20 overflow-x-clip select-none"
-      onMouseEnter={pauseAutoPlay}
-      onMouseLeave={scheduleResume}
-      aria-roledescription="carousel"
+      ref={sectionRef}
+      className="relative w-full bg-[#fcfbf8] scroll-mt-16 select-none"
+      style={{
+        height: `calc(100svh + ${scrollTravelHeight})`,
+      }}
       aria-label="Alleppey Backwaters Photos"
     >
-      {/* Screen-reader slide announcement */}
-      <div className="sr-only" aria-live="polite" aria-atomic="true">
-        Photo {currentIndex + 1} of {totalPhotos}
-      </div>
+      {/* Sticky Viewport Stage: Pins smoothly while user scrolls through all photos */}
+      <div className="sticky top-0 z-10 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 overflow-x-clip">
+        
+        {/* Compact Section Header */}
+        <SectionHeader
+          eyebrow="MOMENTS ON WATER"
+          title="Backwaters in Pictures"
+          subtitle="Scroll gently through tranquil village canals, wide open lakes, and daily backwater life."
+          className="mb-3 sm:mb-5 px-4 shrink-0"
+          headingClassName="mb-1.5"
+        />
 
-      {/* Section Header */}
-      <SectionHeader
-        eyebrow="MOMENTS ON WATER"
-        title="Backwaters in Pictures"
-        subtitle="Glimpses of tranquil village canals, wide open lakes, and daily backwater life."
-        className="mb-6 sm:mb-8 px-4"
-      />
-
-      {/* Responsive Stage:
-          - Mobile: Vertical Stepped-Depth Telescope Stack (h-[470px])
-          - Desktop: 3D Hinged Rolodex Flip-Down Stack (h-[520px] lg:h-[570px])
-      */}
-      <div
-        className="relative w-full max-w-[1200px] mx-auto px-4 flex items-center justify-center overflow-visible cursor-grab active:cursor-grabbing"
-        style={{
-          height: isMobile ? '465px' : '540px',
-          perspective: isMobile ? '1100px' : '1250px',
-          perspectiveOrigin: isMobile ? '50% 50%' : '50% 24%',
-        }}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        onMouseDown={handleMouseDown}
-        onMouseUp={handleMouseUp}
-      >
+        {/* Responsive 3D Stack Stage */}
         <div
-          className="relative w-full h-full flex items-center justify-center pointer-events-none"
+          className="relative w-full max-w-[1280px] mx-auto px-3 sm:px-6 flex items-center justify-center flex-1 min-h-0"
           style={{
-            transformStyle: 'preserve-3d',
-            paddingBottom: isMobile ? '0px' : '72px',
-            paddingTop: isMobile ? '0px' : '48px',
+            perspective: isMobile ? '1100px' : '1350px',
+            perspectiveOrigin: isMobile ? '50% 50%' : '50% 22%',
           }}
         >
-          {photos.map((photo, idx) => {
-            let offset = (idx - currentIndex + totalPhotos) % totalPhotos;
-            if (offset > totalPhotos / 2) offset -= totalPhotos;
+          <div
+            className="relative w-full h-full flex items-center justify-center pointer-events-none"
+            style={{
+              transformStyle: 'preserve-3d',
+              paddingBottom: isMobile ? '0px' : '60px',
+              paddingTop: isMobile ? '0px' : '36px',
+            }}
+          >
+            {photos.map((photo, idx) => {
+              const d = idx - floatIndex;
+              const styleState = getCardStyle(d);
 
-            const isPreloaded = idx < 4;
-            const styleState = getCardStyle(offset);
+              // Skip off-screen cards visually for peak mobile performance while keeping nearest neighbors eager
+              const isNear = Math.abs(d) < 5;
 
-            return (
-              <div
-                key={photo.id}
-                onClick={() => styleState.isClickable && handleCardClick(offset)}
-                style={{
-                  transform: styleState.transform,
-                  opacity: styleState.opacity,
-                  zIndex: styleState.zIndex,
-                  filter: styleState.filter,
-                  transformOrigin: isMobile ? 'center center' : 'bottom center',
-                  width: isMobile ? 'min(70vw, 260px)' : 'min(70vw, 600px)',
-                  aspectRatio: isMobile ? '4 / 5' : '16 / 10',
-                  transition: prefersReducedMotion
-                    ? 'none'
-                    : `transform ${GALLERY_CONFIG.transitionDuration}ms ${GALLERY_CONFIG.transitionEase}, opacity ${GALLERY_CONFIG.transitionDuration}ms ${GALLERY_CONFIG.transitionEase}, filter ${GALLERY_CONFIG.transitionDuration}ms ${GALLERY_CONFIG.transitionEase}`,
-                  willChange: 'transform, opacity',
-                  pointerEvents: styleState.isClickable ? 'auto' : 'none',
-                  WebkitBackfaceVisibility: 'hidden',
-                  backfaceVisibility: 'hidden',
-                }}
-                className={`absolute rounded-xl sm:rounded-2xl overflow-hidden bg-slate-900 border border-white/60 shadow-[0_18px_45px_-12px_rgba(0,0,0,0.38)] ${
-                  styleState.isClickable ? 'cursor-pointer' : ''
-                }`}
-              >
-                <img
-                  src={resolveImageUrl(photo.src)}
-                  alt={photo.alt}
-                  loading={isPreloaded ? 'eager' : 'lazy'}
-                  width={isMobile ? 480 : 800}
-                  height={isMobile ? 600 : 500}
-                  className="w-full h-full object-cover select-none pointer-events-none"
-                />
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Controls: Prev/Next Arrows & Progress Dots */}
-      <div className="flex items-center justify-center gap-2.5 sm:gap-3 mt-5 sm:mt-7 px-4 relative z-50">
-        <button
-          type="button"
-          onClick={() => {
-            pauseAutoPlay();
-            goToPrev();
-            scheduleResume();
-          }}
-          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-200/90 shadow-xs flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer focus:outline-hidden"
-          aria-label="Previous photo"
-        >
-          <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
-        </button>
-
-        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200/60 shadow-2xs">
-          {photos.slice(0, Math.min(photos.length, 6)).map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => {
-                pauseAutoPlay();
-                setCurrentIndex(i);
-                scheduleResume();
-              }}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                currentIndex % 6 === i
-                  ? 'w-5 bg-[#163b2f]'
-                  : 'w-1.5 bg-slate-300 hover:bg-slate-400'
-              }`}
-              aria-label={`Go to slide ${i + 1}`}
-            />
-          ))}
+              return (
+                <div
+                  key={photo.id}
+                  style={{
+                    transform: styleState.transform,
+                    opacity: styleState.opacity,
+                    zIndex: styleState.zIndex,
+                    filter: styleState.filter,
+                    transformOrigin: isMobile ? 'center center' : 'bottom center',
+                    width: isMobile ? 'min(86vw, 360px, 43svh)' : 'min(82vw, 780px, 90svh)',
+                    aspectRatio: isMobile ? '3 / 4' : '16 / 10',
+                    willChange: isNear ? 'transform, opacity' : 'auto',
+                    WebkitBackfaceVisibility: 'hidden',
+                    backfaceVisibility: 'hidden',
+                  }}
+                  className="absolute rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 border border-white/65 shadow-[0_22px_55px_-14px_rgba(0,0,0,0.42)]"
+                >
+                  <img
+                    src={resolveImageUrl(photo.src)}
+                    alt={photo.alt}
+                    loading="eager"
+                    width={isMobile ? 540 : 960}
+                    height={isMobile ? 720 : 600}
+                    className="w-full h-full object-cover select-none pointer-events-none"
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            pauseAutoPlay();
-            goToNext();
-            scheduleResume();
-          }}
-          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-slate-100 text-slate-800 border border-slate-200/90 shadow-xs flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer focus:outline-hidden"
-          aria-label="Next photo"
-        >
-          <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
-        </button>
       </div>
     </section>
   );

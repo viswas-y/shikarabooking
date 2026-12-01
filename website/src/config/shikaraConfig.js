@@ -8,9 +8,10 @@ export const shikaraConfig = {
   // Brand & Contact details
   brandName: 'BookShikara',
   tagline: 'Private Shikara Rides in Alleppey, Kerala',
-  phoneFormatted: '+91 94470 12345',
-  phoneNumberClean: '919447012345',
-  whatsappNumber: '919447012345',
+  phoneFormatted: '+91 97473 62645',
+  phoneNumberClean: '+919747362645',
+  whatsappFormatted: '+91 62824 47261',
+  whatsappNumber: '916282447261',
   email: 'bookings@bookshikara.com',
   jettyAddress: 'Jetty No. 4, Punnamada Finishing Point, Alappuzha (Alleppey), Kerala 688013',
   googleMapsUrl: 'https://maps.google.com/?q=Punnamada+Finishing+Point+Alleppey',
@@ -289,7 +290,51 @@ export const shikaraConfig = {
       q: 'How do I book and what is the payment process?',
       a: 'Simply select your ride length, date, time, and guest count on our booking widget and click "Book on WhatsApp". We confirm availability, you pay a small ₹1,000 advance to hold the boat, and the remaining balance is paid directly at the jetty upon boarding.'
     }
-  ]
+  ],
+
+  // Verified Google Reviews
+  googleReviewsData: {
+    averageRating: 4.9,
+    totalReviews: 710,
+    reviews: [
+      {
+        name: 'Arjun & Meera Nair',
+        rating: 5,
+        date: '2 weeks ago',
+        text: 'Booked the 3-hour JOLLY CRUISE private Shikara for sunset. Our captain took us deep into tiny village canals under bamboo bridges where big houseboats cannot enter. Super peaceful and transparent ₹1,000 advance.'
+      },
+      {
+        name: 'David & Sarah Thomas',
+        rating: 5,
+        date: '3 weeks ago',
+        text: 'Best way to see Alleppey backwaters in half the price of a day houseboat. Clean cushioned seats, shady canopy, and stopping for hot Kerala tea and pazham pori along the canal bank made our morning unforgettable.'
+      },
+      {
+        name: 'Priya Venkatesh',
+        rating: 5,
+        date: '1 month ago',
+        text: 'Picked the 6:00 AM sunrise 4-hour explorer ride with parents and kids. Saw water lily lagoons, below-sea-level Kuttanad paddy fields, and kingfishers with zero boat traffic. Punnamada Jetty boarding was effortless.'
+      },
+      {
+        name: 'Rahul Deshmukh',
+        rating: 5,
+        date: '1 month ago',
+        text: 'Direct WhatsApp booking was confirmed in two minutes! Paid ₹1,000 advance on UPI and settled the rest at the jetty. No hidden fuel charges or pushy middlemen — genuinely honest local boatmen.'
+      },
+      {
+        name: 'Elena & Lukas Weber',
+        rating: 5,
+        date: '2 months ago',
+        text: 'So quiet compared to motorised tourist ferries. Gliding beneath the palms on MS. NIDHI and crossing Vembanad Lake at golden hour was the highlight of our entire Kerala trip.'
+      },
+      {
+        name: 'Karthik Subramanian',
+        rating: 5,
+        date: '2 months ago',
+        text: 'Took our family of 6 on the Royal Backwater Shikara. Everyone sat comfortably on the plush daybed and cane chairs. Stopping at a traditional village toddy shop for karimeen and kappa was brilliant!'
+      }
+    ]
+  }
 };
 
 /**

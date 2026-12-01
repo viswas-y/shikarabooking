@@ -1,7 +1,20 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Star, ArrowUpRight } from 'lucide-react';
+import { Star, ArrowUpRight, Sparkles } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
 import SectionHeader from './SectionHeader';
+
+const SNOWFLAKES = [
+  { left: '4%', size: 17, sway: '6px', duration: '3.4s', delay: '0s' },
+  { left: '12%', size: 22, sway: '-8px', duration: '4.1s', delay: '1.2s' },
+  { left: '22%', size: 13, sway: '5px', duration: '3.2s', delay: '0.5s' },
+  { left: '33%', size: 17, sway: '-6px', duration: '4.4s', delay: '2.0s' },
+  { left: '44%', size: 22, sway: '8px', duration: '3.6s', delay: '0.3s' },
+  { left: '55%', size: 13, sway: '-5px', duration: '3.9s', delay: '1.6s' },
+  { left: '65%', size: 17, sway: '7px', duration: '3.3s', delay: '0.9s' },
+  { left: '75%', size: 22, sway: '-7px', duration: '4.2s', delay: '2.3s' },
+  { left: '85%', size: 14, sway: '5px', duration: '3.5s', delay: '0.7s' },
+  { left: '94%', size: 17, sway: '-6px', duration: '4.0s', delay: '1.4s' },
+];
 
 export default function RideSelector({ onSelectDuration, onNavigate }) {
   const rides = shikaraConfig.rides || [];
@@ -259,6 +272,41 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
             </div>
           );
         })}
+      </div>
+
+      {/* Animated Seasonal Booking Offer Pill (alleppeygt.com snowfall banner model) */}
+      <div className="mt-8 sm:mt-10 flex justify-center px-2">
+        <a
+          href="#booking-widget"
+          className="relative overflow-hidden inline-flex items-center justify-center gap-2.5 sm:gap-3 bg-gradient-to-r from-[#0a2d4a]/95 to-[#0e5478]/95 backdrop-blur-[10px] px-5 sm:px-7 py-2.5 sm:py-3 rounded-full border border-[#1a7aad]/40 shadow-[0_0_20px_rgba(14,84,120,0.4)] hover:shadow-[0_0_28px_rgba(14,84,120,0.65)] transition-all duration-300 hover:scale-[1.01] max-w-full text-center"
+        >
+          {SNOWFLAKES.map((flake, i) => (
+            <svg
+              key={i}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="white"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="absolute top-0 pointer-events-none"
+              style={{
+                left: flake.left,
+                width: `${flake.size}px`,
+                height: `${flake.size}px`,
+                '--sway': flake.sway,
+                animation: `snowfall ${flake.duration} linear ${flake.delay} infinite`,
+              }}
+              aria-hidden="true"
+            >
+              <path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5M3.3 7l3.4-.5M3.3 7l.9 3.3M20.7 17l-3.4.5M20.7 17l-.9-3.3M3.3 17l3.4.5M3.3 17l.9-3.3M20.7 7l-3.4-.5M20.7 7l-.9 3.3" />
+            </svg>
+          ))}
+
+          <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-300 animate-pulse relative z-10 shrink-0" />
+          <span className="text-white font-medium tracking-wide text-xs sm:text-sm md:text-base drop-shadow-md relative z-10">
+            Winter is Coming: <span className="font-bold">Book now &amp; hold for just ₹1,000.</span> Pay balance at check-in.
+          </span>
+        </a>
       </div>
 
     </section>

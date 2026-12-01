@@ -8,11 +8,11 @@ export const FALLBACK_CONTENT = {
   settings: {
     businessName: 'BookShikara',
     brandTagline: 'Authentic Backwater Journeys',
-    phone: '+91 94470 12345',
-    secondaryPhone: '+91 98460 54321',
+    phone: '+91 97473 62645',
+    secondaryPhone: '+91 62824 47261',
     email: 'bookings@bookshikara.com',
     address: 'Jetty No. 4, Punnamada Finishing Point, Alappuzha, Kerala 688013',
-    whatsapp: '+919447012345',
+    whatsapp: '+916282447261',
     currency: '₹',
     operatingHours: '06:00 AM – 06:30 PM Daily'
   },

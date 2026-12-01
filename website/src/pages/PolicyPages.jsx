@@ -190,8 +190,16 @@ export default function PolicyPages({ type, onNavigate }) {
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
               <Phone className="w-5 h-5 text-[#163b2f] mb-2" />
               <strong className="block text-slate-900 font-bold mb-1">Phone & WhatsApp</strong>
-              <a href={`tel:${shikaraConfig.phoneNumberClean}`} className="text-emerald-700 font-bold block mb-1">
-                {shikaraConfig.phoneFormatted}
+              <a href={`tel:${shikaraConfig.phoneNumberClean}`} className="text-emerald-800 font-bold block mb-1">
+                Call: {shikaraConfig.phoneFormatted}
+              </a>
+              <a
+                href={`https://wa.me/${shikaraConfig.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-700 font-bold block mb-1"
+              >
+                WhatsApp: {shikaraConfig.whatsappFormatted}
               </a>
               <span className="text-slate-500 text-xs">Available daily from 6:00 AM to 9:00 PM</span>
             </div>

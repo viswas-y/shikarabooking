@@ -276,9 +276,12 @@ export default function Navbar({ onNavigate, currentPath = '/' }) {
                 </a>
               </div>
 
-              {/* Direct Contact Phone */}
-              <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
-                <span>Call / WhatsApp: <a href={`tel:${shikaraConfig.phoneNumberClean}`} className="font-bold text-slate-900">{shikaraConfig.phoneFormatted}</a></span>
+              {/* Direct Contact Phone & WhatsApp */}
+              <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span>Call: <a href={`tel:${shikaraConfig.phoneNumberClean}`} className="font-bold text-slate-900">{shikaraConfig.phoneFormatted}</a></span>
+                  <span>WhatsApp: <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-700">{shikaraConfig.whatsappFormatted}</a></span>
+                </div>
                 <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Punnamada Jetty</span>
               </div>
 

@@ -4,39 +4,17 @@ import { resolveImageUrl } from '../api';
 import SectionHeader from './SectionHeader';
 
 // ============================================================================
-// 1. TUNEABLE CONFIGURATION OBJECT
-// Adjust autoplay interval, 3D rotation angles, side blur, perspective and sizing here.
+// GALLERY CAROUSEL CONFIGURATION
+// - Mobile (< 768px): Vertical Stepped-Depth Stack (video_3.mp4 model)
+// - Desktop (>= 768px): 3D Hinged Rolodex Flip-Down Stack (video.mp4 model)
 // ============================================================================
-export const CURVED_CAROUSEL_CONFIG = {
-  // Motion Timings
-  autoplayInterval: 2800, // Auto-advance every 2.8s
-  transitionDuration: 850, // 0.85s smooth interpolation
-  transitionEase: 'cubic-bezier(0.25, 1, 0.5, 1)', // Snappy yet ultra-smooth ease
-  resumeDelayAfterInteraction: 2000, // Resume autoplay 2s after user interaction
-
-  // Mobile parameters (< 768px): Matches desktop 5-card curved arc
-  mobile: {
-    perspective: 1000,
-    centerWidthVw: 58,
-    maxCenterWidthPx: 240,
-    aspectRatio: '3 / 4',
-    stageHeight: '360px',
-  },
-
-  // Desktop parameters (>= 768px)
-  desktop: {
-    perspective: 1400,
-    centerWidthVw: 22,
-    maxCenterWidthPx: 340,
-    aspectRatio: '3 / 4',
-    stageHeight: '520px',
-  },
+export const GALLERY_CONFIG = {
+  autoplayInterval: 2800,
+  transitionDuration: 750,
+  transitionEase: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  resumeDelayAfterInteraction: 2200,
 };
 
-// ============================================================================
-// 2. EDITABLE PHOTOS LIST (src, alt)
-// STRICT: NO TEXT ON OR AROUND THE PHOTOS - PHOTOS ONLY.
-// ============================================================================
 export const CAROUSEL_PHOTOS = [
   {
     id: 'photo-1',
@@ -101,7 +79,6 @@ export const CAROUSEL_PHOTOS = [
 ];
 
 export default function Gallery({ gallery }) {
-  // Normalize photo list from prop or default array so src is ALWAYS valid and photos render
   const rawPhotos = (gallery && gallery.length > 0) ? gallery : CAROUSEL_PHOTOS;
   const photos = rawPhotos.map((p, i) => {
     const rawSrc = p.src || p.imageUrl || p.url || (typeof p === 'string' ? p : '');
@@ -114,31 +91,28 @@ export default function Gallery({ gallery }) {
   const totalPhotos = photos.length;
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
   const [isPaused, setIsPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
-  // Check prefers-reduced-motion
-  const prefersReducedMotion = typeof window !== 'undefined' &&
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Interaction timers & gesture coordinates
   const resumeTimerRef = useRef(null);
   const dragStartX = useRef(null);
   const touchStartX = useRef(null);
   const touchStartY = useRef(null);
 
-  // Screen resize tracking (breakpoint 768px)
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
     handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Navigation handlers
   const goToNext = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % totalPhotos);
   }, [totalPhotos]);
@@ -147,7 +121,6 @@ export default function Gallery({ gallery }) {
     setCurrentIndex((prev) => (prev === 0 ? totalPhotos - 1 : prev - 1));
   }, [totalPhotos]);
 
-  // Pause and resume helpers
   const pauseAutoPlay = useCallback(() => {
     setIsPaused(true);
     if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
@@ -157,21 +130,15 @@ export default function Gallery({ gallery }) {
     if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
     resumeTimerRef.current = setTimeout(() => {
       setIsPaused(false);
-    }, CURVED_CAROUSEL_CONFIG.resumeDelayAfterInteraction);
+    }, GALLERY_CONFIG.resumeDelayAfterInteraction);
   }, []);
 
-  // Auto-advance loop (every 2.8s when not paused & motion allowed)
   useEffect(() => {
     if (isPaused || prefersReducedMotion || totalPhotos <= 1) return;
-
-    const timer = setInterval(() => {
-      goToNext();
-    }, CURVED_CAROUSEL_CONFIG.autoplayInterval);
-
+    const timer = setInterval(goToNext, GALLERY_CONFIG.autoplayInterval);
     return () => clearInterval(timer);
   }, [isPaused, prefersReducedMotion, totalPhotos, goToNext]);
 
-  // Keyboard navigation (Left / Right arrow keys)
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'ArrowLeft') {
@@ -188,7 +155,6 @@ export default function Gallery({ gallery }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [goToPrev, goToNext, pauseAutoPlay, scheduleResume]);
 
-  // Touch handlers for mobile swipe
   const handleTouchStart = (e) => {
     pauseAutoPlay();
     touchStartX.current = e.touches[0].clientX;
@@ -200,13 +166,9 @@ export default function Gallery({ gallery }) {
       const diffX = touchStartX.current - e.changedTouches[0].clientX;
       const diffY = touchStartY.current - e.changedTouches[0].clientY;
 
-      // Only trigger if horizontal swipe is dominant and exceeds threshold
       if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 35) {
-        if (diffX > 0) {
-          goToNext();
-        } else {
-          goToPrev();
-        }
+        if (diffX > 0) goToNext();
+        else goToPrev();
       }
     }
     touchStartX.current = null;
@@ -214,7 +176,6 @@ export default function Gallery({ gallery }) {
     scheduleResume();
   };
 
-  // Mouse drag handlers for desktop
   const handleMouseDown = (e) => {
     pauseAutoPlay();
     setIsDragging(true);
@@ -225,11 +186,8 @@ export default function Gallery({ gallery }) {
     if (isDragging && dragStartX.current !== null) {
       const diffX = dragStartX.current - e.clientX;
       if (Math.abs(diffX) > 40) {
-        if (diffX > 0) {
-          goToNext();
-        } else {
-          goToPrev();
-        }
+        if (diffX > 0) goToNext();
+        else goToPrev();
       }
     }
     setIsDragging(false);
@@ -237,35 +195,151 @@ export default function Gallery({ gallery }) {
     scheduleResume();
   };
 
-  // Clicking any visible panel shifts it to center
-  const handlePanelClick = (offset) => {
-    if (offset === 0) return;
+  const handleCardClick = (offset) => {
     pauseAutoPlay();
-    setCurrentIndex((prev) => (prev + offset + totalPhotos) % totalPhotos);
+    if (offset === 0) {
+      goToNext();
+    } else {
+      setCurrentIndex((prev) => (prev + offset + totalPhotos) % totalPhotos);
+    }
     scheduleResume();
   };
 
-  const config = isMobile ? CURVED_CAROUSEL_CONFIG.mobile : CURVED_CAROUSEL_CONFIG.desktop;
+  /**
+   * Compute card styles:
+   * - Mobile: Vertical stepped-width telescoping stack (video_3.mp4)
+   * - Desktop: 3D Hinged Flip-Down Card Stack (video.mp4)
+   */
+  const getCardStyle = (offset) => {
+    if (isMobile) {
+      const abs = Math.abs(offset);
+      const sign = offset < 0 ? -1 : 1;
+
+      if (offset === 0) {
+        return {
+          transform: 'translate3d(0, 0, 0) scale(1)',
+          opacity: 1,
+          zIndex: 40,
+          filter: 'brightness(1)',
+          isClickable: true,
+        };
+      }
+      if (abs === 1) {
+        return {
+          transform: `translate3d(0, ${sign * 15}%, -30px) scale(0.88)`,
+          opacity: 1,
+          zIndex: 30,
+          filter: 'brightness(0.93)',
+          isClickable: true,
+        };
+      }
+      if (abs === 2) {
+        return {
+          transform: `translate3d(0, ${sign * 29}%, -60px) scale(0.76)`,
+          opacity: 0.96,
+          zIndex: 20,
+          filter: 'brightness(0.84)',
+          isClickable: true,
+        };
+      }
+      if (abs === 3) {
+        return {
+          transform: `translate3d(0, ${sign * 42}%, -90px) scale(0.64)`,
+          opacity: 0.88,
+          zIndex: 10,
+          filter: 'brightness(0.74)',
+          isClickable: true,
+        };
+      }
+
+      return {
+        transform: `translate3d(0, ${sign * 48}%, -120px) scale(0.52)`,
+        opacity: 0,
+        zIndex: 0,
+        filter: 'brightness(0.6)',
+        isClickable: false,
+      };
+    }
+
+    // DESKTOP: 3D Hinged Rolodex Flip-Down Stack (video.mp4 model)
+    // Pivot point is bottom center so outgoing front card flips down smoothly toward viewer
+    if (offset === 0) {
+      return {
+        transform: 'translate3d(0, 0px, 0px) rotateX(0deg) scale(1)',
+        opacity: 1,
+        zIndex: 40,
+        filter: 'brightness(1)',
+        isClickable: true,
+      };
+    }
+    if (offset >= 1 && offset <= 4) {
+      const yLift = -offset * 22;
+      const zBack = -offset * 55;
+      const sc = 1 - offset * 0.045;
+      return {
+        transform: `translate3d(0, ${yLift}px, ${zBack}px) rotateX(0deg) scale(${sc})`,
+        opacity: 1,
+        zIndex: 40 - offset * 6,
+        filter: `brightness(${1 - offset * 0.06})`,
+        isClickable: true,
+      };
+    }
+    if (offset === -1) {
+      // Recently flipped card lying forward from bottom hinge
+      return {
+        transform: 'translate3d(0, 10px, 20px) rotateX(-78deg) scale(1.01)',
+        opacity: 0.96,
+        zIndex: 45,
+        filter: 'brightness(0.95)',
+        isClickable: true,
+      };
+    }
+    if (offset === -2) {
+      // Second fallen card visible just beneath -1
+      return {
+        transform: 'translate3d(0, 22px, 8px) rotateX(-84deg) scale(0.98)',
+        opacity: 0.58,
+        zIndex: 42,
+        filter: 'brightness(0.85)',
+        isClickable: true,
+      };
+    }
+
+    // Hidden rear cards on the loop wrap-around
+    if (offset < -2) {
+      return {
+        transform: 'translate3d(0, 24px, -10px) rotateX(-89deg) scale(0.92)',
+        opacity: 0,
+        zIndex: 0,
+        filter: 'brightness(0.7)',
+        isClickable: false,
+      };
+    }
+
+    return {
+      transform: 'translate3d(0, -110px, -280px) rotateX(0deg) scale(0.76)',
+      opacity: 0,
+      zIndex: 0,
+      filter: 'brightness(0.7)',
+      isClickable: false,
+    };
+  };
 
   return (
-    <section 
-      id="gallery" 
+    <section
+      id="gallery"
       className="relative w-full pt-6 sm:pt-10 pb-10 sm:pb-14 bg-[#fcfbf8] scroll-mt-20 overflow-x-clip select-none"
       onMouseEnter={pauseAutoPlay}
       onMouseLeave={scheduleResume}
       aria-roledescription="carousel"
       aria-label="Alleppey Backwaters Photos"
     >
-      
-      {/* Accessible Live Region (Announces current slide for screen readers) */}
+      {/* Screen-reader slide announcement */}
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         Photo {currentIndex + 1} of {totalPhotos}
       </div>
 
-      {/* =========================================================================
-          NORMAL SECTION HEADING ABOVE CAROUSEL
-          (Design system fonts, colors, spacing preserved. Only photos move below)
-          ========================================================================= */}
+      {/* Section Header */}
       <SectionHeader
         eyebrow="MOMENTS ON WATER"
         title="Backwaters in Pictures"
@@ -273,187 +347,77 @@ export default function Gallery({ gallery }) {
         className="mb-6 sm:mb-8 px-4"
       />
 
-      {/* =========================================================================
-          3D INVISIBLE CYLINDER CAROUSEL STAGE
-          - transform-style: preserve-3d
-          - Responsive perspective: 900px (mobile) / 1400px (desktop)
-          - Container overflow: hidden so no sideways scrolling occurs
-          ========================================================================= */}
-      <div 
-        className="relative w-full max-w-[1400px] mx-auto flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing"
+      {/* Responsive Stage:
+          - Mobile: Vertical Stepped-Depth Telescope Stack (h-[470px])
+          - Desktop: 3D Hinged Rolodex Flip-Down Stack (h-[520px] lg:h-[570px])
+      */}
+      <div
+        className="relative w-full max-w-[1200px] mx-auto px-4 flex items-center justify-center overflow-visible cursor-grab active:cursor-grabbing"
         style={{
-          height: config.stageHeight,
-          perspective: `${config.perspective}px`,
+          height: isMobile ? '465px' : '540px',
+          perspective: isMobile ? '1100px' : '1250px',
+          perspectiveOrigin: isMobile ? '50% 50%' : '50% 24%',
         }}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         onMouseDown={handleMouseDown}
         onMouseUp={handleMouseUp}
       >
-        
-        {/* Stage Center Anchor with preserve-3d */}
-        <div 
+        <div
           className="relative w-full h-full flex items-center justify-center pointer-events-none"
           style={{
             transformStyle: 'preserve-3d',
+            paddingBottom: isMobile ? '0px' : '72px',
+            paddingTop: isMobile ? '0px' : '48px',
           }}
         >
           {photos.map((photo, idx) => {
-            // Shortest modular circular offset relative to currentIndex
             let offset = (idx - currentIndex + totalPhotos) % totalPhotos;
             if (offset > totalPhotos / 2) offset -= totalPhotos;
 
-            const isPreloaded = idx < 3;
-
-            // -----------------------------------------------------------------
-            // 3D CYLINDRICAL GEOMETRY COMPUTATION
-            // Panel faces inward on the cylinder:
-            // - Left panels (offset < 0): rotateY is positive, facing inward to right
-            // - Center panel (offset = 0): flat, scale 1, sharp, full opacity
-            // - Right panels (offset > 0): rotateY is negative, facing inward to left
-            // -----------------------------------------------------------------
-            let transform = '';
-            let filter = 'none';
-            let opacity = 0;
-            let zIndex = 0;
-            let isClickable = false;
-
-            if (isMobile) {
-              // --- MOBILE (under 768px): Matches desktop 5-card curved arc ---
-              if (offset === 0) {
-                // Center photo: flat, prominent, scale 1, sharp
-                transform = 'translate3d(0, 0, 0px) rotateY(0deg) scale(1)';
-                filter = 'blur(0px)';
-                opacity = 1;
-                zIndex = 30;
-                isClickable = true;
-              } else if (offset === -1) {
-                // Immediate left card: gentle 22deg angle, sharp, clearly visible
-                transform = 'translate3d(calc(-82% - 10px), 0, -40px) rotateY(22deg) scale(0.92)';
-                filter = 'blur(0px)';
-                opacity = 0.92;
-                zIndex = 25;
-                isClickable = true;
-              } else if (offset === 1) {
-                // Immediate right card: gentle -22deg angle, sharp, clearly visible
-                transform = 'translate3d(calc(82% + 10px), 0, -40px) rotateY(-22deg) scale(0.92)';
-                filter = 'blur(0px)';
-                opacity = 0.92;
-                zIndex = 25;
-                isClickable = true;
-              } else if (offset === -2) {
-                // Outer left peek: visible entering the 3D curve
-                transform = 'translate3d(calc(-156% - 16px), 0, -90px) rotateY(36deg) scale(0.82)';
-                filter = 'blur(0.5px)';
-                opacity = 0.45;
-                zIndex = 15;
-                isClickable = true;
-              } else if (offset === 2) {
-                // Outer right peek: visible entering the 3D curve
-                transform = 'translate3d(calc(156% + 16px), 0, -90px) rotateY(-36deg) scale(0.82)';
-                filter = 'blur(0.5px)';
-                opacity = 0.45;
-                zIndex = 15;
-                isClickable = true;
-              } else {
-                // Photos in rear of 3D cylinder
-                const dir = offset > 0 ? 1 : -1;
-                transform = `translate3d(${dir * 220}%, 0, -160px) rotateY(${dir * -55}deg) scale(0.7)`;
-                filter = 'blur(2px)';
-                opacity = 0;
-                zIndex = 0;
-              }
-            } else {
-              // --- DESKTOP (768px and up) ---
-              // 3 photos visible in center + 2 side peeks
-              if (offset === 0) {
-                // Center photo: flat, 22vw wide (max 340px), scale 1
-                transform = 'translate3d(0, 0, 0px) rotateY(0deg) scale(1)';
-                filter = 'blur(0px)';
-                opacity = 1;
-                zIndex = 30;
-                isClickable = true;
-              } else if (offset === -1) {
-                // Immediate left: rotateY +25deg, scale 0.94, sharp
-                transform = 'translate3d(calc(-100% - 16px), 0, -45px) rotateY(25deg) scale(0.94)';
-                filter = 'blur(0px)';
-                opacity = 0.95;
-                zIndex = 25;
-                isClickable = true;
-              } else if (offset === 1) {
-                // Immediate right: rotateY -25deg, scale 0.94, sharp
-                transform = 'translate3d(calc(100% + 16px), 0, -45px) rotateY(-25deg) scale(0.94)';
-                filter = 'blur(0px)';
-                opacity = 0.95;
-                zIndex = 25;
-                isClickable = true;
-              } else if (offset === -2) {
-                // Far left peek: rotateY +42deg, scale 0.86, blur 1px, opacity 0.6
-                transform = 'translate3d(calc(-195% - 32px), 0, -120px) rotateY(42deg) scale(0.86)';
-                filter = 'blur(1px)';
-                opacity = 0.6;
-                zIndex = 15;
-                isClickable = true;
-              } else if (offset === 2) {
-                // Far right peek: rotateY -42deg, scale 0.86, blur 1px, opacity 0.6
-                transform = 'translate3d(calc(195% + 32px), 0, -120px) rotateY(-42deg) scale(0.86)';
-                filter = 'blur(1px)';
-                opacity = 0.6;
-                zIndex = 15;
-                isClickable = true;
-              } else {
-                // Non-visible photos on back of cylinder
-                const dir = offset > 0 ? 1 : -1;
-                transform = `translate3d(${dir * 280}%, 0, -220px) rotateY(${dir * -60}deg) scale(0.7)`;
-                filter = 'blur(3px)';
-                opacity = 0;
-                zIndex = 0;
-              }
-            }
+            const isPreloaded = idx < 4;
+            const styleState = getCardStyle(offset);
 
             return (
               <div
                 key={photo.id}
-                onClick={() => isClickable && handlePanelClick(offset)}
+                onClick={() => styleState.isClickable && handleCardClick(offset)}
                 style={{
-                  transform,
-                  filter,
-                  opacity,
-                  zIndex,
-                  width: isMobile ? 'min(58vw, 240px)' : 'min(22vw, 340px)',
-                  aspectRatio: '3 / 4',
-                  transition: prefersReducedMotion 
-                    ? 'none' 
-                    : `transform ${CURVED_CAROUSEL_CONFIG.transitionDuration}ms ${CURVED_CAROUSEL_CONFIG.transitionEase}, opacity ${CURVED_CAROUSEL_CONFIG.transitionDuration}ms ${CURVED_CAROUSEL_CONFIG.transitionEase}, filter ${CURVED_CAROUSEL_CONFIG.transitionDuration}ms ${CURVED_CAROUSEL_CONFIG.transitionEase}`,
-                  willChange: 'transform, opacity, filter',
-                  pointerEvents: isClickable ? 'auto' : 'none',
+                  transform: styleState.transform,
+                  opacity: styleState.opacity,
+                  zIndex: styleState.zIndex,
+                  filter: styleState.filter,
+                  transformOrigin: isMobile ? 'center center' : 'bottom center',
+                  width: isMobile ? 'min(70vw, 260px)' : 'min(70vw, 600px)',
+                  aspectRatio: isMobile ? '4 / 5' : '16 / 10',
+                  transition: prefersReducedMotion
+                    ? 'none'
+                    : `transform ${GALLERY_CONFIG.transitionDuration}ms ${GALLERY_CONFIG.transitionEase}, opacity ${GALLERY_CONFIG.transitionDuration}ms ${GALLERY_CONFIG.transitionEase}, filter ${GALLERY_CONFIG.transitionDuration}ms ${GALLERY_CONFIG.transitionEase}`,
+                  willChange: 'transform, opacity',
+                  pointerEvents: styleState.isClickable ? 'auto' : 'none',
                   WebkitBackfaceVisibility: 'hidden',
                   backfaceVisibility: 'hidden',
                 }}
-                className={`absolute rounded-[20px] sm:rounded-[24px] overflow-hidden bg-slate-900 border border-slate-200/80 shadow-2xl ${
-                  isClickable ? 'cursor-pointer' : ''
+                className={`absolute rounded-xl sm:rounded-2xl overflow-hidden bg-slate-900 border border-white/60 shadow-[0_18px_45px_-12px_rgba(0,0,0,0.38)] ${
+                  styleState.isClickable ? 'cursor-pointer' : ''
                 }`}
               >
-                {/* STRICT: PHOTOS ONLY - NO TEXT, NO CAPTIONS, NO OVERLAYS */}
                 <img
                   src={resolveImageUrl(photo.src)}
                   alt={photo.alt}
                   loading={isPreloaded ? 'eager' : 'lazy'}
-                  width={450}
-                  height={600}
-                  className="w-full h-full object-cover select-none pointer-events-none transition-transform duration-700"
+                  width={isMobile ? 480 : 800}
+                  height={isMobile ? 600 : 500}
+                  className="w-full h-full object-cover select-none pointer-events-none"
                 />
               </div>
             );
           })}
         </div>
-
       </div>
 
-      {/* =========================================================================
-          CONTROLS: PREV/NEXT ARROW BUTTONS + PROGRESS DOTS (VISIBLE ON ALL SCREENS)
-          ========================================================================= */}
-      <div className="flex items-center justify-center gap-2.5 sm:gap-3 mt-4 sm:mt-6 px-4">
+      {/* Controls: Prev/Next Arrows & Progress Dots */}
+      <div className="flex items-center justify-center gap-2.5 sm:gap-3 mt-5 sm:mt-7 px-4 relative z-50">
         <button
           type="button"
           onClick={() => {
@@ -467,7 +431,6 @@ export default function Gallery({ gallery }) {
           <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
         </button>
 
-        {/* Progress dots indicating slide position */}
         <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200/60 shadow-2xs">
           {photos.slice(0, Math.min(photos.length, 6)).map((_, i) => (
             <button
@@ -479,7 +442,9 @@ export default function Gallery({ gallery }) {
                 scheduleResume();
               }}
               className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                (currentIndex % 6) === i ? 'w-5 bg-[#163b2f]' : 'w-1.5 bg-slate-300 hover:bg-slate-400'
+                currentIndex % 6 === i
+                  ? 'w-5 bg-[#163b2f]'
+                  : 'w-1.5 bg-slate-300 hover:bg-slate-400'
               }`}
               aria-label={`Go to slide ${i + 1}`}
             />
@@ -499,7 +464,6 @@ export default function Gallery({ gallery }) {
           <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-slate-700" />
         </button>
       </div>
-
     </section>
   );
 }

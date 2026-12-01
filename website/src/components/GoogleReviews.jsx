@@ -1,11 +1,12 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { Star, ChevronLeft, ChevronRight, Quote, CheckCircle2, Award, ExternalLink } from 'lucide-react';
+import { Star, ChevronLeft, ChevronRight, Quote, CheckCircle2, ArrowUpRight } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
+import SectionHeader from './SectionHeader';
 
 /**
  * Official 4-color Google "G" SVG mark
  */
-function GoogleLogo({ className = 'h-6 w-6' }) {
+function GoogleLogo({ className = 'h-5 w-5' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
       <path
@@ -28,14 +29,14 @@ function GoogleLogo({ className = 'h-6 w-6' }) {
   );
 }
 
-function StarRow({ count = 5, sizeClass = 'h-4 w-4' }) {
+function StarRow({ count = 5, sizeClass = 'h-3.5 w-3.5' }) {
   return (
     <div className="flex items-center gap-0.5" aria-label={`${count} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, idx) => (
         <Star
           key={idx}
           className={`${sizeClass} ${
-            idx < Math.round(count) ? 'fill-[#FBBC05] text-[#FBBC05]' : 'fill-gray-200 text-gray-200'
+            idx < Math.round(count) ? 'fill-[#FBBC05] text-[#FBBC05]' : 'fill-slate-200 text-slate-200'
           }`}
         />
       ))}
@@ -44,163 +45,174 @@ function StarRow({ count = 5, sizeClass = 'h-4 w-4' }) {
 }
 
 /**
- * Google Reviews carousel modelled after alleppeygt.com
+ * Polished Guest Testimonials & Google Rating section
  */
 export default function GoogleReviews() {
   const scrollContainerRef = useRef(null);
-  const [canScroll, setCanScroll] = useState(true);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
 
   const { averageRating = 4.9, totalReviews = 710, reviews = [] } = shikaraConfig.googleReviewsData || {};
 
+  const updateScrollState = () => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 12);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 12);
+  };
+
   useEffect(() => {
-    const checkOverflow = () => {
-      const el = scrollContainerRef.current;
-      if (el) {
-        setCanScroll(el.scrollWidth > el.clientWidth + 4);
-      }
-    };
-    checkOverflow();
-    window.addEventListener('resize', checkOverflow);
-    return () => window.removeEventListener('resize', checkOverflow);
+    updateScrollState();
+    window.addEventListener('resize', updateScrollState);
+    return () => window.removeEventListener('resize', updateScrollState);
   }, [reviews.length]);
 
   const handleScroll = (direction) => {
     const el = scrollContainerRef.current;
     if (!el) return;
-    const step = Math.max(300, el.clientWidth * 0.8);
+    const step = Math.max(300, el.clientWidth * 0.78);
     el.scrollBy({ left: direction === 'left' ? -step : step, behavior: 'smooth' });
   };
 
   if (reviews.length === 0) return null;
 
   return (
-    <section id="google-reviews" className="bg-[#FAFBF9] py-12 sm:py-16 border-y border-gray-100 scroll-mt-20">
+    <section id="reviews" className="relative py-12 sm:py-16 bg-[#f6f8f5] border-y border-emerald-900/10 scroll-mt-20 overflow-hidden">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Top Header Row: Google Logo + Heading + Overall Rating + Arrows */}
-        <div className="mb-8 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        {/* 1. Centered Editorial Section Header matching the site model */}
+        <SectionHeader
+          eyebrow="GUEST STORIES"
+          title={
+            <>
+              What Our <span className="italic font-normal text-[#16A34A]">Happy Clients</span> Say
+            </>
+          }
+          subtitle="Real stories from couples, families, and travelers who cruised Alleppey's peaceful village canals with us."
+          className="mb-6 sm:mb-8"
+        />
 
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-            {/* Google Badge & Title */}
-            <div className="flex items-center gap-4">
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-gray-100 bg-white shadow-sm">
-                <GoogleLogo className="h-7 w-7" />
-              </span>
-              <div>
-                <h2 className="font-serif text-3xl font-bold leading-none text-[#0B3B2B] md:text-4xl tracking-tight">
-                  Google Reviews
-                </h2>
-                <p className="mt-1.5 text-sm text-gray-500">
-                  Real experiences from our guests
-                </p>
-              </div>
+        {/* 2. Sleek Compact Google Rating Summary Pill + Desktop Controls */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-7 sm:mb-9">
+          
+          {/* Google Verified Summary Pill */}
+          <div className="inline-flex items-center gap-3.5 bg-white px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl border border-slate-200/80 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0">
+              <GoogleLogo className="w-5 h-5" />
             </div>
-
-            {/* Summary Score & Stars */}
-            <div className="flex items-center gap-4 sm:pl-6 sm:border-l sm:border-gray-200">
-              <span className="font-serif text-4xl font-bold leading-none text-[#0B3B2B]">
+            <div className="flex items-center gap-3">
+              <span className="font-serif text-2xl sm:text-3xl font-bold text-[#004730] leading-none">
                 {averageRating.toFixed(1)}
               </span>
-              <div>
-                <StarRow count={averageRating} sizeClass="h-4 w-4" />
-                <p className="mt-1 text-sm text-gray-500">
-                  {totalReviews}+ reviews
+              <div className="border-l border-slate-200 pl-3">
+                <StarRow count={averageRating} sizeClass="h-3.5 w-3.5" />
+                <p className="text-[11px] sm:text-xs font-medium text-slate-500 mt-1 leading-none">
+                  Based on <strong className="text-slate-800">{totalReviews}+ Google reviews</strong>
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Prev / Next Controls */}
-          <div className={`gap-3 self-end lg:self-auto ${canScroll ? 'flex' : 'hidden'}`}>
+          {/* Navigation Arrows */}
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => handleScroll('left')}
-              aria-label="Previous reviews"
-              className="grid h-11 w-11 place-items-center rounded-full border border-gray-200 bg-white text-gray-600 transition-colors hover:border-[#0B5138] hover:text-[#0B5138] cursor-pointer"
+              disabled={!canScrollLeft}
+              aria-label="Previous client reviews"
+              className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
+                canScrollLeft
+                  ? 'bg-white border-slate-300 text-[#004730] hover:bg-[#004730] hover:text-white hover:border-[#004730] shadow-xs'
+                  : 'bg-white/60 border-slate-200 text-slate-300 cursor-default'
+              }`}
             >
-              <ChevronLeft className="h-5 w-5" />
+              <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               type="button"
               onClick={() => handleScroll('right')}
-              aria-label="Next reviews"
-              className="grid h-11 w-11 place-items-center rounded-full bg-[#0B5138] text-white transition-colors hover:bg-[#093F2C] cursor-pointer"
+              disabled={!canScrollRight}
+              aria-label="Next client reviews"
+              className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                canScrollRight
+                  ? 'bg-[#004730] text-white hover:bg-[#083526] shadow-md hover:scale-105'
+                  : 'bg-emerald-950/20 text-white/70 cursor-default'
+              }`}
             >
-              <ChevronRight className="h-5 w-5" />
+              <ChevronRight className="w-5 h-5" />
             </button>
           </div>
 
         </div>
 
-        {/* Review Cards Carousel */}
+        {/* 3. Polished Review Cards Carousel */}
         <div
           ref={scrollContainerRef}
-          className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:mx-0 md:px-0"
+          onScroll={updateScrollState}
+          className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 sm:gap-5 overflow-x-auto px-4 pb-4 md:mx-0 md:px-0"
         >
           {reviews.map((review, idx) => (
             <article
               key={idx}
-              className="flex w-[85%] shrink-0 snap-center flex-col rounded-2xl border border-gray-100 bg-white p-6 shadow-[0_1px_3px_rgba(16,24,40,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(11,81,56,0.10)] sm:w-[46%] lg:w-[calc(25%-0.75rem)]"
+              className="group relative flex w-[84%] shrink-0 snap-center flex-col rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-[0_8px_28px_-10px_rgba(0,71,48,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-600/30 hover:shadow-[0_20px_40px_-12px_rgba(0,71,48,0.16)] sm:w-[46%] lg:w-[calc(33.333%-0.9rem)] xl:w-[calc(25%-0.95rem)]"
             >
-              {/* Stars & Quote Mark */}
-              <div className="mb-5 flex items-start justify-between">
+              {/* Top Bar: Stars + Trip Badge */}
+              <div className="flex items-center justify-between gap-2 mb-4">
                 <StarRow count={review.rating} sizeClass="h-4 w-4" />
-                <Quote className="h-6 w-6 shrink-0 text-[#0B5138]/25 fill-[#0B5138]/25" />
+                {review.tripTag && (
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#004730] bg-emerald-50 border border-emerald-200/70 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                    {review.tripTag}
+                  </span>
+                )}
               </div>
 
-              {/* Guest Name */}
-              <h3 className="mb-3 font-serif text-lg font-bold text-[#0B3B2B] line-clamp-1">
-                {review.name}
-              </h3>
+              {/* Quote Accent + Review Copy */}
+              <div className="relative mb-6 flex-grow">
+                <Quote className="w-7 h-7 text-emerald-700/12 fill-emerald-700/10 mb-2" aria-hidden="true" />
+                <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 font-normal">
+                  &ldquo;{review.text}&rdquo;
+                </p>
+              </div>
 
-              {/* Review Text */}
-              <p className="mb-6 text-[15px] leading-relaxed text-gray-600 line-clamp-4">
-                {review.text}
-              </p>
-
-              {/* Footer: Avatar + Date + Official Google Icon */}
-              <div className="mt-auto flex items-center gap-3 border-t border-gray-100 pt-4">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#0B5138]/10 text-xs font-bold text-[#0B5138]">
+              {/* Author & Google Verification Footer */}
+              <div className="mt-auto pt-4 border-t border-slate-100 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#004730] to-emerald-600 text-white font-serif font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
                   {review.name.charAt(0)}
-                </span>
-                <span className="text-sm text-gray-500">
-                  {review.date}
-                </span>
-                <GoogleLogo className="ml-auto h-4 w-4 shrink-0" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-serif text-base font-bold text-[#004730] leading-tight truncate">
+                    {review.name}
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5 truncate">
+                    {review.location || review.date}
+                  </p>
+                </div>
+                <div
+                  className="w-7 h-7 rounded-full bg-slate-50 border border-slate-200/80 flex items-center justify-center shrink-0"
+                  title="Verified Google Guest"
+                >
+                  <GoogleLogo className="w-3.5 h-3.5" />
+                </div>
               </div>
             </article>
           ))}
         </div>
 
-        {/* Bottom Trust & Google Maps Bar */}
-        <div className="mt-6 flex flex-col gap-6 rounded-2xl bg-[#F1F5F0] p-6 lg:flex-row lg:items-center lg:gap-8">
-          <p className="font-serif text-xl font-bold leading-snug text-[#0B3B2B] lg:border-r lg:border-gray-300 lg:pr-8">
-            Memorable backwater rides,
-            <br className="hidden sm:block" /> crafted personally.
-          </p>
-
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8 lg:flex-1">
+        {/* 4. Rich Evergreen Trust & Action Banner */}
+        <div className="mt-6 sm:mt-8 rounded-3xl bg-[#004730] text-white p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-lg shadow-emerald-950/15">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
             <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-[#0B5138]">
-                <CheckCircle2 className="h-5 w-5" />
-              </span>
-              <div>
-                <p className="text-sm font-bold text-[#0B3B2B]">Verified reviews</p>
-                <p className="text-sm text-gray-500 lg:whitespace-nowrap">Real Shikara cruise guests</p>
+              <div className="w-11 h-11 rounded-2xl bg-white flex items-center justify-center shrink-0 shadow-sm">
+                <GoogleLogo className="w-6 h-6" />
               </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-[#0B5138]">
-                <Award className="h-5 w-5" />
-              </span>
               <div>
-                <p className="text-sm font-bold text-[#0B3B2B] lg:whitespace-nowrap">
-                  {totalReviews}+ guest ratings
+                <p className="font-serif text-lg sm:text-xl font-bold text-white leading-tight">
+                  Rated {averageRating.toFixed(1)}/5 by Happy Travelers
                 </p>
-                <p className="text-sm text-gray-500 lg:whitespace-nowrap">
-                  {averageRating.toFixed(1)} out of 5 on Google
-                </p>
+                <div className="flex items-center gap-1.5 text-xs text-emerald-100/90 mt-0.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                  <span>{totalReviews}+ verified private Shikara journeys at Punnamada Jetty</span>
+                </div>
               </div>
             </div>
           </div>
@@ -209,10 +221,11 @@ export default function GoogleReviews() {
             href={shikaraConfig.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B5138] px-6 py-3.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#093F2C] lg:shrink-0"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-emerald-50 text-[#004730] font-bold text-xs sm:text-sm shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] shrink-0"
           >
-            <span>Read more reviews</span>
-            <ExternalLink className="h-4 w-4" />
+            <GoogleLogo className="w-4 h-4" />
+            <span>View All Reviews on Google</span>
+            <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
           </a>
         </div>
 

@@ -299,36 +299,48 @@ export const shikaraConfig = {
     reviews: [
       {
         name: 'Arjun & Meera Nair',
+        location: 'Kochi • Couple',
+        tripTag: '3h Sunset Cruise',
         rating: 5,
         date: '2 weeks ago',
         text: 'Booked the 3-hour JOLLY CRUISE private Shikara for sunset. Our captain took us deep into tiny village canals under bamboo bridges where big houseboats cannot enter. Super peaceful and transparent ₹1,000 advance.'
       },
       {
         name: 'David & Sarah Thomas',
+        location: 'London, UK • Couple',
+        tripTag: '3h Morning Ride',
         rating: 5,
         date: '3 weeks ago',
-        text: 'Best way to see Alleppey backwaters in half the price of a day houseboat. Clean cushioned seats, shady canopy, and stopping for hot Kerala tea and pazham pori along the canal bank made our morning unforgettable.'
+        text: 'Best way to see Alleppey backwaters at a fraction of houseboat cost. Clean cushioned seats, shady canopy, and stopping for hot Kerala tea and pazham pori along the canal bank made our morning unforgettable.'
       },
       {
         name: 'Priya Venkatesh',
+        location: 'Chennai • Family of 5',
+        tripTag: '4h Sunrise Explorer',
         rating: 5,
         date: '1 month ago',
         text: 'Picked the 6:00 AM sunrise 4-hour explorer ride with parents and kids. Saw water lily lagoons, below-sea-level Kuttanad paddy fields, and kingfishers with zero boat traffic. Punnamada Jetty boarding was effortless.'
       },
       {
         name: 'Rahul Deshmukh',
+        location: 'Pune • Group of 4',
+        tripTag: '2h Canal Glimpse',
         rating: 5,
         date: '1 month ago',
         text: 'Direct WhatsApp booking was confirmed in two minutes! Paid ₹1,000 advance on UPI and settled the rest at the jetty. No hidden fuel charges or pushy middlemen — genuinely honest local boatmen.'
       },
       {
         name: 'Elena & Lukas Weber',
+        location: 'Munich • Couple',
+        tripTag: '2h Village Canals',
         rating: 5,
         date: '2 months ago',
         text: 'So quiet compared to motorised tourist ferries. Gliding beneath the palms on MS. NIDHI and crossing Vembanad Lake at golden hour was the highlight of our entire Kerala trip.'
       },
       {
         name: 'Karthik Subramanian',
+        location: 'Bengaluru • Family of 6',
+        tripTag: '4h Royal Shikara',
         rating: 5,
         date: '2 months ago',
         text: 'Took our family of 6 on the Royal Backwater Shikara. Everyone sat comfortably on the plush daybed and cane chairs. Stopping at a traditional village toddy shop for karimeen and kappa was brilliant!'

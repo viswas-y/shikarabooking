@@ -295,7 +295,7 @@ export const shikaraConfig = {
   // Verified Google Reviews
   googleReviewsData: {
     averageRating: 4.9,
-    totalReviews: 710,
+    totalReviews: 120,
     reviews: [
       {
         name: 'Arjun & Meera Nair',

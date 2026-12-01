@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { Star, ChevronLeft, ChevronRight, Quote, CheckCircle2, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
 import SectionHeader from './SectionHeader';
 
@@ -199,54 +199,6 @@ export default function GoogleReviews() {
               </div>
             </article>
           ))}
-        </div>
-
-        {/* 4. Sleek Luxury Emerald Trust & Google CTA Banner */}
-        <div className="relative overflow-hidden mt-7 sm:mt-9 rounded-[28px] bg-gradient-to-br from-[#062419] via-[#004730] to-[#0c5c41] text-white p-5 sm:p-7 lg:px-8 border border-white/10 shadow-[0_20px_50px_-15px_rgba(0,71,48,0.45)] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          {/* Subtle ambient radial light */}
-          <div className="absolute -right-16 -top-16 w-56 h-56 rounded-full bg-emerald-400/15 blur-3xl pointer-events-none" aria-hidden="true" />
-          <div className="absolute -left-16 -bottom-16 w-48 h-48 rounded-full bg-amber-300/10 blur-3xl pointer-events-none" aria-hidden="true" />
-
-          <div className="relative z-10 flex items-start sm:items-center gap-4">
-            {/* Frosted Google Icon Emblem */}
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white shadow-lg flex items-center justify-center shrink-0 ring-4 ring-white/10">
-              <GoogleLogo className="w-6 h-6 sm:w-7 sm:h-7" />
-            </div>
-
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-1">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                  <Star className="w-3 h-3 fill-[#FBBC05] text-[#FBBC05]" />
-                  <span>{averageRating.toFixed(1)} Google Rating</span>
-                </span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-200/90">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
-                  <span>Verified Guests</span>
-                </span>
-              </div>
-
-              <p className="font-serif text-lg sm:text-2xl font-bold text-white leading-snug tracking-tight">
-                Loved by {totalReviews}+ Happy Backwater Guests
-              </p>
-              <p className="text-xs sm:text-sm text-emerald-100/80 mt-0.5 flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
-                <span>Direct private cruises departing daily from Punnamada Jetty</span>
-              </p>
-            </div>
-          </div>
-
-          <a
-            href={shikaraConfig.googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative z-10 group inline-flex items-center justify-center gap-2.5 pl-5 pr-3.5 py-3 rounded-full bg-white hover:bg-emerald-50 text-[#004730] font-bold text-xs sm:text-sm shadow-xl shadow-black/20 transition-all hover:scale-[1.02] active:scale-[0.98] shrink-0"
-          >
-            <GoogleLogo className="w-4 h-4 shrink-0" />
-            <span>View All Reviews on Google</span>
-            <span className="w-7 h-7 rounded-full bg-emerald-100/80 group-hover:bg-[#004730] text-[#004730] group-hover:text-white flex items-center justify-center transition-colors">
-              <ArrowUpRight className="w-4 h-4 stroke-[2.5] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
-          </a>
         </div>
 
       </div>

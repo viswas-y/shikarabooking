@@ -248,27 +248,32 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
 
                 {/* 2. Only Hours, Price & Guests Below Photo */}
                 <div className="pt-3.5 px-1.5">
-                  {/* Row 1: Hours (Left) + Price Pill (Right) */}
-                  <div className="flex items-center justify-between gap-2">
+                  {/* Row 1: Hours (Left) + Hourly Price (Right) */}
+                  <div className="flex items-baseline justify-between gap-2">
                     <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug truncate">
                       {ride.durationHours} Hour Ride
                     </h3>
-                    <span className="shrink-0 px-3.5 py-1 rounded-full bg-[#163b2f] text-white text-xs sm:text-sm font-bold shadow-xs">
-                      ₹{ride.basePrice.toLocaleString('en-IN')}
-                    </span>
+                    <div className="shrink-0 flex items-baseline gap-1">
+                      <span className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
+                        ₹{Math.round(ride.basePrice / ride.durationHours).toLocaleString('en-IN')}
+                      </span>
+                      <span className="text-xs font-medium text-slate-500">
+                        / hour
+                      </span>
+                    </div>
                   </div>
 
                   {/* Row 2: Guests Limit Pill */}
                   <div className="mt-2.5">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
-                      <Users className="w-3.5 h-3.5 text-[#163b2f]" />
+                      <Users className="w-3.5 h-3.5 text-[#16A34A]" />
                       <span>Up to 6 Guests</span>
                     </span>
                   </div>
                 </div>
               </div>
 
-              {/* 3. Bottom Full-Width Dark Pill Button */}
+              {/* 3. Bottom Full-Width Green Pill Button */}
               <div className="pt-4 px-1 pb-0.5">
                 <button
                   type="button"
@@ -276,7 +281,7 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                     e.stopPropagation();
                     handleRideNavigate(ride);
                   }}
-                  className="w-full py-3 sm:py-3.5 rounded-full bg-[#163b2f] hover:bg-[#0f2921] text-white font-bold text-xs sm:text-sm tracking-wide shadow-sm transition-all duration-200 hover:scale-[1.01] active:scale-[0.98] cursor-pointer"
+                  className="w-full py-3 sm:py-3.5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs sm:text-sm tracking-wide shadow-md shadow-emerald-600/20 transition-all duration-200 hover:scale-[1.01] active:scale-[0.98] cursor-pointer"
                 >
                   Book Now
                 </button>

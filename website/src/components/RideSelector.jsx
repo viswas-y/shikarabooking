@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Sparkles, ChevronLeft, ChevronRight, Users } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
 import SectionHeader from './SectionHeader';
 
@@ -122,7 +122,7 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
       <SectionHeader
         eyebrow="CRUISE DURATION"
         title="Choose Your Cruise"
-        subtitle="Private Shikara rides from 2 to 4 hours. Swipe side-to-side or tap any ride to explore full route stops."
+        subtitle="Private Shikara rides for 2, 3, or 4 hours. Swipe side-to-side or tap any card to book."
         className="mb-6 sm:mb-8 px-4"
       />
 
@@ -218,20 +218,13 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                 <div className="relative w-full aspect-[4/3.6] rounded-[18px] sm:rounded-[22px] overflow-hidden bg-slate-900">
                   <img
                     src={activePhoto}
-                    alt={ride.name}
+                    alt={`${ride.durationHours} Hour Private Shikara Ride`}
                     loading="eager"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 select-none pointer-events-none"
                   />
 
                   {/* Subtle bottom vignette so mini dots stay legible */}
                   <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/45 to-transparent pointer-events-none" />
-
-                  {/* Top-Left Translucent Dark Pill Badge (matching "20% off") */}
-                  <div className="absolute top-3 left-3 z-10">
-                    <span className="inline-block px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-semibold tracking-wide shadow-xs">
-                      {ride.isPopular ? 'Most Popular' : 'Private Boat'}
-                    </span>
-                  </div>
 
                   {/* Bottom-Center Mini Photo Switcher Dots */}
                   {photosList.length > 1 && (
@@ -253,30 +246,23 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                   )}
                 </div>
 
-                {/* 2. Details Below Photo */}
+                {/* 2. Only Hours, Price & Guests Below Photo */}
                 <div className="pt-3.5 px-1.5">
-                  {/* Row 1: Title (Left) + Dark Price Pill (Right) */}
+                  {/* Row 1: Hours (Left) + Price Pill (Right) */}
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug truncate">
                       {ride.durationHours} Hour Ride
                     </h3>
-                    <span className="shrink-0 px-3 py-1 rounded-full bg-[#163b2f] text-white text-xs sm:text-[13px] font-bold shadow-xs">
+                    <span className="shrink-0 px-3.5 py-1 rounded-full bg-[#163b2f] text-white text-xs sm:text-sm font-bold shadow-xs">
                       ₹{ride.basePrice.toLocaleString('en-IN')}
                     </span>
                   </div>
 
-                  {/* Row 2: 2-line Short Description */}
-                  <p className="text-xs sm:text-[13px] text-slate-500 font-normal leading-relaxed mt-1.5 line-clamp-2">
-                    {ride.shortDescription}
-                  </p>
-
-                  {/* Row 3: 2 Small Rounded Gray Tag Pills */}
-                  <div className="flex flex-wrap items-center gap-1.5 mt-3">
-                    <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] font-semibold">
-                      {ride.isPopular ? 'Best Seller' : 'Up to 6 Guests'}
-                    </span>
-                    <span className="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] font-semibold">
-                      {ride.stopsCount} Stops · ★ {ride.rating || '4.9'}
+                  {/* Row 2: Guests Limit Pill */}
+                  <div className="mt-2.5">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                      <Users className="w-3.5 h-3.5 text-[#163b2f]" />
+                      <span>Up to 6 Guests</span>
                     </span>
                   </div>
                 </div>

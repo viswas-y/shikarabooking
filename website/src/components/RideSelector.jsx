@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Star, ArrowUpRight, Sparkles } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Star, Heart, MapPin, Send, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
 import SectionHeader from './SectionHeader';
 
@@ -16,266 +16,365 @@ const SNOWFLAKES = [
   { left: '94%', size: 17, sway: '-6px', duration: '4.0s', delay: '1.4s' },
 ];
 
+// Minimalist route path variants for each ride duration's mini map box
+const ROUTE_SVGS = [
+  // 2h Village Canals
+  'M 14 58 L 28 56 L 34 44 L 54 40 L 66 26 L 84 18',
+  // 3h Classic Backwaters & Lake
+  'M 12 60 L 24 58 L 22 44 L 38 38 L 46 24 L 68 28 L 76 14 L 90 12',
+  // 4h Deep Kuttanad Explorer
+  'M 12 60 L 22 50 L 18 36 L 36 30 L 42 18 L 62 24 L 74 36 L 86 22 L 94 12',
+];
+
+const LEVEL_STYLES = [
+  { label: 'Canal Glimpse', barWidth: '48%', barColor: 'bg-emerald-400' },
+  { label: 'Most Popular', barWidth: '72%', barColor: 'bg-sky-400' },
+  { label: 'Deep Explorer', barWidth: '92%', barColor: 'bg-amber-400' },
+];
+
 export default function RideSelector({ onSelectDuration, onNavigate }) {
   const rides = shikaraConfig.rides || [];
-  
-  const [currentIndex, setCurrentIndex] = useState(1); // 3 Hours default (Most Popular)
+
+  const [currentIndex, setCurrentIndex] = useState(1); // 3 Hours default centered
   const [isPaused, setIsPaused] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [favorites, setFavorites] = useState({});
+  const directionRef = useRef(1); // Side-to-side ping-pong direction (+1 right, -1 left)
 
-  // Touch handling for mobile swipe
-  const touchStartX = useRef(null);
-  const touchStartY = useRef(null);
+  const scrollTrackRef = useRef(null);
+  const cardRefs = useRef([]);
+  const isProgrammaticScroll = useRef(false);
 
-  // Auto-play interval (every 3.5s when not paused)
+  const scrollToCard = useCallback((idx, smooth = true) => {
+    const track = scrollTrackRef.current;
+    const card = cardRefs.current[idx];
+    if (!track || !card) return;
+
+    const targetLeft = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
+    isProgrammaticScroll.current = true;
+    track.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: smooth ? 'smooth' : 'auto',
+    });
+    setCurrentIndex(idx);
+
+    setTimeout(() => {
+      isProgrammaticScroll.current = false;
+    }, smooth ? 600 : 50);
+  }, []);
+
+  // Center the Popular 3h ride on initial load without scrolling the page vertically
   useEffect(() => {
-    if (isPaused || isAnimating || rides.length === 0) return;
+    const timer = setTimeout(() => {
+      scrollToCard(1, false);
+    }, 60);
+    return () => clearTimeout(timer);
+  }, [scrollToCard]);
+
+  // Gentle side-to-side auto scroll animation when idle (pauses on hover/touch)
+  useEffect(() => {
+    if (isPaused || rides.length <= 1) return;
     const timer = setInterval(() => {
-      goToNext();
-    }, 3500);
+      let nextIdx = currentIndex + directionRef.current;
+      if (nextIdx >= rides.length) {
+        directionRef.current = -1;
+        nextIdx = rides.length - 2;
+      } else if (nextIdx < 0) {
+        directionRef.current = 1;
+        nextIdx = 1;
+      }
+      scrollToCard(nextIdx, true);
+    }, 3600);
+
     return () => clearInterval(timer);
-  }, [isPaused, isAnimating, currentIndex, rides.length]);
+  }, [isPaused, currentIndex, rides.length, scrollToCard]);
 
-  const goToNext = () => {
-    if (isAnimating || rides.length === 0) return;
-    setIsAnimating(true);
-    setCurrentIndex((prev) => (prev + 1) % rides.length);
-    setTimeout(() => setIsAnimating(false), 550);
-  };
+  // Sync active tab when user scrolls horizontally by hand
+  const handleTrackScroll = () => {
+    if (isProgrammaticScroll.current) return;
+    const track = scrollTrackRef.current;
+    if (!track) return;
 
-  const goToPrev = () => {
-    if (isAnimating || rides.length === 0) return;
-    setIsAnimating(true);
-    setCurrentIndex((prev) => (prev === 0 ? rides.length - 1 : prev - 1));
-    setTimeout(() => setIsAnimating(false), 550);
-  };
+    const centerX = track.scrollLeft + track.clientWidth / 2;
+    let closestIdx = 0;
+    let minDist = Infinity;
 
-  const handleCardClick = (ride, isCenter) => {
-    if (!isCenter) {
-      // If user clicks a peeking side card, bring it to center
-      const targetIdx = rides.findIndex((r) => r.id === ride.id);
-      if (targetIdx !== -1) setCurrentIndex(targetIdx);
-      return;
+    cardRefs.current.forEach((card, idx) => {
+      if (!card) return;
+      const cardCenter = card.offsetLeft + card.clientWidth / 2;
+      const dist = Math.abs(centerX - cardCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closestIdx = idx;
+      }
+    });
+
+    if (closestIdx !== currentIndex) {
+      setCurrentIndex(closestIdx);
     }
+  };
 
+  const handleRideNavigate = (ride) => {
     if (onSelectDuration) onSelectDuration(ride.durationHours);
     if (onNavigate) {
       onNavigate(`/shikara-ride-${ride.durationHours}-hours`);
     }
   };
 
-  // Touch swipe events for mobile
-  const handleTouchStart = (e) => {
-    setIsPaused(true);
-    touchStartX.current = e.touches[0].clientX;
-    touchStartY.current = e.touches[0].clientY;
-  };
-
-  const handleTouchEnd = (e) => {
-    setIsPaused(false);
-    if (!touchStartX.current || !touchStartY.current) return;
-    const diffX = touchStartX.current - e.changedTouches[0].clientX;
-    const diffY = touchStartY.current - e.changedTouches[0].clientY;
-
-    if (Math.abs(diffX) > Math.abs(diffY)) {
-      if (diffX > 40) goToNext();
-      else if (diffX < -40) goToPrev();
-    }
-    touchStartX.current = null;
-    touchStartY.current = null;
+  const toggleFavorite = (e, rideId) => {
+    e.stopPropagation();
+    setFavorites((prev) => ({ ...prev, [rideId]: !prev[rideId] }));
   };
 
   return (
-    <section 
-      id="rides" 
-      className="pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 px-3 sm:px-6 lg:px-8 max-w-[1360px] mx-auto scroll-mt-20 select-none overflow-hidden"
+    <section
+      id="rides"
+      className="pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 max-w-[1440px] mx-auto scroll-mt-20 select-none overflow-x-clip"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={() => setIsPaused(true)}
+      onTouchEnd={() => setTimeout(() => setIsPaused(false), 2500)}
     >
-      
-      {/* Short & Clean Section Header */}
+      {/* Section Header */}
       <SectionHeader
         eyebrow="CRUISE DURATION"
         title="Choose Your Cruise"
-        subtitle="Private Shikara rides from 2 to 4 hours. Tap any card to explore full route stops & booking."
-        className="mb-6 sm:mb-8"
+        subtitle="Private Shikara rides from 2 to 4 hours. Swipe side-to-side or tap any ride to explore full route stops."
+        className="mb-6 sm:mb-8 px-4"
       />
 
-      {/* Quick Duration Tabs Row */}
-      <div className="flex items-center justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-8 overflow-x-auto no-scrollbar py-1 px-2">
-        {rides.map((ride, idx) => {
-          const isSelected = currentIndex === idx;
-          return (
-            <button
-              key={ride.id}
-              type="button"
-              onClick={() => {
-                if (currentIndex !== idx) {
-                  setCurrentIndex(idx);
+      {/* Quick Duration Tabs + Side Arrows */}
+      <div className="flex items-center justify-center gap-2 sm:gap-3 mb-5 sm:mb-7 px-4">
+        <button
+          type="button"
+          onClick={() => scrollToCard(Math.max(0, currentIndex - 1), true)}
+          disabled={currentIndex === 0}
+          aria-label="Scroll left"
+          className={`hidden sm:flex w-8 h-8 rounded-full border items-center justify-center transition-all cursor-pointer ${
+            currentIndex === 0
+              ? 'border-slate-200 text-slate-300 bg-white/50 cursor-default'
+              : 'border-slate-300 text-slate-700 bg-white hover:bg-slate-100 shadow-2xs'
+          }`}
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+
+        <div className="flex items-center justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
+          {rides.map((ride, idx) => {
+            const isSelected = currentIndex === idx;
+            return (
+              <button
+                key={ride.id}
+                type="button"
+                onClick={() => {
+                  scrollToCard(idx, true);
                   if (onSelectDuration) onSelectDuration(ride.durationHours);
-                }
-              }}
-              className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
-                isSelected
-                  ? 'bg-[#163b2f] text-white shadow-md scale-105'
-                  : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/90 shadow-2xs'
-              }`}
-            >
-              <span>{ride.durationLabel}</span>
-              {ride.isPopular && (
-                <span className={`text-[9px] px-1.5 py-0.2 rounded-full uppercase tracking-wider font-extrabold ${
-                  isSelected ? 'bg-amber-400 text-slate-950' : 'bg-amber-100 text-amber-800'
-                }`}>
-                  Popular
-                </span>
-              )}
-            </button>
-          );
-        })}
+                }}
+                className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                  isSelected
+                    ? 'bg-[#163b2f] text-white shadow-md scale-105'
+                    : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/90 shadow-2xs'
+                }`}
+              >
+                <span>{ride.durationLabel}</span>
+                {ride.isPopular && (
+                  <span
+                    className={`text-[9px] px-1.5 py-0.2 rounded-full uppercase tracking-wider font-extrabold ${
+                      isSelected ? 'bg-amber-400 text-slate-950' : 'bg-amber-100 text-amber-800'
+                    }`}
+                  >
+                    Popular
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => scrollToCard(Math.min(rides.length - 1, currentIndex + 1), true)}
+          disabled={currentIndex === rides.length - 1}
+          aria-label="Scroll right"
+          className={`hidden sm:flex w-8 h-8 rounded-full border items-center justify-center transition-all cursor-pointer ${
+            currentIndex === rides.length - 1
+              ? 'border-slate-200 text-slate-300 bg-white/50 cursor-default'
+              : 'border-slate-300 text-slate-700 bg-white hover:bg-slate-100 shadow-2xs'
+          }`}
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
       </div>
 
       {/* =========================================================================
-          STAGE: CENTER-STAGE CAROUSEL WITH LEFT & RIGHT PEEKING CARDS
-          Modelled on the user reference card (media_1795661509920_da082ae0.jpg):
-          - Full-bleed Shikara boat photo background with rounded corners
-          - Top-Left: Duration Title ("2 Hour Ride", "3 Hour Ride", "4 Hour Ride")
-          - Below Title: "PRIVATE" / "POPULAR" badge (replacing "BEST RATED")
-          - Top-Right: "★ 4.9" Rating badge
-          - Bottom: Single white pill button with Rate on left & "Book now ↗" on right
+          SIDE-TO-SIDE HORIZONTAL SCROLL CARDS (Reference Model: media_1796292651547_3314542f.jpg)
+          - Smooth horizontal snap scrolling with left/right peeking cards
+          - White rounded frame -> Boat photo with top pills, title & Book Ride CTA -> Stats + Mini Route Map
           ========================================================================= */}
-      <div 
-        className="relative w-full max-w-5xl mx-auto h-[445px] xs:h-[465px] sm:h-[495px] flex items-center justify-center overflow-visible"
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
+      <div
+        ref={scrollTrackRef}
+        onScroll={handleTrackScroll}
+        className="flex items-stretch gap-5 sm:gap-7 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar px-[max(8vw,calc(50%-177.5px))] sm:px-[calc(50%-200px)] py-4"
       >
         {rides.map((ride, idx) => {
-          const n = rides.length;
-          let diff = (idx - currentIndex + n) % n;
-          if (diff > n / 2) diff -= n;
-
-          const isCenter = diff === 0;
-          const isLeft = diff === -1;
-          const isRight = diff === 1;
-          const isVisible = isCenter || isLeft || isRight;
-
-          // Compute transform offsets
-          let transform = '';
-          let opacity = 0;
-          let zIndex = 0;
-          let filter = 'none';
-
-          if (isCenter) {
-            transform = 'translate3d(0%, 0, 0) scale(1)';
-            opacity = 1;
-            zIndex = 20;
-          } else if (isLeft) {
-            transform = 'translate3d(-76%, 0, 0) scale(0.86)';
-            opacity = 0.45;
-            zIndex = 10;
-            filter = 'brightness(0.9)';
-          } else if (isRight) {
-            transform = 'translate3d(76%, 0, 0) scale(0.86)';
-            opacity = 0.45;
-            zIndex = 10;
-            filter = 'brightness(0.9)';
-          } else {
-            transform = diff > 1 
-              ? 'translate3d(140%, 0, 0) scale(0.7)' 
-              : 'translate3d(-140%, 0, 0) scale(0.7)';
-            opacity = 0;
-            zIndex = 0;
-          }
-
-          if (!isVisible && opacity === 0) {
-            return null;
-          }
+          const isFav = !!favorites[ride.id];
+          const level = LEVEL_STYLES[idx] || LEVEL_STYLES[1];
+          const routePath = ROUTE_SVGS[idx] || ROUTE_SVGS[1];
 
           return (
-            <div
+            <article
               key={ride.id}
-              onClick={() => handleCardClick(ride, isCenter)}
-              style={{
-                transform: transform,
-                opacity: opacity,
-                zIndex: zIndex,
-                filter: filter,
-                transition: 'transform 550ms cubic-bezier(0.25, 1, 0.5, 1), opacity 550ms ease, filter 550ms ease',
-              }}
-              className={`absolute w-[290px] xs:w-[315px] sm:w-[340px] md:w-[360px] h-[440px] xs:h-[460px] sm:h-[490px] rounded-[28px] sm:rounded-[32px] overflow-hidden shadow-2xl cursor-pointer flex flex-col justify-between bg-slate-950 transition-shadow duration-300 ${
-                isCenter ? 'ring-2 sm:ring-3 ring-emerald-500/40 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)]' : 'hover:opacity-75'
-              }`}
+              ref={(el) => (cardRefs.current[idx] = el)}
+              onClick={() => handleRideNavigate(ride)}
+              className="w-[84vw] max-w-[355px] sm:w-[400px] sm:max-w-[400px] shrink-0 snap-center bg-white rounded-[28px] sm:rounded-[32px] p-3 sm:p-3.5 shadow-[0_18px_45px_-14px_rgba(15,23,42,0.12)] hover:shadow-[0_24px_55px_-14px_rgba(0,71,48,0.18)] border border-slate-100/90 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between group"
             >
-              
-              {/* 1. Full-Bleed Boat Photo Background */}
-              <img
-                src={ride.imageUrl}
-                alt={ride.name}
-                loading={isCenter ? 'eager' : 'lazy'}
-                className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none transition-transform duration-700 hover:scale-105"
-              />
+              {/* 1. Top Boat Photo Container */}
+              <div className="relative w-full aspect-[4/3] rounded-[20px] sm:rounded-[24px] overflow-hidden bg-slate-900">
+                <img
+                  src={ride.imageUrl}
+                  alt={ride.name}
+                  loading="eager"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 select-none pointer-events-none"
+                />
 
-              {/* Gradient overlay for contrast: dark at top, clear center, smooth dark at bottom */}
-              <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/15 to-black/70 pointer-events-none" />
+                {/* Smooth dark gradient at bottom so white title & location shine crisply */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
 
-              {/* 2. Top Portion: Left Title & Badge, Right 4.9 Rating */}
-              <div className="relative z-10 p-5 sm:p-6 flex items-start justify-between w-full select-none pointer-events-none">
+                {/* Top-Right Floating Pill + Heart Button */}
+                <div className="absolute top-3 right-3 flex items-center gap-2 z-10">
+                  <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-slate-800 text-[11px] font-semibold shadow-sm">
+                    {ride.isPopular ? 'Popular' : 'Private'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={(e) => toggleFavorite(e, ride.id)}
+                    aria-label={`Save ${ride.durationHours} hour ride`}
+                    className="w-8 h-8 rounded-full bg-white/95 hover:bg-white text-slate-700 flex items-center justify-center shadow-sm transition-transform hover:scale-110 active:scale-95 cursor-pointer"
+                  >
+                    <Heart
+                      className={`w-4 h-4 transition-colors ${
+                        isFav ? 'fill-rose-500 text-rose-500' : 'text-slate-700'
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {/* Bottom Overlay: Left Title & Location, Right "Book Ride" Pill Button */}
+                <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 flex items-end justify-between gap-2 z-10">
+                  <div className="min-w-0">
+                    <h3 className="text-white font-bold text-lg sm:text-xl leading-tight tracking-tight drop-shadow-sm truncate">
+                      {ride.durationHours} Hour Ride
+                    </h3>
+                    <div className="flex items-center gap-1 text-white/90 text-[11px] sm:text-xs font-medium mt-0.5 truncate">
+                      <MapPin className="w-3.5 h-3.5 text-white/90 shrink-0" />
+                      <span className="truncate">Punnamada · {ride.boatName}</span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleRideNavigate(ride);
+                    }}
+                    className="shrink-0 inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white hover:bg-slate-50 text-slate-900 font-semibold text-xs sm:text-[13px] shadow-md transition-transform hover:scale-[1.03] active:scale-95 cursor-pointer"
+                  >
+                    <span>Book Ride</span>
+                    <Send className="w-3.5 h-3.5 text-slate-800" />
+                  </button>
+                </div>
+              </div>
+
+              {/* 2. Bottom White Details Grid + Mini Route Map */}
+              <div className="pt-3.5 px-1.5 pb-1 grid grid-cols-12 gap-3 items-stretch">
                 
-                {/* Left: Duration Title + Private Badge */}
-                <div>
-                  <h3 className="font-baskerville font-normal text-2xl sm:text-3xl text-white tracking-tight leading-none drop-shadow-lg">
-                    {ride.durationHours} Hour Ride
-                  </h3>
-                  <div className="mt-2.5 inline-flex items-center px-2.5 py-0.5 rounded-md bg-black/45 backdrop-blur-md border border-white/20 text-[10px] sm:text-[11px] font-bold tracking-[0.18em] uppercase text-white/90 shadow-sm">
-                    {ride.isPopular ? 'POPULAR' : 'PRIVATE'}
+                {/* Left Column (7 cols): 3 Top Metrics + Progress Bar & Rating */}
+                <div className="col-span-7 flex flex-col justify-between gap-3">
+                  {/* Top Row: Fare, Stops, Duration */}
+                  <div className="grid grid-cols-3 gap-1.5">
+                    <div>
+                      <div className="text-xs sm:text-[13px] font-bold text-slate-900 leading-tight">
+                        ₹{ride.basePrice.toLocaleString('en-IN')}
+                      </div>
+                      <div className="text-[10px] text-slate-400 font-medium mt-0.5">
+                        Boat Fare
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-xs sm:text-[13px] font-bold text-slate-900 leading-tight">
+                        {ride.stopsCount} Stops
+                      </div>
+                      <div className="text-[10px] text-slate-400 font-medium mt-0.5">
+                        Canals
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-xs sm:text-[13px] font-bold text-slate-900 leading-tight">
+                        {ride.durationHours}h 00m
+                      </div>
+                      <div className="text-[10px] text-slate-400 font-medium mt-0.5">
+                        Duration
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bottom Row: Colored Progress Bar + Star Rating */}
+                  <div className="flex items-end justify-between gap-3">
+                    <div className="flex-1 min-w-0">
+                      <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                        <div
+                          className={`h-full rounded-full ${level.barColor}`}
+                          style={{ width: level.barWidth }}
+                        />
+                      </div>
+                      <div className="text-[10px] sm:text-[11px] font-medium text-slate-500 mt-1.5 truncate">
+                        {level.label}
+                      </div>
+                    </div>
+
+                    <div className="shrink-0 text-right leading-none">
+                      <div className="inline-flex items-center gap-0.5 text-xs sm:text-[13px] font-bold text-slate-900">
+                        <span>{ride.rating || '4.9'}</span>
+                        <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                      </div>
+                      <div className="text-[10px] text-slate-400 font-medium mt-1">
+                        Rating
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                {/* Right: 4.9 Star Rating Badge */}
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/20 text-xs font-bold text-white shadow-sm flex-shrink-0">
-                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                  <span>{ride.rating || '4.9'}</span>
+                {/* Right Column (5 cols): Minimalist Mini Canal Route Map */}
+                <div className="col-span-5 bg-[#f4f5f7] rounded-2xl p-2 min-h-[78px] border border-slate-100/90 flex items-center justify-center overflow-hidden">
+                  <svg viewBox="0 0 105 72" className="w-full h-full max-h-[68px]" aria-hidden="true">
+                    {/* Canal route line */}
+                    <path
+                      d={routePath}
+                      fill="none"
+                      stroke="#475569"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    {/* Start jetty dot */}
+                    <circle cx={idx === 0 ? 14 : 12} cy={idx === 0 ? 58 : 60} r="3" fill="#64748b" />
+                    {/* End destination dot */}
+                    <circle
+                      cx={idx === 0 ? 84 : idx === 1 ? 90 : 94}
+                      cy={idx === 0 ? 18 : 12}
+                      r="3.2"
+                      fill="#0f172a"
+                    />
+                  </svg>
                 </div>
 
               </div>
-
-              {/* 3. Center Area shows the Boat photo unobstructed */}
-              <div className="flex-grow pointer-events-none" />
-
-              {/* 4. Bottom Portion: Single Pill Button with Rate on Left & Book Now on Right */}
-              <div className="relative z-10 p-4 sm:p-5 w-full select-none">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleCardClick(ride, true);
-                  }}
-                  className="w-full flex items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 rounded-full bg-white/95 hover:bg-white text-slate-900 shadow-xl shadow-black/25 backdrop-blur-md transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer group/btn"
-                >
-                  {/* Left Side: Rate */}
-                  <div className="flex items-baseline gap-1 text-left">
-                    <span className="text-base sm:text-lg font-black tracking-tight font-sans text-slate-950">
-                      ₹{ride.basePrice.toLocaleString('en-IN')}
-                    </span>
-                    <span className="text-[11px] sm:text-xs text-slate-500 font-medium">
-                      / ride
-                    </span>
-                  </div>
-
-                  {/* Right Side: Book now */}
-                  <div className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-slate-900 group-hover/btn:text-emerald-700 transition-colors">
-                    <span>Book now</span>
-                    <ArrowUpRight className="w-4 h-4 stroke-[2.5] text-slate-900 group-hover/btn:text-emerald-700 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                  </div>
-                </button>
-              </div>
-
-            </div>
+            </article>
           );
         })}
       </div>
 
       {/* Animated Seasonal Booking Offer Pill (alleppeygt.com snowfall banner model) */}
-      <div className="mt-8 sm:mt-10 flex justify-center px-2">
+      <div className="mt-6 sm:mt-8 flex justify-center px-3">
         <a
           href="#booking-widget"
           className="relative overflow-hidden inline-flex items-center justify-center gap-2.5 sm:gap-3 bg-gradient-to-r from-[#0a2d4a]/95 to-[#0e5478]/95 backdrop-blur-[10px] px-5 sm:px-7 py-2.5 sm:py-3 rounded-full border border-[#1a7aad]/40 shadow-[0_0_20px_rgba(14,84,120,0.4)] hover:shadow-[0_0_28px_rgba(14,84,120,0.65)] transition-all duration-300 hover:scale-[1.01] max-w-full text-center"
@@ -308,7 +407,6 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
           </span>
         </a>
       </div>
-
     </section>
   );
 }

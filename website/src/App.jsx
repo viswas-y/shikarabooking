@@ -5,7 +5,6 @@ import StickyBookingBar from './components/StickyBookingBar';
 import ExperienceSection from './components/ExperienceSection';
 import RideSelector from './components/RideSelector';
 import Gallery from './components/Gallery';
-import GoogleReviews from './components/GoogleReviews';
 import BookingWidget from './components/BookingWidget';
 import WhyChooseUs from './components/WhyChooseUs';
 import HowBookingWorks from './components/HowBookingWorks';
@@ -122,10 +121,7 @@ export default function App() {
             {/* Photo Gallery Section placed right under Ride section */}
             <Gallery gallery={content?.gallery} />
 
-            {/* Verified Google Reviews Section directly under Gallery */}
-            <GoogleReviews />
-
-            {/* d. Experience Section ("What is a Shikara & What Will You See?") placed under Ride, Gallery & Reviews */}
+            {/* d. Experience Section ("What is a Shikara & What Will You See?") placed under Ride & Gallery */}
             <ExperienceSection />
 
             {/* Interactive Booking Widget / Calculator */}

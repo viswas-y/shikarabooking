@@ -13,7 +13,11 @@ export default function WhatIsIncluded() {
         {/* Section Header */}
         <SectionHeader
           eyebrow="TRANSPARENT PRICING & INCLUSIONS"
-          title="What is Included in Every Booking"
+          title={
+            <>
+              What is Included in <span className="italic font-normal text-[#16A34A]">Every Booking</span>
+            </>
+          }
           subtitle="Everything you need for a comfortable, safe, and memorable backwaters journey is included in your boat fare."
           className="mb-6 sm:mb-8"
         />

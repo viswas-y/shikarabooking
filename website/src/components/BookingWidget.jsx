@@ -57,7 +57,11 @@ export default function BookingWidget({
         <SectionHeader
           align="left"
           eyebrow="DIRECT WHATSAPP RESERVATION"
-          title="Configure Your Private Shikara Ride"
+          title={
+            <>
+              Configure Your <span className="italic font-normal text-[#16A34A]">Private Shikara</span> Ride
+            </>
+          }
           subtitle="Pay a small ₹1,000 advance to hold the boat. Balance paid directly at check-in at the jetty."
           as="h3"
           headingClassName="text-2xl sm:text-3xl lg:text-4xl"

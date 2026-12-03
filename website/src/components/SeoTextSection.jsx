@@ -9,7 +9,11 @@ export default function SeoTextSection({ onNavigate }) {
       {/* Short & Clean Section Header */}
       <SectionHeader
         eyebrow="TRAVEL GUIDE"
-        title="Planning Guide"
+        title={
+          <>
+            Planning <span className="italic font-normal text-[#16A34A]">Guide</span>
+          </>
+        }
         subtitle="Tips from local boatmen on ride timings, route stops, and booking."
         className="mb-6 sm:mb-8"
       />

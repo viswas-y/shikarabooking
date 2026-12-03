@@ -256,7 +256,11 @@ export default function Gallery({ gallery }) {
         {/* Compact Section Header */}
         <SectionHeader
           eyebrow="MOMENTS ON WATER"
-          title="Backwaters in Pictures"
+          title={
+            <>
+              Backwaters in <span className="italic font-normal text-[#16A34A]">Pictures</span>
+            </>
+          }
           subtitle="Scroll gently through tranquil village canals, wide open lakes, and daily backwater life."
           className="mb-3 sm:mb-5 px-4 shrink-0"
           headingClassName="mb-1.5"

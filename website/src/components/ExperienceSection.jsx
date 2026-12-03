@@ -9,7 +9,11 @@ export default function ExperienceSection() {
       {/* Short & Clean Section Header */}
       <SectionHeader
         eyebrow="THE EXPERIENCE"
-        title="The Shikara Experience"
+        title={
+          <>
+            The <span className="italic font-normal text-[#16A34A]">Shikara</span> Experience
+          </>
+        }
         subtitle="Quiet village canals, cool lake breezes, and authentic backwater life."
         className="mb-6 sm:mb-8"
       />

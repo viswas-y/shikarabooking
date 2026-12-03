@@ -26,7 +26,11 @@ export default function ShikaraVsHouseboatPage({ onNavigate }) {
         align="left"
         as="h1"
         eyebrow="HONEST COMPARISON"
-        title="Shikara vs Houseboat in Alleppey"
+        title={
+          <>
+            <span className="italic font-normal text-[#16A34A]">Shikara</span> vs Houseboat in Alleppey
+          </>
+        }
         subtitle="Wondering whether to hire a private Shikara boat or a Houseboat for your daytime backwaters cruise? Here is a factual, side-by-side comparison to help you choose wisely."
         headingClassName="text-3xl sm:text-5xl lg:text-5xl"
         className="mb-10"

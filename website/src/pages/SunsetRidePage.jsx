@@ -26,7 +26,11 @@ export default function SunsetRidePage({ onNavigate }) {
         align="left"
         as="h1"
         eyebrow="GOLDEN HOUR SPECIAL"
-        title="Sunset Shikara Ride in Alleppey"
+        title={
+          <>
+            <span className="italic font-normal text-[#16A34A]">Sunset</span> Shikara Ride in Alleppey
+          </>
+        }
         subtitle="The most breathtaking backwater journey of the day. Watch the tropical sun set over the vast, calm waters of Vembanad Lake from the cushioned comfort of your private wooden boat."
         headingClassName="text-3xl sm:text-5xl lg:text-5xl"
         className="mb-10"

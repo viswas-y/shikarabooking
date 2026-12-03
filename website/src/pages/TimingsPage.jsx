@@ -26,7 +26,11 @@ export default function TimingsPage({ onNavigate }) {
         align="left"
         as="h1"
         eyebrow="DAILY CRUISE SCHEDULE"
-        title="Shikara Ride Timings in Alleppey"
+        title={
+          <>
+            Shikara Ride <span className="italic font-normal text-[#16A34A]">Timings</span> in Alleppey
+          </>
+        }
         subtitle="Choosing the right departure time transforms your backwater experience. Here is an honest breakdown of our 4 daily departure slots."
         headingClassName="text-3xl sm:text-5xl lg:text-5xl"
         className="mb-10"

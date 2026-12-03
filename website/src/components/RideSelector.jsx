@@ -121,7 +121,11 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
       {/* Section Header */}
       <SectionHeader
         eyebrow="CRUISE DURATION"
-        title="Choose Your Cruise"
+        title={
+          <>
+            Choose Your <span className="italic font-normal text-[#16A34A]">Cruise</span>
+          </>
+        }
         subtitle="Private Shikara rides for 2, 3, or 4 hours. Swipe side-to-side or tap any card to book."
         className="mb-6 sm:mb-8 px-4"
       />

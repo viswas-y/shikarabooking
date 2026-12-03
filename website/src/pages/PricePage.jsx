@@ -26,7 +26,11 @@ export default function PricePage({ onNavigate }) {
         align="left"
         as="h1"
         eyebrow="100% TRANSPARENT BOAT RATES"
-        title="Shikara Ride Prices in Alleppey, Kerala"
+        title={
+          <>
+            Shikara Ride <span className="italic font-normal text-[#16A34A]">Prices</span> in Alleppey, Kerala
+          </>
+        }
         subtitle={
           <>
             Our prices are strictly <strong>per boat</strong>, not per person. A private Shikara comes with an experienced captain, full fuel, and life jackets for up to 6 guests included.

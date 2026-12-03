@@ -22,7 +22,11 @@ export default function RoutePage({ onNavigate }) {
         align="left"
         as="h1"
         eyebrow="CANAL NAVIGATION GUIDE"
-        title="Alleppey Shikara Routes & Canal Map"
+        title={
+          <>
+            Alleppey Shikara <span className="italic font-normal text-[#16A34A]">Routes</span> &amp; Canal Map
+          </>
+        }
         subtitle="All our rides depart from Jetty No. 4, Punnamada. All rides share the same classic starting route, and each extra hour ventures deeper into secluded waterways."
         headingClassName="text-3xl sm:text-5xl lg:text-5xl"
         className="mb-10"

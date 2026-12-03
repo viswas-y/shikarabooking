@@ -16,7 +16,11 @@ export default function FaqAccordion() {
       {/* Short & Clean Section Header */}
       <SectionHeader
         eyebrow="FAQS"
-        title="Common Questions"
+        title={
+          <>
+            Common <span className="italic font-normal text-[#16A34A]">Questions</span>
+          </>
+        }
         subtitle="Clear, direct answers on boat pricing, routes, food, and check-in."
         className="mb-6 sm:mb-8"
       />

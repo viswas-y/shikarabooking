@@ -54,7 +54,11 @@ export default function RelatedPagesSection({ onNavigate }) {
       {/* Section Header */}
       <SectionHeader
         eyebrow="EXPLORE RELATED TOPICS"
-        title="Helpful Alleppey Backwaters Guides"
+        title={
+          <>
+            Helpful <span className="italic font-normal text-[#16A34A]">Alleppey Backwaters</span> Guides
+          </>
+        }
         subtitle="Read our in-depth guides on pricing, sunrise vs sunset slots, day trips from Kochi, and detailed canal maps."
         className="mb-12 sm:mb-16 max-w-3xl"
       />

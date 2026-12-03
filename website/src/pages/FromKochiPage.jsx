@@ -26,7 +26,11 @@ export default function FromKochiPage({ onNavigate }) {
         align="left"
         as="h1"
         eyebrow="DAY TRIP GUIDE"
-        title="Shikara Ride from Kochi: Complete Day Trip Guide"
+        title={
+          <>
+            Shikara Ride <span className="italic font-normal text-[#16A34A]">from Kochi</span>: Complete Day Trip Guide
+          </>
+        }
         subtitle="Alleppey is situated just 55 km to 85 km south of Cochin (Fort Kochi / Ernakulam). A private Shikara ride is the top-rated day excursion for travelers staying in Kochi."
         headingClassName="text-3xl sm:text-5xl lg:text-5xl"
         className="mb-10"

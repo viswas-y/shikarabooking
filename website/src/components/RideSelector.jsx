@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Sparkles, ChevronLeft, ChevronRight, Users } from 'lucide-react';
+import { Sparkles, ChevronLeft, ChevronRight, Users, Star, Heart, Fuel, ShieldCheck, UserCheck, Calendar } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
 import SectionHeader from './SectionHeader';
 
@@ -22,6 +22,7 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
   const [currentIndex, setCurrentIndex] = useState(1); // 3 Hours default centered
   const [isPaused, setIsPaused] = useState(false);
   const [photoSteps, setPhotoSteps] = useState({});
+  const [favorites, setFavorites] = useState({});
   const directionRef = useRef(1); // Side-to-side ping-pong direction (+1 right, -1 left)
 
   const scrollTrackRef = useRef(null);
@@ -107,6 +108,11 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
   const handlePhotoDotClick = (e, rideId, dotIdx) => {
     e.stopPropagation();
     setPhotoSteps((prev) => ({ ...prev, [rideId]: dotIdx }));
+  };
+
+  const toggleFavorite = (e, rideId) => {
+    e.stopPropagation();
+    setFavorites((prev) => ({ ...prev, [rideId]: !prev[rideId] }));
   };
 
   return (
@@ -201,7 +207,7 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
       <div
         ref={scrollTrackRef}
         onScroll={handleTrackScroll}
-        className="flex items-stretch gap-5 sm:gap-7 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar px-[max(8vw,calc(50%-165px))] sm:px-[calc(50%-180px)] py-4"
+        className="flex items-stretch gap-5 sm:gap-7 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar px-[max(8vw,calc(50%-160px))] sm:px-[calc(50%-165px)] py-4"
       >
         {rides.map((ride, idx) => {
           const photosList = (ride.boatPhotos && ride.boatPhotos.length > 0)
@@ -209,15 +215,17 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
             : [{ url: ride.imageUrl, title: ride.name }];
           const activePhotoIdx = photoSteps[ride.id] || 0;
           const activePhoto = photosList[activePhotoIdx % photosList.length]?.url || ride.imageUrl;
+          const isFav = Boolean(favorites[ride.id]);
+          const perPersonRate = ride.durationHours === 2 ? 300 : Math.round(ride.basePrice / 6);
 
           return (
             <article
               key={ride.id}
               ref={(el) => (cardRefs.current[idx] = el)}
               onClick={() => handleRideNavigate(ride)}
-              className="w-[84vw] max-w-[335px] sm:w-[360px] sm:max-w-[360px] aspect-[3/4] shrink-0 snap-center bg-white rounded-[24px] sm:rounded-[28px] p-3.5 sm:p-4 shadow-[0_18px_45px_-14px_rgba(15,23,42,0.12)] hover:shadow-[0_24px_55px_-14px_rgba(0,71,48,0.18)] border border-slate-100/90 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between group"
+              className="w-[82vw] max-w-[320px] sm:w-[330px] sm:max-w-[330px] shrink-0 snap-center bg-white rounded-[22px] sm:rounded-[24px] p-2.5 sm:p-3 shadow-[0_14px_40px_-12px_rgba(15,23,42,0.12)] hover:shadow-[0_22px_50px_-12px_rgba(0,71,48,0.18)] border border-slate-100 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col group"
             >
-              {/* 1. Top Boat Photo Box (Exact 4:3 Ratio matching reference card) */}
+              {/* 1. Top Boat Photo Box matching reference card bezel + Heart toggle */}
               <div className="relative w-full aspect-[4/3] shrink-0 rounded-[14px] sm:rounded-[16px] overflow-hidden bg-slate-900">
                 <img
                   src={activePhoto}
@@ -226,8 +234,22 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 select-none pointer-events-none"
                 />
 
+                {/* Top-Right Circular White Favorite Toggle */}
+                <button
+                  type="button"
+                  onClick={(e) => toggleFavorite(e, ride.id)}
+                  aria-label={`Save ${ride.durationHours} hour ride`}
+                  className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 hover:bg-white shadow-md flex items-center justify-center transition-transform hover:scale-105 active:scale-95 z-10 cursor-pointer"
+                >
+                  <Heart
+                    className={`w-4 h-4 transition-colors ${
+                      isFav ? 'fill-rose-500 text-rose-500' : 'text-slate-700'
+                    }`}
+                  />
+                </button>
+
                 {/* Subtle bottom vignette so mini dots stay legible */}
-                <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/45 to-transparent pointer-events-none" />
+                <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
 
                 {/* Bottom-Center Mini Photo Switcher Dots */}
                 {photosList.length > 1 && (
@@ -249,44 +271,73 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                 )}
               </div>
 
-              {/* 2. Balanced Bottom Area (Hours, Price, Guests & Book Now matching 3:4 card proportions) */}
-              <div className="flex-1 flex flex-col justify-between pt-4 px-1 pb-0.5">
+              {/* 2. Card Content matching Ocean View Suite layout */}
+              <div className="px-2 pt-3.5 pb-1.5 flex-1 flex flex-col justify-between">
                 <div>
-                  {/* Row 1: Hours (Left) + Hourly Price (Right) */}
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug truncate">
-                      {ride.durationHours} Hour Ride
-                    </h3>
-                    <div className="shrink-0 flex items-baseline gap-0.5">
-                      <span className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
-                        ₹{Math.round(ride.basePrice / ride.durationHours).toLocaleString('en-IN')}
-                      </span>
-                      <span className="text-xs font-medium text-slate-500">
-                        / hour
-                      </span>
-                    </div>
+                  {/* Title */}
+                  <h3 className="text-lg sm:text-[19px] font-bold text-slate-900 tracking-tight leading-snug">
+                    {ride.durationHours} Hour Ride
+                  </h3>
+
+                  {/* Rating Line */}
+                  <div className="mt-1 flex items-center gap-1.5 text-sm">
+                    <Star className="w-4 h-4 fill-amber-400 text-amber-400 shrink-0" />
+                    <span className="font-bold text-slate-900">
+                      {ride.rating || '4.9'}
+                    </span>
+                    <span className="text-slate-500 font-normal">
+                      ({ride.reviewsCount || '180+'})
+                    </span>
                   </div>
 
-                  {/* Row 2: Guests Pill */}
-                  <div className="mt-3">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">
-                      <Users className="w-3.5 h-3.5 text-[#16A34A]" />
-                      <span>Up to 6 Guests</span>
-                    </span>
+                  {/* Feature Rows */}
+                  <div className="mt-3.5 space-y-2 text-[13px] sm:text-sm text-slate-600">
+                    <div className="flex items-center gap-4 flex-wrap">
+                      <span className="inline-flex items-center gap-2">
+                        <Users className="w-4 h-4 text-slate-500 shrink-0" />
+                        <span>Up to 6 guests</span>
+                      </span>
+                      <span className="inline-flex items-center gap-2">
+                        <UserCheck className="w-4 h-4 text-slate-500 shrink-0" />
+                        <span>Captain</span>
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <Fuel className="w-4 h-4 text-slate-500 shrink-0" />
+                      <span>Fuel included</span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <ShieldCheck className="w-4 h-4 text-slate-500 shrink-0" />
+                      <span>Life jackets</span>
+                    </div>
                   </div>
                 </div>
 
-                {/* 3. Full-Width Green Button */}
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleRideNavigate(ride);
-                  }}
-                  className="w-full py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-sm tracking-wide shadow-md shadow-emerald-600/20 transition-all duration-200 hover:scale-[1.01] active:scale-[0.98] cursor-pointer"
-                >
-                  Book Now
-                </button>
+                {/* 3. Divider + Bottom Price & Green Book Now CTA */}
+                <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3">
+                  <div className="leading-none">
+                    <div className="text-xl sm:text-[22px] font-extrabold text-slate-900 tracking-tight">
+                      ₹{perPersonRate.toLocaleString('en-IN')}
+                    </div>
+                    <div className="text-xs text-slate-500 mt-1">
+                      / per person
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleRideNavigate(ride);
+                    }}
+                    className="px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-sm flex items-center gap-2 shadow-md shadow-emerald-600/20 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer shrink-0"
+                  >
+                    <Calendar className="w-4 h-4 shrink-0" />
+                    <span>Book Now</span>
+                  </button>
+                </div>
               </div>
             </article>
           );

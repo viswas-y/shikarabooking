@@ -251,7 +251,7 @@ export default function Gallery({ gallery }) {
       aria-label="Alleppey Backwaters Photos"
     >
       {/* Sticky Viewport Stage: Pins smoothly while user scrolls through all photos */}
-      <div className="sticky top-0 z-10 h-[100svh] w-full flex flex-col justify-center pt-16 sm:pt-20 pb-4 overflow-x-clip">
+      <div className="sticky top-0 z-10 h-[100svh] w-full flex flex-col justify-center pt-14 sm:pt-[72px] pb-4 overflow-x-clip">
         
         {/* Compact Section Header */}
         <SectionHeader

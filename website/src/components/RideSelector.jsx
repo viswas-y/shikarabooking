@@ -112,7 +112,7 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
   return (
     <section
       id="rides"
-      className="pt-8 sm:pt-10 md:pt-12 pb-12 sm:pb-16 max-w-[1440px] mx-auto scroll-mt-20 select-none overflow-x-clip"
+      className="pt-8 sm:pt-10 md:pt-12 pb-2 sm:pb-3 max-w-[1440px] mx-auto scroll-mt-20 select-none overflow-x-clip"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={() => setIsPaused(true)}
@@ -328,11 +328,11 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
         })}
       </div>
 
-      {/* Animated Seasonal Booking Offer Pill (alleppeygt.com snowfall banner model) */}
-      <div className="mt-6 sm:mt-8 flex justify-center px-3">
+      {/* Animated Seasonal Booking Offer Pill (centered between Rides & Gallery) */}
+      <div className="mt-7 sm:mt-9 flex justify-center px-4">
         <a
           href="#booking-widget"
-          className="relative overflow-hidden inline-flex items-center justify-center gap-2.5 sm:gap-3 bg-gradient-to-r from-[#0a2d4a]/95 to-[#0e5478]/95 backdrop-blur-[10px] px-5 sm:px-7 py-2.5 sm:py-3 rounded-full border border-[#1a7aad]/40 shadow-[0_0_20px_rgba(14,84,120,0.4)] hover:shadow-[0_0_28px_rgba(14,84,120,0.65)] transition-all duration-300 hover:scale-[1.01] max-w-full text-center"
+          className="relative overflow-hidden inline-flex items-center justify-center gap-2 sm:gap-2.5 bg-gradient-to-r from-[#0a2d4a]/95 to-[#0e5478]/95 backdrop-blur-[10px] px-4 sm:px-6 py-2.5 rounded-2xl sm:rounded-full border border-[#1a7aad]/40 shadow-[0_0_20px_rgba(14,84,120,0.35)] hover:shadow-[0_0_28px_rgba(14,84,120,0.6)] transition-all duration-300 hover:scale-[1.01] max-w-[94vw] sm:max-w-fit mx-auto text-center"
         >
           {SNOWFLAKES.map((flake, i) => (
             <svg
@@ -356,9 +356,11 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
             </svg>
           ))}
 
-          <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-300 animate-pulse relative z-10 shrink-0" />
-          <span className="text-white font-medium tracking-wide text-xs sm:text-sm md:text-base drop-shadow-md relative z-10">
-            Winter is Coming: <span className="font-bold">Book now &amp; hold for just ₹1,000.</span> Pay balance at check-in.
+          <Sparkles className="w-4 h-4 text-yellow-300 animate-pulse relative z-10 shrink-0" />
+          <span className="text-white font-medium tracking-wide text-xs sm:text-sm drop-shadow-md relative z-10 leading-snug">
+            Winter is Coming:{' '}
+            <span className="font-bold">Book now &amp; hold for just ₹1,000.</span>{' '}
+            <span className="block sm:inline">Pay balance at check-in.</span>
           </span>
         </a>
       </div>

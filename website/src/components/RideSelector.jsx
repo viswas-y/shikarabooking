@@ -211,49 +211,49 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
               key={ride.id}
               ref={(el) => (cardRefs.current[idx] = el)}
               onClick={() => handleRideNavigate(ride)}
-              className="w-[84vw] max-w-[330px] sm:w-[360px] sm:max-w-[360px] shrink-0 snap-center bg-white rounded-[26px] sm:rounded-[30px] p-3 sm:p-3.5 shadow-[0_18px_45px_-14px_rgba(15,23,42,0.12)] hover:shadow-[0_24px_55px_-14px_rgba(0,71,48,0.18)] border border-slate-100/90 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between group"
+              className="w-[84vw] max-w-[335px] sm:w-[360px] sm:max-w-[360px] aspect-[3/4] shrink-0 snap-center bg-white rounded-[24px] sm:rounded-[28px] p-3.5 sm:p-4 shadow-[0_18px_45px_-14px_rgba(15,23,42,0.12)] hover:shadow-[0_24px_55px_-14px_rgba(0,71,48,0.18)] border border-slate-100/90 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between group"
             >
-              <div>
-                {/* 1. Top Rounded Boat Photo Box */}
-                <div className="relative w-full aspect-[4/3.6] rounded-[18px] sm:rounded-[22px] overflow-hidden bg-slate-900">
-                  <img
-                    src={activePhoto}
-                    alt={`${ride.durationHours} Hour Private Shikara Ride`}
-                    loading="eager"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 select-none pointer-events-none"
-                  />
+              {/* 1. Top Boat Photo Box (Exact 4:3 Ratio matching reference card) */}
+              <div className="relative w-full aspect-[4/3] shrink-0 rounded-[14px] sm:rounded-[16px] overflow-hidden bg-slate-900">
+                <img
+                  src={activePhoto}
+                  alt={`${ride.durationHours} Hour Private Shikara Ride`}
+                  loading="eager"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 select-none pointer-events-none"
+                />
 
-                  {/* Subtle bottom vignette so mini dots stay legible */}
-                  <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/45 to-transparent pointer-events-none" />
+                {/* Subtle bottom vignette so mini dots stay legible */}
+                <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/45 to-transparent pointer-events-none" />
 
-                  {/* Bottom-Center Mini Photo Switcher Dots */}
-                  {photosList.length > 1 && (
-                    <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10">
-                      {photosList.map((_, dotIdx) => (
-                        <button
-                          key={dotIdx}
-                          type="button"
-                          onClick={(e) => handlePhotoDotClick(e, ride.id, dotIdx)}
-                          aria-label={`View photo ${dotIdx + 1} of ${ride.durationHours} hour ride`}
-                          className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                            activePhotoIdx === dotIdx
-                              ? 'w-3.5 bg-white shadow-xs'
-                              : 'w-1.5 bg-white/55 hover:bg-white/85'
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  )}
-                </div>
+                {/* Bottom-Center Mini Photo Switcher Dots */}
+                {photosList.length > 1 && (
+                  <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10">
+                    {photosList.map((_, dotIdx) => (
+                      <button
+                        key={dotIdx}
+                        type="button"
+                        onClick={(e) => handlePhotoDotClick(e, ride.id, dotIdx)}
+                        aria-label={`View photo ${dotIdx + 1} of ${ride.durationHours} hour ride`}
+                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                          activePhotoIdx === dotIdx
+                            ? 'w-3.5 bg-white shadow-xs'
+                            : 'w-1.5 bg-white/55 hover:bg-white/85'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
 
-                {/* 2. Only Hours, Price & Guests Below Photo */}
-                <div className="pt-3.5 px-1.5">
+              {/* 2. Balanced Bottom Area (Hours, Price, Guests & Book Now matching 3:4 card proportions) */}
+              <div className="flex-1 flex flex-col justify-between pt-4 px-1 pb-0.5">
+                <div>
                   {/* Row 1: Hours (Left) + Hourly Price (Right) */}
                   <div className="flex items-baseline justify-between gap-2">
                     <h3 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-snug truncate">
                       {ride.durationHours} Hour Ride
                     </h3>
-                    <div className="shrink-0 flex items-baseline gap-1">
+                    <div className="shrink-0 flex items-baseline gap-0.5">
                       <span className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
                         ₹{Math.round(ride.basePrice / ride.durationHours).toLocaleString('en-IN')}
                       </span>
@@ -263,25 +263,23 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                     </div>
                   </div>
 
-                  {/* Row 2: Guests Limit Pill */}
-                  <div className="mt-2.5">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                  {/* Row 2: Guests Pill */}
+                  <div className="mt-3">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">
                       <Users className="w-3.5 h-3.5 text-[#16A34A]" />
                       <span>Up to 6 Guests</span>
                     </span>
                   </div>
                 </div>
-              </div>
 
-              {/* 3. Bottom Full-Width Green Pill Button */}
-              <div className="pt-4 px-1 pb-0.5">
+                {/* 3. Full-Width Green Button */}
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     handleRideNavigate(ride);
                   }}
-                  className="w-full py-3 sm:py-3.5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs sm:text-sm tracking-wide shadow-md shadow-emerald-600/20 transition-all duration-200 hover:scale-[1.01] active:scale-[0.98] cursor-pointer"
+                  className="w-full py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-sm tracking-wide shadow-md shadow-emerald-600/20 transition-all duration-200 hover:scale-[1.01] active:scale-[0.98] cursor-pointer"
                 >
                   Book Now
                 </button>

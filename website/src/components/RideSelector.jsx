@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Sparkles, ChevronLeft, ChevronRight, Star, ArrowUpRight } from 'lucide-react';
+import { Sparkles, ChevronLeft, ChevronRight, Star, ArrowUpRight, MapPin, CheckCircle2 } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
 import SectionHeader from './SectionHeader';
 
@@ -15,6 +15,24 @@ const SNOWFLAKES = [
   { left: '85%', size: 14, sway: '5px', duration: '3.5s', delay: '0.7s' },
   { left: '94%', size: 17, sway: '-6px', duration: '4.0s', delay: '1.4s' },
 ];
+
+const RIDE_HIGHLIGHTS = {
+  2: {
+    idealFor: 'Short Trips • No Sharing Private Boat',
+    route: 'Punnamada Lake & Narrow Village Canals',
+    includes: 'Captain & Fuel included • ₹2,000 full boat',
+  },
+  3: {
+    idealFor: 'Couples & Sunsets • No Sharing Private Boat',
+    route: 'Village Canals, Vembanad Lake & Sunset',
+    includes: 'Captain, Fuel & Tea Stop • ₹3,000 full boat',
+  },
+  4: {
+    idealFor: 'Full Explorer • No Sharing Private Boat',
+    route: 'Kainakary, Paddy Fields & Water Lilies',
+    includes: 'Captain, Fuel & Lunch Stop • ₹4,000 full boat',
+  },
+};
 
 export default function RideSelector({ onSelectDuration, onNavigate }) {
   const rides = shikaraConfig.rides || [];
@@ -253,6 +271,11 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
           const isActiveCard = currentIndex === idx;
           const perPersonRate = Math.round(ride.basePrice / 6);
           const badgeLabel = ride.durationHours === 3 ? 'Top rated' : 'Private Boat';
+          const highlights = RIDE_HIGHLIGHTS[ride.durationHours] || {
+            idealFor: 'Alleppey Backwaters • Private Boat',
+            route: ride.shortDescription,
+            includes: `Captain & Fuel included • ₹${ride.basePrice.toLocaleString('en-IN')} full boat`,
+          };
 
           return (
             <article
@@ -281,15 +304,22 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                     </span>
                   </div>
 
-                  {/* Row 2: Compact Meta Line */}
-                  <p className="mt-1.5 text-xs text-slate-400 font-medium">
-                    Alleppey Backwaters • Captain &amp; Fuel
+                  {/* Row 2: Friendly Sub-Label (Best For + No Sharing) */}
+                  <p className="mt-1.5 text-xs text-emerald-700 font-medium">
+                    {highlights.idealFor}
                   </p>
 
-                  {/* Row 3: Concise 2-Line Description */}
-                  <p className="mt-2.5 text-xs text-slate-500 leading-relaxed line-clamp-2">
-                    {ride.shortDescription}
-                  </p>
+                  {/* Row 3: Scannable Route & Inclusion Highlights */}
+                  <div className="mt-3 space-y-1.5 text-xs text-slate-600">
+                    <div className="flex items-start gap-2">
+                      <MapPin className="w-3.5 h-3.5 text-[#16A34A] shrink-0 mt-0.5" />
+                      <span className="leading-snug">{highlights.route}</span>
+                    </div>
+                    <div className="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] shrink-0 mt-0.5" />
+                      <span className="leading-snug">{highlights.includes}</span>
+                    </div>
+                  </div>
                 </div>
 
                 {/* Row 4: Price (Left) + Black Pill CTA with White Arrow Circle (Right) */}

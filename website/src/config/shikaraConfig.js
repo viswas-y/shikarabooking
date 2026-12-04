@@ -58,24 +58,34 @@ export const shikaraConfig = {
       isPopular: false,
       rating: '4.9',
       reviewsCount: '180+',
-      imageUrl: '/images/shikara-card1-cover.jpg',
+      imageUrl: '/images/shikara-card3-cover.jpg',
       badge: 'Quick Glimpse',
       highlight: 'Best for travelers with tight schedules wanting genuine village canals on a private Shikara.',
       boatPhotos: [
         {
-          url: '/images/shikara-card1-cover.jpg',
+          url: '/images/shikara-card3-cover.jpg',
           title: '2 Hour Private Shikara',
-          caption: 'Traditional covered wooden shikara boat gliding smoothly through Alleppey backwaters.'
+          caption: 'Long wooden shikara with traditional sacred bow, arched sun canopy, and yellow forward deck.'
         },
         {
-          url: '/images/shikara-card1-inside-1.jpg',
-          title: 'Cane Armchairs & Captain Helm',
-          caption: 'Handcrafted cane seating with headrests, cushioned side benches, and open 360° views.'
+          url: '/images/shikara-card3-inside-1.jpg',
+          title: 'Front Bow Sunbed & Night Lighting',
+          caption: 'Stainless steel curved bow railing with spacious yellow sunbed cushion and deck spotlights.'
         },
         {
-          url: '/images/shikara-card1-inside-2.jpg',
-          title: 'Full-Length Daybed Lounger',
-          caption: 'Relaxing cushioned daybed with traditional wooden pillars, canopy shade, and washbasin.'
+          url: '/images/shikara-card3-inside-2.jpg',
+          title: 'Helm Station & Night Deck Vista',
+          caption: 'Carved wooden helm station looking out to illuminated backwaters and forward lounge.'
+        },
+        {
+          url: '/images/shikara-card3-inside-3.jpg',
+          title: 'Vibrant Multi-Color Mood Lighting',
+          caption: 'Magical evening backwater cruise experience with illuminated canopy lighting and banquet seating.'
+        },
+        {
+          url: '/images/shikara-card3-inside-4.jpg',
+          title: 'Rear Luxury Wooden Sofa Lounge',
+          caption: 'Deep cushioned blue wooden sofas with gold pillows, tea table, and warm overhead lighting.'
         }
       ],
       routeStops: [
@@ -97,29 +107,24 @@ export const shikaraConfig = {
       isPopular: true,
       rating: '5.0',
       reviewsCount: '320+',
-      imageUrl: '/images/shikara-card2-cover.jpg',
+      imageUrl: '/images/shikara-card1-cover.jpg',
       badge: 'Most Popular',
       highlight: 'The sweet spot for relaxation, canal life, and lake views on a private Shikara.',
       boatPhotos: [
         {
-          url: '/images/shikara-card2-cover.jpg',
+          url: '/images/shikara-card1-cover.jpg',
           title: '3 Hour Private Shikara',
-          caption: 'Traditional arched thatched wooden shikara with bow safety railings and open sides.'
+          caption: 'Traditional covered wooden shikara boat gliding smoothly through Alleppey backwaters.'
         },
         {
-          url: '/images/shikara-card2-inside-1.jpg',
-          title: 'Captain Helm & Cushioned Lounge',
-          caption: 'Ergonomic helm seat, wooden ship wheel, cane armchairs, and mobile charging ports.'
+          url: '/images/shikara-card1-inside-1.jpg',
+          title: 'Cane Armchairs & Captain Helm',
+          caption: 'Handcrafted cane seating with headrests, cushioned side benches, and open 360° views.'
         },
         {
-          url: '/images/shikara-card2-inside-2.jpg',
-          title: 'Cane Club Chairs & Relaxation Daybed',
-          caption: 'Three handcrafted cane chairs with black cushions, wooden table, and yellow sunbed.'
-        },
-        {
-          url: '/images/shikara-card2-inside-3.jpg',
-          title: 'Front Helm View & Shaded Canopy',
-          caption: 'Panoramic view looking past the captain wheel and front spotlight out onto the canal.'
+          url: '/images/shikara-card1-inside-2.jpg',
+          title: 'Full-Length Daybed Lounger',
+          caption: 'Relaxing cushioned daybed with traditional wooden pillars, canopy shade, and washbasin.'
         }
       ],
       routeStops: [
@@ -143,34 +148,29 @@ export const shikaraConfig = {
       isPopular: false,
       rating: '4.9',
       reviewsCount: '210+',
-      imageUrl: '/images/shikara-card3-cover.jpg',
+      imageUrl: '/images/shikara-card2-cover.jpg',
       badge: 'Full Immersion',
       highlight: 'Deepest canal penetration, water lilies, and famous below-sea-level farms on a private Shikara.',
       boatPhotos: [
         {
-          url: '/images/shikara-card3-cover.jpg',
+          url: '/images/shikara-card2-cover.jpg',
           title: '4 Hour Private Shikara',
-          caption: 'Long wooden shikara with traditional sacred bow, arched sun canopy, and yellow forward deck.'
+          caption: 'Traditional arched thatched wooden shikara with bow safety railings and open sides.'
         },
         {
-          url: '/images/shikara-card3-inside-1.jpg',
-          title: 'Front Bow Sunbed & Night Lighting',
-          caption: 'Stainless steel curved bow railing with spacious yellow sunbed cushion and deck spotlights.'
+          url: '/images/shikara-card2-inside-1.jpg',
+          title: 'Captain Helm & Cushioned Lounge',
+          caption: 'Ergonomic helm seat, wooden ship wheel, cane armchairs, and mobile charging ports.'
         },
         {
-          url: '/images/shikara-card3-inside-2.jpg',
-          title: 'Helm Station & Night Deck Vista',
-          caption: 'Carved wooden helm station looking out to illuminated backwaters and forward lounge.'
+          url: '/images/shikara-card2-inside-2.jpg',
+          title: 'Cane Club Chairs & Relaxation Daybed',
+          caption: 'Three handcrafted cane chairs with black cushions, wooden table, and yellow sunbed.'
         },
         {
-          url: '/images/shikara-card3-inside-3.jpg',
-          title: 'Vibrant Multi-Color Mood Lighting',
-          caption: 'Magical evening backwater cruise experience with illuminated canopy lighting and banquet seating.'
-        },
-        {
-          url: '/images/shikara-card3-inside-4.jpg',
-          title: 'Rear Luxury Wooden Sofa Lounge',
-          caption: 'Deep cushioned blue wooden sofas with gold pillows, tea table, and warm overhead lighting.'
+          url: '/images/shikara-card2-inside-3.jpg',
+          title: 'Front Helm View & Shaded Canopy',
+          caption: 'Panoramic view looking past the captain wheel and front spotlight out onto the canal.'
         }
       ],
       routeStops: [

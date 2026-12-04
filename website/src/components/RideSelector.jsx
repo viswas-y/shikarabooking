@@ -22,6 +22,8 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
   const [currentIndex, setCurrentIndex] = useState(1); // 3 Hours default centered
   const [isPaused, setIsPaused] = useState(false);
   const [photoSteps, setPhotoSteps] = useState({});
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
   const directionRef = useRef(1); // Side-to-side ping-pong direction (+1 right, -1 left)
 
   const scrollTrackRef = useRef(null);
@@ -72,6 +74,44 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
     return () => clearInterval(timer);
   }, [isPaused, currentIndex, rides.length, scrollToCard]);
 
+  // Smooth entrance animation when Cards section enters viewport
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Gentle automatic boat interior/exterior photo crossfade every 3s
+  useEffect(() => {
+    if (isPaused || rides.length === 0) return;
+    const timer = setInterval(() => {
+      setPhotoSteps((prev) => {
+        const next = { ...prev };
+        rides.forEach((ride) => {
+          const count = ride.boatPhotos && ride.boatPhotos.length > 0 ? Math.min(4, ride.boatPhotos.length) : 1;
+          if (count > 1) {
+            next[ride.id] = ((prev[ride.id] || 0) + 1) % count;
+          }
+        });
+        return next;
+      });
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [isPaused, rides]);
+
   // Sync active tab when user scrolls horizontally by hand
   const handleTrackScroll = () => {
     if (isProgrammaticScroll.current) return;
@@ -112,6 +152,7 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
   return (
     <section
       id="rides"
+      ref={sectionRef}
       className="pt-8 sm:pt-10 md:pt-12 pb-2 sm:pb-3 max-w-[1440px] mx-auto scroll-mt-20 select-none overflow-x-clip"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -207,8 +248,8 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
           const photosList = (ride.boatPhotos && ride.boatPhotos.length > 0)
             ? ride.boatPhotos.slice(0, 4)
             : [{ url: ride.imageUrl, title: ride.name }];
-          const activePhotoIdx = photoSteps[ride.id] || 0;
-          const activePhoto = photosList[activePhotoIdx % photosList.length]?.url || ride.imageUrl;
+          const activePhotoIdx = (photoSteps[ride.id] || 0) % photosList.length;
+          const isActiveCard = currentIndex === idx;
           const perPersonRate = Math.round(ride.basePrice / 6);
           const badgeLabel = ride.durationHours === 3 ? 'Most Popular' : 'Private Boat';
 
@@ -217,20 +258,40 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
               key={ride.id}
               ref={(el) => (cardRefs.current[idx] = el)}
               onClick={() => handleRideNavigate(ride)}
-              className="w-[86vw] max-w-[360px] sm:w-[376px] sm:max-w-[376px] shrink-0 snap-center bg-white rounded-[20px] p-3 sm:p-3.5 shadow-[0_12px_35px_-12px_rgba(15,23,42,0.09)] hover:shadow-[0_20px_45px_-12px_rgba(22,74,55,0.16)] border border-slate-200/80 transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col group"
+              style={{ transitionDelay: isVisible ? '0ms' : `${idx * 90}ms` }}
+              className={`w-[86vw] max-w-[360px] sm:w-[376px] sm:max-w-[376px] shrink-0 snap-center bg-white rounded-[20px] p-3 sm:p-3.5 transition-all duration-500 ease-out hover:-translate-y-1.5 cursor-pointer flex flex-col group ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+              } ${
+                isActiveCard
+                  ? 'scale-100 shadow-[0_20px_48px_-12px_rgba(22,74,55,0.20)] border border-emerald-200/90 ring-1 ring-[#16A34A]/15'
+                  : 'scale-[0.95] opacity-90 sm:opacity-95 shadow-[0_10px_28px_-12px_rgba(15,23,42,0.08)] border border-slate-200/80 hover:scale-[0.98] hover:opacity-100'
+              }`}
             >
-              {/* 1. Landscape Photo Frame + Top-Left White Pill Badge (2nd Reference Photo Style) */}
+              {/* 1. Landscape Photo Frame with Smooth Crossfade Slideshow + Top-Left White Pill Badge */}
               <div className="relative w-full aspect-[16/10] shrink-0 rounded-[14px] overflow-hidden bg-slate-900">
-                <img
-                  src={activePhoto}
-                  alt={`${ride.durationHours} Hour Private Shikara Ride`}
-                  loading="eager"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 select-none pointer-events-none"
-                />
+                {photosList.map((photo, pIdx) => {
+                  const isCurrentPhoto = pIdx === activePhotoIdx;
+                  return (
+                    <img
+                      key={photo.url || pIdx}
+                      src={photo.url || ride.imageUrl}
+                      alt={`${ride.durationHours} Hour Private Shikara Ride`}
+                      loading="eager"
+                      className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ease-out select-none pointer-events-none ${
+                        isCurrentPhoto
+                          ? 'opacity-100 scale-100 group-hover:scale-105'
+                          : 'opacity-0 scale-105'
+                      }`}
+                    />
+                  );
+                })}
 
                 {/* Top-Left Crisp White Tag */}
-                <span className="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-xs text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-md shadow-xs">
-                  {badgeLabel}
+                <span className="absolute top-2.5 left-2.5 bg-white/95 backdrop-blur-xs text-slate-800 text-[11px] font-semibold px-2.5 py-1 rounded-md shadow-xs z-10 inline-flex items-center gap-1.5">
+                  {isActiveCard && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] animate-pulse" />
+                  )}
+                  <span>{badgeLabel}</span>
                 </span>
 
                 {/* Subtle bottom vignette for photo dots */}

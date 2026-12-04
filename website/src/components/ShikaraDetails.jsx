@@ -322,17 +322,17 @@ export default function ShikaraDetails({ shikara, settings }) {
       </div>
 
       {/* =========================================================================
-          2. ABOUT BOOKSHIKARA (Exact Nepalora 3-Card & Stats Layout)
+          2. ABOUT ALLEPPEYSHIKARA (Exact Nepalora 3-Card & Stats Layout)
           ========================================================================= */}
       <div className="space-y-10">
         
         {/* Header row with pill tag and editorial quote */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-2">
           <div className="inline-block self-start px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200/80 text-[11px] font-bold tracking-[0.2em] text-slate-500 uppercase">
-            ABOUT BOOKSHIKARA
+            ABOUT ALLEPPEYSHIKARA
           </div>
           <p className="max-w-xl text-slate-600 text-xs sm:text-sm leading-relaxed font-normal">
-            BookShikara is more than a cruise — it’s an authentic voyage. Handcrafted from indigenous Anjili wood, every experience brings you closer to peaceful canals, local culture, and untouched backwater life.
+            AlleppeyShikara is more than a cruise — it’s an authentic voyage. Handcrafted from indigenous Anjili wood, every experience brings you closer to peaceful canals, local culture, and untouched backwater life.
           </p>
         </div>
 
@@ -367,7 +367,7 @@ export default function ShikaraDetails({ shikara, settings }) {
           <div className="relative rounded-[32px] overflow-hidden min-h-[280px] shadow-soft group">
             <img
               src="/images/hero-shikara.jpg"
-              alt="Authentic BookShikara experience"
+              alt="Authentic AlleppeyShikara experience"
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
@@ -450,7 +450,7 @@ export default function ShikaraDetails({ shikara, settings }) {
               Handcrafted Native Anjili Wood Build
             </h3>
             <p className="text-slate-600 leading-relaxed text-xs sm:text-sm mb-6">
-              {shikara?.description || 'Handcrafted by master boat builders using indigenous Anjili wood, BookShikara is a traditional Kerala shikara engineered for tranquil cruising. Featuring plush cushions, woven bamboo blinds for weather comfort, and an ultra-quiet four-stroke engine, BookShikara delivers an authentic, private, and leisurely voyage.'}
+              {shikara?.description || 'Handcrafted by master boat builders using indigenous Anjili wood, AlleppeyShikara is a traditional Kerala shikara engineered for tranquil cruising. Featuring plush cushions, woven bamboo blinds for weather comfort, and an ultra-quiet four-stroke engine, AlleppeyShikara delivers an authentic, private, and leisurely voyage.'}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
@@ -607,7 +607,7 @@ export default function ShikaraDetails({ shikara, settings }) {
                 <div className="pt-2 flex flex-col gap-2.5">
                   {settings?.whatsapp && (
                     <a
-                      href={`https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, '')}?text=Hi%20BookShikara,%20I%20just%20submitted%20a%20booking%20for%20${submissionSuccess.date}`}
+                      href={`https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, '')}?text=Hi%20AlleppeyShikara,%20I%20just%20submitted%20a%20booking%20for%20${submissionSuccess.date}`}
                       target="_blank"
                       rel="noreferrer"
                       className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-md transition-colors"

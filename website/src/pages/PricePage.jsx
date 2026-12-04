@@ -5,7 +5,7 @@ import SectionHeader from '../components/SectionHeader';
 
 export default function PricePage({ onNavigate }) {
   const whatsappUrl = `https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
-    'Hello BookShikara! I am viewing your pricing guide and would like to reserve a private Shikara boat.'
+    'Hello AlleppeyShikara! I am viewing your pricing guide and would like to reserve a private Shikara boat.'
   )}`;
 
   return (

@@ -1,8 +1,8 @@
 {
-  "name": "bookshikara-root",
+  "name": "alleppeyshikara-root",
   "version": "1.0.0",
   "private": true,
-  "description": "Root runner for BookShikara CMS and Website",
+  "description": "Root runner for AlleppeyShikara CMS and Website",
   "scripts": {
     "start": "node run-both.js",
     "dev": "node run-both.js",

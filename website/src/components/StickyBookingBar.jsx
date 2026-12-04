@@ -75,7 +75,7 @@ export default function StickyBookingBar({ selectedRide, onOpenBookingWidget, on
   if (!isVisible || isDismissed) return null;
 
   const whatsappUrl = `https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
-    `Hello BookShikara! I saw your direct offer for the *${ride.durationLabel} (${ride.name})* at ₹${ride.basePrice}. Please confirm availability.`
+    `Hello AlleppeyShikara! I saw your direct offer for the *${ride.durationLabel} (${ride.name})* at ₹${ride.basePrice}. Please confirm availability.`
   )}`;
 
   const handleDetailsClick = () => {
@@ -141,7 +141,7 @@ export default function StickyBookingBar({ selectedRide, onOpenBookingWidget, on
                 <source srcSet="/images/character-animated.webp" type="image/webp" />
                 <img
                   src="/images/character.png"
-                  alt="BookShikara Animated Mascot"
+                  alt="AlleppeyShikara Animated Mascot"
                   className="w-14 sm:w-20 h-auto object-contain drop-shadow-2xl select-none"
                   width="155"
                   height="360"

@@ -17,7 +17,7 @@ export default function Hero({ hero }) {
   }, []);
 
   const whatsappUrl = `https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
-    'Hello BookShikara! I would like to book a private Shikara ride in Alleppey. Please confirm available slots.'
+    'Hello AlleppeyShikara! I would like to book a private Shikara ride in Alleppey. Please confirm available slots.'
   )}`;
 
   const handleScrollDown = () => {

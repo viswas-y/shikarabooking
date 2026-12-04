@@ -5,7 +5,7 @@ import SectionHeader from '../components/SectionHeader';
 
 export default function SunsetRidePage({ onNavigate }) {
   const whatsappUrl = `https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
-    'Hello BookShikara! I would like to book a Sunset Shikara Ride (3:30 PM departure) in Alleppey.'
+    'Hello AlleppeyShikara! I would like to book a Sunset Shikara Ride (3:30 PM departure) in Alleppey.'
   )}`;
 
   return (

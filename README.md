@@ -1,8 +1,8 @@
-# BookShikara – Authentic Shikara Booking Platform
+# AlleppeyShikara – Authentic Shikara Booking Platform
 
-A dedicated booking website and content management system (CMS) built specifically for **"BookShikara"** – a private, handcrafted Shikara houseboat business in Alleppey (Alappuzha), Kerala.
+A dedicated booking website and content management system (CMS) built specifically for **"AlleppeyShikara"** – a private, handcrafted Shikara houseboat business in Alleppey (Alappuzha), Kerala.
 
-> **Note on Scope:** BookShikara offers **only Shikara** cruises. No other boat types, multi-tier packages, or unrelated services are present.
+> **Note on Scope:** AlleppeyShikara offers **only Shikara** cruises. No other boat types, multi-tier packages, or unrelated services are present.
 
 ---
 
@@ -105,8 +105,8 @@ npm run dev
 The public site is mobile-first, fast-loading, accessible, and structured with **ONLY these 5 sections in this exact order**:
 
 1. **Hero Section (`#hero`):**
-   - Full-screen visual of BookShikara on the Kerala backwaters.
-   - Brand name **"BookShikara"**, subtitle badge, tagline, and quick trust indicators.
+   - Full-screen visual of AlleppeyShikara on the Kerala backwaters.
+   - Brand name **"AlleppeyShikara"**, subtitle badge, tagline, and quick trust indicators.
    - Primary **"Book Now"** button with smooth scrolling to Shikara Details.
 
 2. **Shikara Details Section (`#shikara-details`):**

@@ -88,7 +88,7 @@ export default function Footer({ onNavigate }) {
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               {/* WhatsApp Button (White Box with Official WhatsApp Icon) */}
               <a
-                href={`https://wa.me/${whatsapp}?text=Hello%20BookShikara,%20I%20would%20like%20to%20book%20a%20private%20shikara%20ride.`}
+                href={`https://wa.me/${whatsapp}?text=Hello%20AlleppeyShikara,%20I%20would%20like%20to%20book%20a%20private%20shikara%20ride.`}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-white hover:bg-slate-100 text-slate-900 text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition-all transform hover:scale-105 active:scale-95"

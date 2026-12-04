@@ -69,7 +69,7 @@ export default function Navbar({ onNavigate, currentPath = '/' }) {
   };
 
   const whatsappUrl = `https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
-    'Hello BookShikara! I would like to check availability for a private Shikara ride in Alleppey.'
+    'Hello AlleppeyShikara! I would like to check availability for a private Shikara ride in Alleppey.'
   )}`;
 
   return (
@@ -181,7 +181,7 @@ export default function Navbar({ onNavigate, currentPath = '/' }) {
 
               <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
                 <span className="text-[11px] font-extrabold tracking-widest text-slate-400 uppercase">
-                  BOOKSHIKARA MENU
+                  ALLEPPEYSHIKARA MENU
                 </span>
                 <button
                   type="button"

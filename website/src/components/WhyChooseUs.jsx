@@ -11,7 +11,7 @@ export default function WhyChooseUs() {
 
       {/* Section Header */}
       <SectionHeader
-        eyebrow="THE BOOKSHIKARA PROMISE"
+        eyebrow="THE ALLEPPEYSHIKARA PROMISE"
         title={
           <>
             Why Choose Our <span className="italic font-normal text-[#16A34A]">Private Shikara?</span>

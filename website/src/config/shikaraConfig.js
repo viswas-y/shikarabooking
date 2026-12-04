@@ -1,18 +1,18 @@
 /**
- * CENTRAL BOOKSHIKARA CONFIGURATION
+ * CENTRAL ALLEPPEYSHIKARA CONFIGURATION
  * All prices, contact numbers, start times, route stops, and booking rules
  * can be edited right here in this single file.
  */
 
 export const shikaraConfig = {
   // Brand & Contact details
-  brandName: 'BookShikara',
+  brandName: 'AlleppeyShikara',
   tagline: 'Private Shikara Rides in Alleppey, Kerala',
   phoneFormatted: '+91 97473 62645',
   phoneNumberClean: '+919747362645',
   whatsappFormatted: '+91 62824 47261',
   whatsappNumber: '916282447261',
-  email: 'bookings@bookshikara.com',
+  email: 'bookings@alleppeyshikara.com',
   jettyAddress: 'Jetty No. 4, Punnamada Finishing Point, Alappuzha (Alleppey), Kerala 688013',
   googleMapsUrl: 'https://maps.google.com/?q=Punnamada+Finishing+Point+Alleppey',
 

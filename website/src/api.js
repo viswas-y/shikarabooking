@@ -1,4 +1,4 @@
-// BookShikara API Client
+// AlleppeyShikara API Client
 // Connects to CMS Backend running on port 5000
 
 export const CMS_URL = import.meta.env.VITE_CMS_URL || 'http://localhost:5000';
@@ -6,18 +6,18 @@ export const CMS_URL = import.meta.env.VITE_CMS_URL || 'http://localhost:5000';
 // Fallback seed data in case CMS is not reachable
 export const FALLBACK_CONTENT = {
   settings: {
-    businessName: 'BookShikara',
+    businessName: 'AlleppeyShikara',
     brandTagline: 'Authentic Backwater Journeys',
     phone: '+91 97473 62645',
     secondaryPhone: '+91 62824 47261',
-    email: 'bookings@bookshikara.com',
+    email: 'bookings@alleppeyshikara.com',
     address: 'Jetty No. 4, Punnamada Finishing Point, Alappuzha, Kerala 688013',
     whatsapp: '+916282447261',
     currency: '₹',
     operatingHours: '06:00 AM – 06:30 PM Daily'
   },
   hero: {
-    title: 'BookShikara',
+    title: 'AlleppeyShikara',
     subtitle: 'SHIKARA CRUISE • ALLEPPEY',
     tagline: 'Experience the pristine beauty of Kerala backwaters aboard our handcrafted wooden Shikara boat.',
     description: 'Drift silently along emerald canals, tranquil palm-shaded lagoons, and traditional village shores. Intimate, serene, and tailored to you.',
@@ -26,10 +26,10 @@ export const FALLBACK_CONTENT = {
     ctaTarget: '#shikara-details'
   },
   shikara: {
-    name: 'BookShikara Traditional Shikara',
+    name: 'AlleppeyShikara Traditional Shikara',
     subtitle: 'The Pure Spirit of Backwater Serenity',
     tagline: 'Exclusively Shikara. No Crowds, No Noise.',
-    description: 'Handcrafted by master boat builders using indigenous Anjili wood, BookShikara is a traditional Kerala shikara engineered for tranquil cruising. Unlike large noisy double-decker houseboats, our sleek shikara glides effortlessly into shallow village tributaries and under low rustic bridges where real backwater life unfolds. Featuring plush cushions, woven bamboo blinds for weather comfort, and an ultra-quiet four-stroke engine, BookShikara delivers an authentic, private, and leisurely voyage.',
+    description: 'Handcrafted by master boat builders using indigenous Anjili wood, AlleppeyShikara is a traditional Kerala shikara engineered for tranquil cruising. Unlike large noisy double-decker houseboats, our sleek shikara glides effortlessly into shallow village tributaries and under low rustic bridges where real backwater life unfolds. Featuring plush cushions, woven bamboo blinds for weather comfort, and an ultra-quiet four-stroke engine, AlleppeyShikara delivers an authentic, private, and leisurely voyage.',
     capacity: 'Up to 8 Guests',
     capacityDetails: 'Intimate cushioned sofa seating designed for couples, families, and private groups of up to 8 persons.',
     basePrice: '₹1,200',
@@ -164,13 +164,13 @@ export const FALLBACK_CONTENT = {
     {
       id: 'faq-1',
       question: 'What is a Shikara and how is it different from a large Houseboat?',
-      answer: 'A Shikara is a traditional, nimble wooden boat with open sides and cushioned seating designed for leisurely scenic cruising. Because of its compact size, our Shikara "BookShikara" can glide through narrow canals, village waterways, and under low footbridges where large motor houseboats simply cannot fit. It offers a much closer, quieter, and authentic connection to local backwater life.',
+      answer: 'A Shikara is a traditional, nimble wooden boat with open sides and cushioned seating designed for leisurely scenic cruising. Because of its compact size, our Shikara "AlleppeyShikara" can glide through narrow canals, village waterways, and under low footbridges where large motor houseboats simply cannot fit. It offers a much closer, quieter, and authentic connection to local backwater life.',
       sortOrder: 1
     },
     {
       id: 'faq-2',
-      question: 'How many guests can BookShikara accommodate?',
-      answer: 'BookShikara is certified and comfortably equipped for up to 8 guests. The booking is entirely private — whether you are a solo traveler, a couple, or a family, you will have the entire boat exclusively for yourselves with a dedicated local captain.',
+      question: 'How many guests can AlleppeyShikara accommodate?',
+      answer: 'AlleppeyShikara is certified and comfortably equipped for up to 8 guests. The booking is entirely private — whether you are a solo traveler, a couple, or a family, you will have the entire boat exclusively for yourselves with a dedicated local captain.',
       sortOrder: 2
     },
     {
@@ -188,7 +188,7 @@ export const FALLBACK_CONTENT = {
     {
       id: 'faq-5',
       question: 'What safety gear is available onboard?',
-      answer: 'Your safety is our top priority. BookShikara carries certified life jackets for every passenger (including children), a life-saving ring, a marine first aid medical kit, and is operated by an experienced government-licensed boat master.',
+      answer: 'Your safety is our top priority. AlleppeyShikara carries certified life jackets for every passenger (including children), a life-saving ring, a marine first aid medical kit, and is operated by an experienced government-licensed boat master.',
       sortOrder: 5
     },
     {

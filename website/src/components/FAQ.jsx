@@ -24,7 +24,7 @@ export default function FAQ({ faqs }) {
             Frequently Asked Questions
           </h2>
           <p className="text-slate-500 text-xs sm:text-sm font-normal mt-2 leading-relaxed">
-            Everything you need to know about cruising on BookShikara in Alleppey.
+            Everything you need to know about cruising on AlleppeyShikara in Alleppey.
           </p>
         </div>
 

@@ -5,7 +5,7 @@ import SectionHeader from '../components/SectionHeader';
 
 export default function TimingsPage({ onNavigate }) {
   const whatsappUrl = `https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
-    'Hello BookShikara! I would like to check availability for a specific timing slot.'
+    'Hello AlleppeyShikara! I would like to check availability for a specific timing slot.'
   )}`;
 
   return (
@@ -60,7 +60,7 @@ export default function TimingsPage({ onNavigate }) {
             <div className="flex-shrink-0">
               <a
                 href={`https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
-                  `Hello BookShikara! I would like to book the ${slot.label} slot. Please let me know if it is open.`
+                  `Hello AlleppeyShikara! I would like to book the ${slot.label} slot. Please let me know if it is open.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

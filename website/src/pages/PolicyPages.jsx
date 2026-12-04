@@ -79,7 +79,7 @@ export default function PolicyPages({ type, onNavigate }) {
           <div className="space-y-3 pt-4 border-t border-slate-100">
             <h3 className="font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-[#163b2f] text-white text-xs font-bold flex items-center justify-center">2</span>
-              <span>Cancellation by BookShikara (Weather &amp; Safety)</span>
+              <span>Cancellation by AlleppeyShikara (Weather &amp; Safety)</span>
             </h3>
             <p>
               Passenger safety is our highest priority on the backwaters. If an advance-booked trip must be cancelled due to severe monsoonal weather, official government port authority safety orders, heavy water hyacinth canal blockages, or unforeseen boat technical issues, guests can choose between:
@@ -130,7 +130,7 @@ export default function PolicyPages({ type, onNavigate }) {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={`https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
-                  'Hello BookShikara! I would like to request a cancellation/refund for my booking.'
+                  'Hello AlleppeyShikara! I would like to request a cancellation/refund for my booking.'
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -155,7 +155,7 @@ export default function PolicyPages({ type, onNavigate }) {
       subtitle: 'How we respect and safeguard your personal details',
       body: (
         <div className="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          <p>At BookShikara, we believe in minimal data collection. We only collect the necessary details needed to confirm your private backwater boat reservation:</p>
+          <p>At AlleppeyShikara, we believe in minimal data collection. We only collect the necessary details needed to confirm your private backwater boat reservation:</p>
           <ul className="list-disc pl-5 space-y-1">
             <li>Your name</li>
             <li>Your mobile/WhatsApp number (to send GPS location and boarding details)</li>
@@ -250,7 +250,7 @@ export default function PolicyPages({ type, onNavigate }) {
       <div className="mb-10">
         <div className="flex items-center gap-3 mb-3">
           <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#004730] font-sans">
-            BOOKSHIKARA POLICIES
+            ALLEPPEYSHIKARA POLICIES
           </span>
           <span className="h-px w-10 bg-[#004730]/30" aria-hidden="true" />
         </div>

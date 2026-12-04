@@ -1,10 +1,10 @@
 /**
- * BookShikara - Admin CMS Client Script
+ * AlleppeyShikara - Admin CMS Client Script
  * Handles JWT auth, content updates, bookings management, reordering, and file uploads.
  */
 
 const API_BASE = window.location.origin;
-let authToken = localStorage.getItem('bookshikara_token') || null;
+let authToken = localStorage.getItem('alleppeyshikara_token') || null;
 let currentContent = null;
 let currentBookings = [];
 
@@ -117,7 +117,7 @@ function showAppScreen() {
 }
 
 function handleLogout(msg = 'Signed out') {
-  localStorage.removeItem('bookshikara_token');
+  localStorage.removeItem('alleppeyshikara_token');
   authToken = null;
   showToast(msg, 'info');
   showLoginScreen();
@@ -168,7 +168,7 @@ function switchTab(tabId) {
 
   // Update topbar titles
   const titles = {
-    'tab-dashboard': ['Dashboard Overview', 'Manage bookings and content for BookShikara'],
+    'tab-dashboard': ['Dashboard Overview', 'Manage bookings and content for AlleppeyShikara'],
     'tab-bookings': ['Booking Enquiries', 'Review incoming trip inquiries and update booking statuses'],
     'tab-hero': ['1. Hero Section Content', 'Customize brand title, tagline, and hero background visual'],
     'tab-shikara': ['2. Shikara Specifications', 'Exclusive Shikara boat details, capacity, pricing, and amenities'],
@@ -386,7 +386,7 @@ function populateHeroForm() {
 }
 
 function updateHeroLivePreview() {
-  const title = document.getElementById('hero-title').value || 'BookShikara';
+  const title = document.getElementById('hero-title').value || 'AlleppeyShikara';
   const subtitle = document.getElementById('hero-subtitle').value || 'SHIKARA CRUISE';
   const tagline = document.getElementById('hero-tagline').value || '';
   const bg = document.getElementById('hero-bg').value || '';
@@ -747,8 +747,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (res.token) {
         authToken = res.token;
-        localStorage.setItem('bookshikara_token', authToken);
-        showToast('Welcome back, BookShikara Admin!', 'success');
+        localStorage.setItem('alleppeyshikara_token', authToken);
+        showToast('Welcome back, AlleppeyShikara Admin!', 'success');
         showAppScreen();
         loadAllData();
       }

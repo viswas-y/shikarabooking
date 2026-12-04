@@ -5,7 +5,7 @@ import SectionHeader from '../components/SectionHeader';
 
 export default function FromKochiPage({ onNavigate }) {
   const whatsappUrl = `https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
-    'Hello BookShikara! I am planning a day trip from Kochi to Alleppey for a private Shikara ride.'
+    'Hello AlleppeyShikara! I am planning a day trip from Kochi to Alleppey for a private Shikara ride.'
   )}`;
 
   return (

@@ -1,7 +1,7 @@
 {
-  "name": "bookshikara-cms",
+  "name": "alleppeyshikara-cms",
   "version": "1.0.0",
-  "description": "Admin panel and REST API backend for BookShikara Houseboat bookings",
+  "description": "Admin panel and REST API backend for AlleppeyShikara Houseboat bookings",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

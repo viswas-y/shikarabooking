@@ -93,15 +93,15 @@ export default function Navbar({ onNavigate, currentPath = '/' }) {
           ref={menuRef}
           className={`w-full transition-all duration-300 pointer-events-auto ${
             isSolid
-              ? 'max-w-4xl sm:max-w-5xl mx-auto'
+              ? 'max-w-5xl lg:max-w-[1080px] mx-auto'
               : 'max-w-[1360px] mx-auto'
           }`}
         >
 
           <nav
-            className={`transition-all duration-300 flex items-center justify-between ${
+            className={`transition-all duration-300 flex items-center justify-between gap-3 sm:gap-4 ${
               isSolid
-                ? 'bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-full shadow-[0_12px_36px_rgba(0,0,0,0.12)] px-4 sm:px-7 py-2 sm:py-2.5'
+                ? 'bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-full shadow-[0_12px_36px_rgba(0,0,0,0.12)] px-4 sm:px-6 py-2 sm:py-2.5'
                 : 'bg-transparent border-0 shadow-none px-3 sm:px-6 py-2.5 sm:py-3'
             }`}
           >
@@ -110,9 +110,9 @@ export default function Navbar({ onNavigate, currentPath = '/' }) {
             <a
               href="/"
               onClick={(e) => { e.preventDefault(); onNavigate('/'); }}
-              className="flex items-center group focus:outline-none py-1"
+              className="flex items-center group focus:outline-none py-1 shrink-0"
             >
-              <span className={`font-sans font-extrabold text-xl sm:text-2xl md:text-[26px] tracking-tight leading-none transition-colors ${
+              <span className={`font-sans font-extrabold text-[17px] sm:text-lg md:text-[19px] tracking-[-0.02em] leading-none transition-colors ${
                 isSolid ? 'text-slate-900' : 'text-white drop-shadow-md'
               }`}>
                 {shikaraConfig.brandName}
@@ -120,7 +120,7 @@ export default function Navbar({ onNavigate, currentPath = '/' }) {
             </a>
 
             {/* Simple Desktop Nav Links */}
-            <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
+            <div className="hidden lg:flex items-center space-x-5 xl:space-x-7">
               {navLinks.map((item) => (
                 <a
                   key={item.name}

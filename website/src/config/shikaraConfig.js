@@ -51,7 +51,6 @@ export const shikaraConfig = {
       durationHours: 2,
       durationLabel: '2 Hours',
       name: 'Glimpse of Village Canals',
-      boatName: 'MS. NIDHI',
       shortDescription: 'Ideal intro cruise. Glide through narrow palm-fringed village canals and backwater homes.',
       basePrice: 2000,
       guestLimitText: 'Up to 6 guests included',
@@ -61,11 +60,11 @@ export const shikaraConfig = {
       reviewsCount: '180+',
       imageUrl: '/images/shikara-card1-cover.jpg',
       badge: 'Quick Glimpse',
-      highlight: 'Best for travelers with tight schedules wanting genuine village canals on MS. NIDHI Shikara.',
+      highlight: 'Best for travelers with tight schedules wanting genuine village canals on a private Shikara.',
       boatPhotos: [
         {
           url: '/images/shikara-card1-cover.jpg',
-          title: 'MS. NIDHI Shikara Boat',
+          title: '2 Hour Private Shikara',
           caption: 'Traditional covered wooden shikara boat gliding smoothly through Alleppey backwaters.'
         },
         {
@@ -91,7 +90,6 @@ export const shikaraConfig = {
       durationHours: 3,
       durationLabel: '3 Hours',
       name: 'Classic Backwaters & Lake Cruise',
-      boatName: 'JOLLY CRUISE',
       shortDescription: 'Our most popular cruise! Combines deep village canal exploration with vast open lake cruising.',
       basePrice: 3000,
       guestLimitText: 'Up to 6 guests included',
@@ -101,11 +99,11 @@ export const shikaraConfig = {
       reviewsCount: '320+',
       imageUrl: '/images/shikara-card2-cover.jpg',
       badge: 'Most Popular',
-      highlight: 'The sweet spot for relaxation, canal life, and lake views on JOLLY CRUISE Shikara.',
+      highlight: 'The sweet spot for relaxation, canal life, and lake views on a private Shikara.',
       boatPhotos: [
         {
           url: '/images/shikara-card2-cover.jpg',
-          title: 'JOLLY CRUISE Shikara Boat',
+          title: '3 Hour Private Shikara',
           caption: 'Traditional arched thatched wooden shikara with bow safety railings and open sides.'
         },
         {
@@ -138,7 +136,6 @@ export const shikaraConfig = {
       durationHours: 4,
       durationLabel: '4 Hours',
       name: 'Deep Canals & Paddy Fields Explorer',
-      boatName: 'Royal Backwater Shikara',
       shortDescription: 'The ultimate immersive voyage into remote Kainakary canals and below-sea-level paddy fields.',
       basePrice: 4000,
       guestLimitText: 'Up to 6 guests included',
@@ -148,11 +145,11 @@ export const shikaraConfig = {
       reviewsCount: '210+',
       imageUrl: '/images/shikara-card3-cover.jpg',
       badge: 'Full Immersion',
-      highlight: 'Deepest canal penetration, water lilies, and famous below-sea-level farms on Royal Shikara.',
+      highlight: 'Deepest canal penetration, water lilies, and famous below-sea-level farms on a private Shikara.',
       boatPhotos: [
         {
           url: '/images/shikara-card3-cover.jpg',
-          title: 'Royal Backwater Shikara',
+          title: '4 Hour Private Shikara',
           caption: 'Long wooden shikara with traditional sacred bow, arched sun canopy, and yellow forward deck.'
         },
         {
@@ -303,7 +300,7 @@ export const shikaraConfig = {
         tripTag: '3h Sunset Cruise',
         rating: 5,
         date: '2 weeks ago',
-        text: 'Booked the 3-hour JOLLY CRUISE private Shikara for sunset. Our captain took us deep into tiny village canals under bamboo bridges where big houseboats cannot enter. Super peaceful and transparent ₹1,000 advance.'
+        text: 'Booked the 3-hour private Shikara for sunset. Our captain took us deep into tiny village canals under bamboo bridges where big houseboats cannot enter. Super peaceful and transparent ₹1,000 advance.'
       },
       {
         name: 'David & Sarah Thomas',
@@ -335,15 +332,15 @@ export const shikaraConfig = {
         tripTag: '2h Village Canals',
         rating: 5,
         date: '2 months ago',
-        text: 'So quiet compared to motorised tourist ferries. Gliding beneath the palms on MS. NIDHI and crossing Vembanad Lake at golden hour was the highlight of our entire Kerala trip.'
+        text: 'So quiet compared to motorised tourist ferries. Gliding beneath the palms on our private Shikara and crossing Vembanad Lake at golden hour was the highlight of our entire Kerala trip.'
       },
       {
         name: 'Karthik Subramanian',
         location: 'Bengaluru • Family of 6',
-        tripTag: '4h Royal Shikara',
+        tripTag: '4h Explorer Ride',
         rating: 5,
         date: '2 months ago',
-        text: 'Took our family of 6 on the Royal Backwater Shikara. Everyone sat comfortably on the plush daybed and cane chairs. Stopping at a traditional village toddy shop for karimeen and kappa was brilliant!'
+        text: 'Took our family of 6 on a 4-hour private Shikara. Everyone sat comfortably on the plush daybed and cane chairs. Stopping at a traditional village toddy shop for karimeen and kappa was brilliant!'
       }
     ]
   }

@@ -42,7 +42,7 @@ export default function RideDetailPage({ initialDuration = 3, onNavigate }) {
 
   const photos = ride.boatPhotos && ride.boatPhotos.length > 0
     ? ride.boatPhotos
-    : [{ url: ride.imageUrl, title: ride.boatName || ride.name, caption: ride.highlight }];
+    : [{ url: ride.imageUrl, title: ride.name, caption: ride.highlight }];
   const currentPhoto = photos[photoIndex] || photos[0];
 
   const handleNextPhoto = (e) => {
@@ -178,11 +178,11 @@ export default function RideDetailPage({ initialDuration = 3, onNavigate }) {
           <Maximize2 className="w-3.5 h-3.5" />
         </button>
 
-        {/* Bottom-Left Boat Name & Caption Badge */}
+        {/* Bottom-Left Ride & Photo Caption Badge */}
         <div className="absolute bottom-2.5 left-2.5 max-w-[65%] px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-white text-[11px] font-bold border border-white/20 flex items-center gap-1.5 shadow-md truncate z-10">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 flex-shrink-0 animate-pulse" />
-          <span className="truncate">{ride.boatName || ride.name}</span>
-          {currentPhoto.title && currentPhoto.title !== ride.boatName && (
+          <span className="truncate">{ride.name}</span>
+          {currentPhoto.title && currentPhoto.title !== ride.name && (
             <span className="hidden sm:inline text-slate-300 font-normal truncate">• {currentPhoto.title}</span>
           )}
         </div>
@@ -224,11 +224,6 @@ export default function RideDetailPage({ initialDuration = 3, onNavigate }) {
           <span className="px-3 py-1 rounded-full bg-[#163b2f] text-white text-xs font-bold">
             {ride.durationLabel} Private Cruise
           </span>
-          {ride.boatName && (
-            <span className="px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-300 text-xs font-bold">
-              ⛵ {ride.boatName}
-            </span>
-          )}
           {ride.isPopular && (
             <span className="text-xs uppercase font-bold tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full inline-flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />

@@ -294,9 +294,6 @@ export default function Gallery({ gallery }) {
     };
   };
 
-  const activePhotoIdx = Math.min(totalPhotos - 1, Math.max(0, Math.round(floatIndex)));
-  const activePhoto = photos[activePhotoIdx] || photos[0];
-
   // Scroll travel height proportional to photo count so user smoothly glides through all images
   const scrollTravelHeight = isMobile
     ? `${totalPhotos * 190 + 180}px`
@@ -334,12 +331,12 @@ export default function Gallery({ gallery }) {
         >
           {/* 1. Large Featured Photo Frame (matches gallery_animation.mp4 hero card) */}
           <div
-            className="relative overflow-hidden rounded-[22px] sm:rounded-[28px] bg-slate-900 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] border border-white/80 shrink-0"
+            className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] bg-slate-900 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] border border-white/80 shrink-0"
             onTouchStart={handleStageTouchStart}
             onTouchEnd={handleStageTouchEnd}
             style={{
-              width: isMobile ? 'min(84vw, 355px, 41svh)' : 'min(76vw, 660px, 72svh)',
-              aspectRatio: isMobile ? '4 / 4.25' : '16 / 10',
+              width: isMobile ? 'min(90vw, 410px, 46svh)' : 'min(76vw, 680px, 74svh)',
+              aspectRatio: isMobile ? '4 / 4.55' : '16 / 10',
             }}
           >
             {photos.map((photo, idx) => {
@@ -376,21 +373,14 @@ export default function Gallery({ gallery }) {
             })}
           </div>
 
-          {/* 2. Clean Centered Moment Label (matches date label under hero frame in video) */}
-          <div className="mt-2.5 sm:mt-3.5 text-center px-4 shrink-0">
-            <p className="text-xs sm:text-sm font-semibold text-slate-700 tracking-wide transition-opacity duration-200">
-              {activePhoto?.label}
-            </p>
-          </div>
-
-          {/* 3. Signature 3D Curved Cylindrical Thumbnail Strip */}
+          {/* 2. Signature 3D Curved Cylindrical Thumbnail Strip (clean, no caption text above) */}
           <div
             onPointerDown={handleStripPointerDown}
             onPointerMove={handleStripPointerMove}
             onPointerUp={handleStripPointerEnd}
             onPointerCancel={handleStripPointerEnd}
             onPointerLeave={handleStripPointerEnd}
-            className="relative w-full max-w-[680px] mx-auto mt-2.5 sm:mt-3.5 h-[82px] sm:h-[96px] flex items-center justify-center shrink-0 overflow-hidden cursor-grab active:cursor-grabbing"
+            className="relative w-full max-w-[680px] mx-auto mt-4 sm:mt-5 h-[90px] sm:h-[104px] flex items-center justify-center shrink-0 overflow-hidden cursor-grab active:cursor-grabbing"
             style={{
               touchAction: 'none',
               perspective: isMobile ? '540px' : '740px',

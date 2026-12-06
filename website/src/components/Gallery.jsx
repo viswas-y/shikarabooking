@@ -3,70 +3,82 @@ import { resolveImageUrl } from '../api';
 import SectionHeader from './SectionHeader';
 
 // ============================================================================
-// SCROLL-DRIVEN GALLERY CAROUSEL
-// - Mobile (< 768px): Large Vertical Stepped-Depth Stack (video_3.mp4 model)
-// - Desktop (>= 768px): Large 3D Hinged Rolodex Flip-Down Deck (video.mp4 model)
-// - Driven continuously by page scroll; releases smoothly once all photos pass.
+// SCROLL-DRIVEN SHOWCASE GALLERY + 3D CURVED THUMBNAIL STRIP
+// - Matches uploaded gallery_animation.mp4 model cleanly across mobile & desktop
+// - Continuous scroll-linked showcase crossfade/slide + curved 3D bottom wheel
+// - Supports clicking thumbnails or swiping photos while preserving vertical scroll
 // ============================================================================
 export const CAROUSEL_PHOTOS = [
   {
     id: 'photo-1',
     src: '/images/gallery/gallery-aerial-backwaters.jpg',
+    label: 'Aerial Emerald Backwaters',
     alt: 'Aerial panorama of emerald backwaters and winding village canals in Alleppey',
   },
   {
     id: 'photo-2',
     src: '/images/gallery/gallery-crimson-sunset.jpg',
+    label: 'Sunset Over Vembanad Lake',
     alt: 'Golden crimson sunset reflections across the open waters of Vembanad Lake',
   },
   {
     id: 'photo-3',
     src: '/images/gallery/gallery-village-morning.jpg',
+    label: 'Morning Village Canals',
     alt: 'Quiet riverside morning in a traditional Kerala village with coconut palms',
   },
   {
     id: 'photo-4',
     src: '/images/gallery/gallery-narrow-canal-canopy.jpg',
+    label: 'Lush Bamboo Canopy',
     alt: 'Covered wooden shikara boat gliding smoothly under lush bamboo tree canopy',
   },
   {
     id: 'photo-5',
     src: '/images/gallery/gallery-lake-shikara.jpg',
+    label: 'Handcrafted Wooden Shikara',
     alt: 'Traditional handcrafted wooden shikara boat anchored along calm mirror waters',
   },
   {
     id: 'photo-6',
     src: '/images/gallery/gallery-canoe-reflections.jpg',
+    label: 'Mirror Canal Reflections',
     alt: 'Local boatman punting a country canoe through tranquil backwater channels',
   },
   {
     id: 'photo-7',
     src: '/images/gallery/gallery-hyacinth-waterway.jpg',
+    label: 'Water Hyacinth Waterways',
     alt: 'Floating purple water hyacinth blooms along traditional houseboat banks',
   },
   {
     id: 'photo-8',
     src: '/images/gallery/gallery-tropical-canal.jpg',
+    label: 'Tropical Footbridge Crossing',
     alt: 'Tropical waterway with lush ferns and rustic wooden village footbridge',
   },
   {
     id: 'photo-9',
     src: '/images/gallery/gallery-village-jetty.jpg',
+    label: 'Punnamada Boarding Jetty',
     alt: 'Peaceful boat jetty stand at Punnamada with moored country craft',
   },
   {
     id: 'photo-10',
     src: '/images/gallery/gallery-sunset-canoe.jpg',
+    label: 'Golden Hour Horizon',
     alt: 'Solitary country canoe sailing across glowing golden horizon at twilight',
   },
   {
     id: 'photo-11',
     src: '/images/hero-shikara.jpg',
+    label: 'Palm-Shaded Canal Cruise',
     alt: 'Shikara cruise underway along palm-shaded canal banks in Alleppey',
   },
   {
     id: 'photo-12',
     src: '/images/shikara-card1-cover.jpg',
+    label: 'Open 360° Cushioned Seating',
     alt: 'Authentic Kerala shikara with cushioned cane seating and open canal view',
   },
 ];
@@ -75,15 +87,18 @@ export default function Gallery({ gallery }) {
   const rawPhotos = gallery && gallery.length > 0 ? gallery : CAROUSEL_PHOTOS;
   const photos = rawPhotos.map((p, i) => {
     const rawSrc = p.src || p.imageUrl || p.url || (typeof p === 'string' ? p : '');
+    const fallback = CAROUSEL_PHOTOS[i % CAROUSEL_PHOTOS.length];
     return {
       id: p.id || `photo-${i}`,
-      src: rawSrc || CAROUSEL_PHOTOS[i % CAROUSEL_PHOTOS.length].src,
+      src: rawSrc || fallback.src,
+      label: p.label || p.title || fallback.label,
       alt: p.alt || p.title || 'Alleppey backwaters private shikara boat cruise moment',
     };
   });
   const totalPhotos = photos.length;
 
   const sectionRef = useRef(null);
+  const touchStartX = useRef(null);
   const [floatIndex, setFloatIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
@@ -131,114 +146,78 @@ export default function Gallery({ gallery }) {
     };
   }, [totalPhotos]);
 
+  // Smoothly scroll page to a specific photo index when tapping a thumbnail or swiping
+  const scrollToPhoto = (targetIdx) => {
+    const el = sectionRef.current;
+    if (!el || totalPhotos <= 1) return;
+    const clampedIdx = Math.max(0, Math.min(totalPhotos - 1, targetIdx));
+    const sectionTop = el.getBoundingClientRect().top + window.scrollY;
+    const maxScroll = Math.max(1, el.offsetHeight - window.innerHeight);
+    const targetProgress = 0.05 + (clampedIdx / (totalPhotos - 1)) * 0.9;
+    window.scrollTo({
+      top: sectionTop + targetProgress * maxScroll,
+      behavior: 'smooth',
+    });
+  };
+
+  const handleTouchStart = (e) => {
+    if (e.touches && e.touches.length === 1) {
+      touchStartX.current = e.touches[0].clientX;
+    }
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null || !e.changedTouches || e.changedTouches.length === 0) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(deltaX) > 42) {
+      const currentRounded = Math.round(floatIndex);
+      scrollToPhoto(deltaX < 0 ? currentRounded + 1 : currentRounded - 1);
+    }
+  };
+
   /**
-   * Continuous transform for each card based on d = idx - floatIndex
-   * - Mobile: Large vertical telescoping stack (video_3.mp4)
-   * - Desktop: Large 3D bottom-hinged flip-down stack (video.mp4)
+   * Curved 3D Cylindrical Thumbnail Strip Style (gallery_animation.mp4)
+   * Center thumbnail sits bright & upright; neighboring thumbs angle back along an arc
    */
-  const getCardStyle = (d) => {
-    if (isMobile) {
-      const absD = Math.abs(d);
-      if (absD > 3.6) {
-        return {
-          transform: `translate3d(0, ${d < 0 ? -46 : 46}%, -120px) scale(0.52)`,
-          opacity: 0,
-          zIndex: 0,
-          filter: 'brightness(0.65)',
-        };
-      }
-
-      const sign = d < 0 ? -1 : 1;
-      const scale = Math.max(0.56, 1 - absD * 0.125);
-      // Smooth non-linear vertical step so +1/-1/+2/-2/+3/-3 tuck cleanly without overflowing
-      const yPct = sign * (absD * 14.5 - absD * absD * 0.95);
-      const zPx = -absD * 32;
-      const zIndex = Math.round(60 - absD * 12);
-      const brightness = Math.max(0.68, 1 - absD * 0.095);
-      const opacity = absD <= 3.0 ? 1 : Math.max(0, 1 - (absD - 3.0) / 0.6);
-
+  const getThumbnailStyle = (d) => {
+    const absD = Math.abs(d);
+    if (absD > 3.6) {
       return {
-        transform: `translate3d(0, ${yPct.toFixed(2)}%, ${zPx.toFixed(1)}px) scale(${scale.toFixed(3)})`,
-        opacity,
-        zIndex,
-        filter: `brightness(${brightness.toFixed(2)})`,
-      };
-    }
-
-    // DESKTOP: 3D Hinged Rolodex Flip-Down Stack (video.mp4 model)
-    if (d >= 0) {
-      if (d > 4.6) {
-        return {
-          transform: 'translate3d(0, -110px, -280px) rotateX(0deg) scale(0.75)',
-          opacity: 0,
-          zIndex: 0,
-          filter: 'brightness(0.65)',
-        };
-      }
-
-      const yLift = -d * 22;
-      const zBack = -d * 56;
-      const sc = Math.max(0.72, 1 - d * 0.045);
-      const zIndex = Math.round(50 - d * 8);
-      const brightness = Math.max(0.68, 1 - d * 0.065);
-      const opacity = d <= 4.0 ? 1 : Math.max(0, 1 - (d - 4.0) / 0.6);
-
-      return {
-        transform: `translate3d(0, ${yLift.toFixed(1)}px, ${zBack.toFixed(1)}px) rotateX(0deg) scale(${sc.toFixed(3)})`,
-        opacity,
-        zIndex,
-        filter: `brightness(${brightness.toFixed(2)})`,
-      };
-    }
-
-    // Flipped / Flipping forward (d < 0)
-    if (d < -2.35) {
-      return {
-        transform: 'translate3d(0, 24px, -12px) rotateX(-89deg) scale(0.92)',
+        transform: `translate3d(${d * (isMobile ? 64 : 84)}px, 14px, -160px) rotateY(${d < 0 ? 55 : -55}deg) scale(0.55)`,
         opacity: 0,
         zIndex: 0,
-        filter: 'brightness(0.75)',
+        pointerEvents: 'none',
       };
     }
 
-    if (d >= -1) {
-      // Currently hinging forward around bottom center (0deg -> -78deg)
-      const p = -d; // 0 to 1
-      const rotX = -p * 78;
-      const yDrop = p * 10;
-      const zFwd = p * 20;
-      const sc = 1 + p * 0.01;
-      const brightness = 1 - p * 0.05;
-
-      return {
-        transform: `translate3d(0, ${yDrop.toFixed(1)}px, ${zFwd.toFixed(1)}px) rotateX(${rotX.toFixed(1)}deg) scale(${sc.toFixed(3)})`,
-        opacity: 1,
-        zIndex: 55,
-        filter: `brightness(${brightness.toFixed(2)})`,
-      };
-    }
-
-    // Already flipped (-2.35 <= d < -1): tuck underneath newly falling card
-    const past = -d - 1; // 0 to 1.35
-    const rotX = -78 - past * 8;
-    const yDrop = 10 + past * 10;
-    const zFwd = 20 - past * 16;
-    const sc = 1.01 - past * 0.04;
-    const opacity = Math.max(0, 0.94 - past * 0.68);
-    const zIndex = Math.round(54 - past * 4);
+    const stepX = isMobile ? 66 : 86;
+    const sign = d < 0 ? -1 : 1;
+    const xPx = d * stepX - sign * Math.pow(absD, 1.45) * (isMobile ? 3.5 : 5);
+    const yPx = Math.pow(absD, 1.6) * 2.2;
+    const zPx = -Math.pow(absD, 1.4) * (isMobile ? 22 : 28);
+    const rotY = Math.max(-54, Math.min(54, -d * 18));
+    const scale = Math.max(0.66, 1 - absD * 0.11);
+    const opacity = absD <= 2.4 ? Math.max(0.45, 1 - absD * 0.21) : Math.max(0, 0.5 - (absD - 2.4) * 0.42);
+    const zIndex = Math.round(40 - absD * 8);
+    const brightness = Math.max(0.62, 1 - absD * 0.13);
 
     return {
-      transform: `translate3d(0, ${yDrop.toFixed(1)}px, ${zFwd.toFixed(1)}px) rotateX(${rotX.toFixed(1)}deg) scale(${sc.toFixed(3)})`,
+      transform: `translate3d(${xPx.toFixed(1)}px, ${yPx.toFixed(1)}px, ${zPx.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) scale(${scale.toFixed(3)})`,
       opacity,
       zIndex,
-      filter: `brightness(${Math.max(0.75, 0.95 - past * 0.12).toFixed(2)})`,
+      filter: `brightness(${brightness.toFixed(2)})`,
+      pointerEvents: opacity > 0.15 ? 'auto' : 'none',
     };
   };
 
-  // Scroll travel height proportional to photo count so user smoothly scrolls through all images
+  const activePhotoIdx = Math.min(totalPhotos - 1, Math.max(0, Math.round(floatIndex)));
+  const activePhoto = photos[activePhotoIdx] || photos[0];
+
+  // Scroll travel height proportional to photo count so user smoothly glides through all images
   const scrollTravelHeight = isMobile
-    ? `${totalPhotos * 220 + 200}px`
-    : `${totalPhotos * 250 + 220}px`;
+    ? `${totalPhotos * 190 + 180}px`
+    : `${totalPhotos * 220 + 200}px`;
 
   return (
     <section
@@ -251,8 +230,8 @@ export default function Gallery({ gallery }) {
       aria-label="Alleppey Backwaters Photos"
     >
       {/* Sticky Viewport Stage: Pins smoothly while user scrolls through all photos */}
-      <div className="sticky top-0 z-10 h-[100svh] w-full flex flex-col justify-center pt-14 sm:pt-[72px] pb-4 overflow-x-clip">
-        
+      <div className="sticky top-0 z-10 h-[100svh] w-full flex flex-col justify-between pt-14 sm:pt-[72px] pb-4 sm:pb-6 overflow-x-clip">
+
         {/* Compact Section Header */}
         <SectionHeader
           eyebrow="MOMENTS ON WATER"
@@ -262,61 +241,120 @@ export default function Gallery({ gallery }) {
             </>
           }
           subtitle="Scroll gently through tranquil village canals, wide open lakes, and daily backwater life."
-          className="mb-3 sm:mb-5 px-4 shrink-0"
-          headingClassName="mb-1.5"
+          className="mb-2 sm:mb-3 px-4 shrink-0"
+          headingClassName="mb-1"
         />
 
-        {/* Responsive 3D Stack Stage */}
+        {/* Center Showcase Stage + Label + Curved 3D Thumbnail Carousel */}
         <div
-          className="relative w-full max-w-[1280px] mx-auto px-3 sm:px-6 flex items-center justify-center flex-1 min-h-0"
-          style={{
-            perspective: isMobile ? '1100px' : '1350px',
-            perspectiveOrigin: isMobile ? '50% 50%' : '50% 22%',
-          }}
+          className="w-full max-w-[1180px] mx-auto px-3 sm:px-6 flex-1 min-h-0 flex flex-col items-center justify-center"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
         >
+          {/* 1. Large Featured Photo Frame (matches gallery_animation.mp4 hero card) */}
           <div
-            className="relative w-full h-full flex items-center justify-center pointer-events-none"
+            className="relative overflow-hidden rounded-[22px] sm:rounded-[28px] bg-slate-900 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] border border-white/80 shrink-0"
             style={{
-              transformStyle: 'preserve-3d',
-              paddingBottom: isMobile ? '0px' : '60px',
-              paddingTop: isMobile ? '0px' : '36px',
+              width: isMobile ? 'min(84vw, 355px, 41svh)' : 'min(76vw, 660px, 72svh)',
+              aspectRatio: isMobile ? '4 / 4.25' : '16 / 10',
             }}
           >
             {photos.map((photo, idx) => {
               const d = idx - floatIndex;
-              const styleState = getCardStyle(d);
-
-              // Skip off-screen cards visually for peak mobile performance while keeping nearest neighbors eager
-              const isNear = Math.abs(d) < 5;
+              const absD = Math.abs(d);
+              const isVisible = absD <= 1.25;
+              const translateX = d * (isMobile ? 28 : 44);
+              const scale = Math.max(0.92, 1 - absD * 0.06);
+              const opacity = Math.max(0, 1 - absD * 1.05);
 
               return (
                 <div
                   key={photo.id}
                   style={{
-                    transform: styleState.transform,
-                    opacity: styleState.opacity,
-                    zIndex: styleState.zIndex,
-                    filter: styleState.filter,
-                    transformOrigin: isMobile ? 'center center' : 'bottom center',
-                    width: isMobile ? 'min(86vw, 360px, 43svh)' : 'min(82vw, 780px, 90svh)',
-                    aspectRatio: isMobile ? '3 / 4' : '16 / 10',
-                    willChange: isNear ? 'transform, opacity' : 'auto',
-                    WebkitBackfaceVisibility: 'hidden',
-                    backfaceVisibility: 'hidden',
+                    transform: isVisible
+                      ? `translate3d(${translateX.toFixed(1)}px, 0, 0) scale(${scale.toFixed(3)})`
+                      : 'translate3d(0, 0, 0) scale(0.92)',
+                    opacity: isVisible ? opacity : 0,
+                    zIndex: Math.round(20 - absD * 10),
+                    pointerEvents: absD < 0.5 ? 'auto' : 'none',
                   }}
-                  className="absolute rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 border border-white/65 shadow-[0_22px_55px_-14px_rgba(0,0,0,0.42)]"
+                  className="absolute inset-0 w-full h-full will-change-transform"
                 >
                   <img
                     src={resolveImageUrl(photo.src)}
                     alt={photo.alt}
                     loading="eager"
                     width={isMobile ? 540 : 960}
-                    height={isMobile ? 720 : 600}
+                    height={isMobile ? 574 : 600}
                     className="w-full h-full object-cover select-none pointer-events-none"
                   />
                 </div>
               );
             })}
+          </div>
+
+          {/* 2. Clean Centered Moment Label (matches date label under hero frame in video) */}
+          <div className="mt-2.5 sm:mt-3.5 text-center px-4 shrink-0">
+            <p className="text-xs sm:text-sm font-semibold text-slate-700 tracking-wide transition-opacity duration-200">
+              {activePhoto?.label}
+            </p>
+          </div>
+
+          {/* 3. Signature 3D Curved Cylindrical Thumbnail Strip */}
+          <div
+            className="relative w-full max-w-[660px] mx-auto mt-2.5 sm:mt-3.5 h-[76px] sm:h-[90px] flex items-center justify-center shrink-0 overflow-hidden"
+            style={{
+              perspective: isMobile ? '650px' : '900px',
+              perspectiveOrigin: '50% 50%',
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)',
+              maskImage:
+                'linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)',
+            }}
+          >
+            <div
+              className="relative w-full h-full flex items-center justify-center"
+              style={{ transformStyle: 'preserve-3d' }}
+            >
+              {photos.map((photo, idx) => {
+                const d = idx - floatIndex;
+                const absD = Math.abs(d);
+                const thumbStyle = getThumbnailStyle(d);
+                const isCentered = absD < 0.45;
+
+                return (
+                  <button
+                    key={photo.id}
+                    type="button"
+                    onClick={() => scrollToPhoto(idx)}
+                    aria-label={`View ${photo.label}`}
+                    style={{
+                      transform: thumbStyle.transform,
+                      opacity: thumbStyle.opacity,
+                      zIndex: thumbStyle.zIndex,
+                      filter: thumbStyle.filter,
+                      pointerEvents: thumbStyle.pointerEvents,
+                      WebkitBackfaceVisibility: 'hidden',
+                      backfaceVisibility: 'hidden',
+                    }}
+                    className={`absolute rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer focus:outline-none transition-[border-color,box-shadow] duration-200 ${
+                      isMobile ? 'w-[58px] h-[58px]' : 'w-[70px] h-[70px]'
+                    } ${
+                      isCentered
+                        ? 'border-2 border-[#163b2f] shadow-[0_8px_22px_rgba(22,59,47,0.3)]'
+                        : 'border border-white/80 shadow-md'
+                    }`}
+                  >
+                    <img
+                      src={resolveImageUrl(photo.src)}
+                      alt={photo.alt}
+                      loading="eager"
+                      className="w-full h-full object-cover select-none pointer-events-none"
+                    />
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 

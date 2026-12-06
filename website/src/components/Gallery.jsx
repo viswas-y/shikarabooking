@@ -99,6 +99,11 @@ export default function Gallery({ gallery }) {
 
   const sectionRef = useRef(null);
   const touchStartX = useRef(null);
+  const targetFloatRef = useRef(0);
+  const currentFloatRef = useRef(0);
+  const lastScrollFloatRef = useRef(0);
+  const animRafRef = useRef(null);
+  const dragStateRef = useRef({ active: false, startX: 0, startFloat: 0, moved: false });
   const [floatIndex, setFloatIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
@@ -112,9 +117,41 @@ export default function Gallery({ gallery }) {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Continuous scroll-linked animation via requestAnimationFrame
+  // 60fps smooth spring/lerp loop so scroll, taps, and drags animate the 3D wheel cleanly
+  const startAnimationLoop = () => {
+    if (animRafRef.current) return;
+    const tick = () => {
+      const target = targetFloatRef.current;
+      const current = currentFloatRef.current;
+      const diff = target - current;
+
+      if (Math.abs(diff) < 0.002) {
+        currentFloatRef.current = target;
+        setFloatIndex(target);
+        animRafRef.current = null;
+        return;
+      }
+
+      const next = current + diff * (dragStateRef.current.active ? 0.38 : 0.18);
+      currentFloatRef.current = next;
+      setFloatIndex(next);
+      animRafRef.current = requestAnimationFrame(tick);
+    };
+    animRafRef.current = requestAnimationFrame(tick);
+  };
+
   useEffect(() => {
-    let rafId = null;
+    return () => {
+      if (animRafRef.current) {
+        cancelAnimationFrame(animRafRef.current);
+        animRafRef.current = null;
+      }
+    };
+  }, []);
+
+  // Continuous scroll-linked progression; yields cleanly when user taps/drags thumbnails directly
+  useEffect(() => {
+    let scrollRafId = null;
 
     const updateProgress = () => {
       const el = sectionRef.current;
@@ -125,14 +162,19 @@ export default function Gallery({ gallery }) {
       const scrolled = Math.min(maxScroll, Math.max(0, -rect.top));
       const rawProgress = scrolled / maxScroll;
 
-      // Slight dwell at start (first 5%) and end (last 5%) so first & last photos settle nicely
       const adjusted = Math.min(1, Math.max(0, (rawProgress - 0.05) / 0.9));
-      setFloatIndex(adjusted * (totalPhotos - 1));
+      const scrollFloat = adjusted * Math.max(0, totalPhotos - 1);
+
+      if (Math.abs(scrollFloat - lastScrollFloatRef.current) > 0.006 && !dragStateRef.current.active) {
+        lastScrollFloatRef.current = scrollFloat;
+        targetFloatRef.current = scrollFloat;
+        startAnimationLoop();
+      }
     };
 
     const onScroll = () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(updateProgress);
+      if (scrollRafId) cancelAnimationFrame(scrollRafId);
+      scrollRafId = requestAnimationFrame(updateProgress);
     };
 
     updateProgress();
@@ -142,64 +184,105 @@ export default function Gallery({ gallery }) {
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
-      if (rafId) cancelAnimationFrame(rafId);
+      if (scrollRafId) cancelAnimationFrame(scrollRafId);
     };
   }, [totalPhotos]);
 
-  // Smoothly scroll page to a specific photo index when tapping a thumbnail or swiping
-  const scrollToPhoto = (targetIdx) => {
-    const el = sectionRef.current;
-    if (!el || totalPhotos <= 1) return;
+  // Select any photo immediately by tap/click or swipe (updates both top preview & rotating wheel)
+  const selectPhoto = (targetIdx) => {
+    if (totalPhotos <= 1) return;
     const clampedIdx = Math.max(0, Math.min(totalPhotos - 1, targetIdx));
-    const sectionTop = el.getBoundingClientRect().top + window.scrollY;
-    const maxScroll = Math.max(1, el.offsetHeight - window.innerHeight);
-    const targetProgress = 0.05 + (clampedIdx / (totalPhotos - 1)) * 0.9;
-    window.scrollTo({
-      top: sectionTop + targetProgress * maxScroll,
-      behavior: 'smooth',
-    });
+    targetFloatRef.current = clampedIdx;
+    startAnimationLoop();
   };
 
-  const handleTouchStart = (e) => {
+  // Horizontal touch swipe on the top main showcase photo
+  const handleStageTouchStart = (e) => {
     if (e.touches && e.touches.length === 1) {
       touchStartX.current = e.touches[0].clientX;
     }
   };
 
-  const handleTouchEnd = (e) => {
+  const handleStageTouchEnd = (e) => {
     if (touchStartX.current === null || !e.changedTouches || e.changedTouches.length === 0) return;
     const deltaX = e.changedTouches[0].clientX - touchStartX.current;
     touchStartX.current = null;
-    if (Math.abs(deltaX) > 42) {
-      const currentRounded = Math.round(floatIndex);
-      scrollToPhoto(deltaX < 0 ? currentRounded + 1 : currentRounded - 1);
+    if (Math.abs(deltaX) > 36) {
+      const currentRounded = Math.round(targetFloatRef.current);
+      selectPhoto(deltaX < 0 ? currentRounded + 1 : currentRounded - 1);
     }
   };
 
+  // Direct horizontal drag/scrub on the bottom 3D curved thumbnail wheel
+  const handleStripPointerDown = (e) => {
+    dragStateRef.current = {
+      active: true,
+      startX: e.clientX,
+      startFloat: targetFloatRef.current,
+      moved: false,
+    };
+  };
+
+  const handleStripPointerMove = (e) => {
+    if (!dragStateRef.current.active) return;
+    const deltaX = e.clientX - dragStateRef.current.startX;
+    if (!dragStateRef.current.moved) {
+      if (Math.abs(deltaX) < 10) return;
+      dragStateRef.current.moved = true;
+    }
+    const pxPerStep = isMobile ? 56 : 74;
+    const nextFloat = Math.max(
+      0,
+      Math.min(totalPhotos - 1, dragStateRef.current.startFloat - deltaX / pxPerStep)
+    );
+    targetFloatRef.current = nextFloat;
+    startAnimationLoop();
+  };
+
+  const handleStripPointerEnd = () => {
+    if (!dragStateRef.current.active) return;
+    const wasMoved = dragStateRef.current.moved;
+    dragStateRef.current.active = false;
+    if (wasMoved) {
+      targetFloatRef.current = Math.round(targetFloatRef.current);
+      startAnimationLoop();
+    }
+    setTimeout(() => {
+      dragStateRef.current.moved = false;
+    }, 60);
+  };
+
   /**
-   * Curved 3D Cylindrical Thumbnail Strip Style (gallery_animation.mp4)
-   * Center thumbnail sits bright & upright; neighboring thumbs angle back along an arc
+   * True 3D Convex Cylindrical Wheel Style (matches gallery_animation.mp4)
+   * Center thumbnail sits flat & bright; outer thumbnails rotate around a 3D drum arc
    */
   const getThumbnailStyle = (d) => {
     const absD = Math.abs(d);
+    const stepDeg = isMobile ? 25 : 22;
+    const radius = isMobile ? 168 : 228;
+
     if (absD > 3.6) {
+      const clampD = d < 0 ? -3.6 : 3.6;
+      const theta = (clampD * stepDeg * Math.PI) / 180;
+      const xPx = radius * Math.sin(theta);
+      const zPx = 140 + radius * (Math.cos(theta) - 1);
       return {
-        transform: `translate3d(${d * (isMobile ? 64 : 84)}px, 14px, -160px) rotateY(${d < 0 ? 55 : -55}deg) scale(0.55)`,
+        transform: `translate3d(${xPx.toFixed(1)}px, 18px, ${zPx.toFixed(1)}px) rotateY(${(clampD * stepDeg).toFixed(1)}deg) scale(0.65)`,
         opacity: 0,
         zIndex: 0,
         pointerEvents: 'none',
       };
     }
 
-    const stepX = isMobile ? 66 : 86;
-    const sign = d < 0 ? -1 : 1;
-    const xPx = d * stepX - sign * Math.pow(absD, 1.45) * (isMobile ? 3.5 : 5);
-    const yPx = Math.pow(absD, 1.6) * 2.2;
-    const zPx = -Math.pow(absD, 1.4) * (isMobile ? 22 : 28);
-    const rotY = Math.max(-54, Math.min(54, -d * 18));
-    const scale = Math.max(0.66, 1 - absD * 0.11);
-    const opacity = absD <= 2.4 ? Math.max(0.45, 1 - absD * 0.21) : Math.max(0, 0.5 - (absD - 2.4) * 0.42);
-    const zIndex = Math.round(40 - absD * 8);
+    const theta = (d * stepDeg * Math.PI) / 180;
+    const xPx = radius * Math.sin(theta);
+    const yPx = Math.pow(absD, 1.5) * 2.8;
+    // Keep z positive (+140 base) so preserve-3d hitboxes never sit behind z=0 parent plane
+    const zPx = 140 + radius * (Math.cos(theta) - 1);
+    const rotY = d * stepDeg;
+    const scale = Math.max(0.68, 1.06 - absD * 0.115);
+    const opacity = absD <= 2.4 ? Math.max(0.45, 1 - absD * 0.2) : Math.max(0, 0.52 - (absD - 2.4) * 0.44);
+    const zIndex = Math.round(50 - absD * 10);
     const brightness = Math.max(0.62, 1 - absD * 0.13);
 
     return {
@@ -207,7 +290,7 @@ export default function Gallery({ gallery }) {
       opacity,
       zIndex,
       filter: `brightness(${brightness.toFixed(2)})`,
-      pointerEvents: opacity > 0.15 ? 'auto' : 'none',
+      pointerEvents: opacity > 0.1 ? 'auto' : 'none',
     };
   };
 
@@ -248,12 +331,12 @@ export default function Gallery({ gallery }) {
         {/* Center Showcase Stage + Label + Curved 3D Thumbnail Carousel */}
         <div
           className="w-full max-w-[1180px] mx-auto px-3 sm:px-6 flex-1 min-h-0 flex flex-col items-center justify-center"
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
         >
           {/* 1. Large Featured Photo Frame (matches gallery_animation.mp4 hero card) */}
           <div
             className="relative overflow-hidden rounded-[22px] sm:rounded-[28px] bg-slate-900 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] border border-white/80 shrink-0"
+            onTouchStart={handleStageTouchStart}
+            onTouchEnd={handleStageTouchEnd}
             style={{
               width: isMobile ? 'min(84vw, 355px, 41svh)' : 'min(76vw, 660px, 72svh)',
               aspectRatio: isMobile ? '4 / 4.25' : '16 / 10',
@@ -302,9 +385,15 @@ export default function Gallery({ gallery }) {
 
           {/* 3. Signature 3D Curved Cylindrical Thumbnail Strip */}
           <div
-            className="relative w-full max-w-[660px] mx-auto mt-2.5 sm:mt-3.5 h-[76px] sm:h-[90px] flex items-center justify-center shrink-0 overflow-hidden"
+            onPointerDown={handleStripPointerDown}
+            onPointerMove={handleStripPointerMove}
+            onPointerUp={handleStripPointerEnd}
+            onPointerCancel={handleStripPointerEnd}
+            onPointerLeave={handleStripPointerEnd}
+            className="relative w-full max-w-[680px] mx-auto mt-2.5 sm:mt-3.5 h-[82px] sm:h-[96px] flex items-center justify-center shrink-0 overflow-hidden cursor-grab active:cursor-grabbing"
             style={{
-              perspective: isMobile ? '650px' : '900px',
+              touchAction: 'none',
+              perspective: isMobile ? '540px' : '740px',
               perspectiveOrigin: '50% 50%',
               WebkitMaskImage:
                 'linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)',
@@ -313,7 +402,7 @@ export default function Gallery({ gallery }) {
             }}
           >
             <div
-              className="relative w-full h-full flex items-center justify-center"
+              className="relative w-full h-full flex items-center justify-center pointer-events-none"
               style={{ transformStyle: 'preserve-3d' }}
             >
               {photos.map((photo, idx) => {
@@ -326,7 +415,11 @@ export default function Gallery({ gallery }) {
                   <button
                     key={photo.id}
                     type="button"
-                    onClick={() => scrollToPhoto(idx)}
+                    onClick={() => {
+                      if (!dragStateRef.current.moved) {
+                        selectPhoto(idx);
+                      }
+                    }}
                     aria-label={`View ${photo.label}`}
                     style={{
                       transform: thumbStyle.transform,

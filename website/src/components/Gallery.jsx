@@ -258,16 +258,17 @@ export default function Gallery({ gallery }) {
    */
   const getThumbnailStyle = (d) => {
     const absD = Math.abs(d);
-    const stepDeg = isMobile ? 25 : 22;
-    const radius = isMobile ? 168 : 228;
+    const stepDeg = isMobile ? 24 : 22;
+    const radius = isMobile ? 128 : 228;
+    const zBase = isMobile ? 65 : 140;
 
     if (absD > 3.6) {
       const clampD = d < 0 ? -3.6 : 3.6;
       const theta = (clampD * stepDeg * Math.PI) / 180;
       const xPx = radius * Math.sin(theta);
-      const zPx = 140 + radius * (Math.cos(theta) - 1);
+      const zPx = zBase + radius * (Math.cos(theta) - 1);
       return {
-        transform: `translate3d(${xPx.toFixed(1)}px, 18px, ${zPx.toFixed(1)}px) rotateY(${(clampD * stepDeg).toFixed(1)}deg) scale(0.65)`,
+        transform: `translate3d(${xPx.toFixed(1)}px, 14px, ${zPx.toFixed(1)}px) rotateY(${(clampD * stepDeg).toFixed(1)}deg) scale(0.65)`,
         opacity: 0,
         zIndex: 0,
         pointerEvents: 'none',
@@ -276,11 +277,13 @@ export default function Gallery({ gallery }) {
 
     const theta = (d * stepDeg * Math.PI) / 180;
     const xPx = radius * Math.sin(theta);
-    const yPx = Math.pow(absD, 1.5) * 2.8;
-    // Keep z positive (+140 base) so preserve-3d hitboxes never sit behind z=0 parent plane
-    const zPx = 140 + radius * (Math.cos(theta) - 1);
+    const yPx = Math.pow(absD, 1.5) * (isMobile ? 2.0 : 2.8);
+    // Keep z positive so preserve-3d hitboxes never sit behind z=0 parent plane
+    const zPx = zBase + radius * (Math.cos(theta) - 1);
     const rotY = d * stepDeg;
-    const scale = Math.max(0.68, 1.06 - absD * 0.115);
+    const scale = isMobile
+      ? Math.max(0.68, 1.02 - absD * 0.105)
+      : Math.max(0.68, 1.06 - absD * 0.115);
     const opacity = absD <= 2.4 ? Math.max(0.45, 1 - absD * 0.2) : Math.max(0, 0.52 - (absD - 2.4) * 0.44);
     const zIndex = Math.round(50 - absD * 10);
     const brightness = Math.max(0.62, 1 - absD * 0.13);
@@ -329,14 +332,14 @@ export default function Gallery({ gallery }) {
         <div
           className="w-full max-w-[1180px] mx-auto px-3 sm:px-6 flex-1 min-h-0 flex flex-col items-center justify-center"
         >
-          {/* 1. Large Featured Photo Frame (matches gallery_animation.mp4 hero card) */}
+          {/* 1. Large Featured Photo Frame (enlarged on mobile view only) */}
           <div
             className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] bg-slate-900 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] border border-white/80 shrink-0"
             onTouchStart={handleStageTouchStart}
             onTouchEnd={handleStageTouchEnd}
             style={{
-              width: isMobile ? 'min(90vw, 410px, 46svh)' : 'min(76vw, 680px, 74svh)',
-              aspectRatio: isMobile ? '4 / 4.55' : '16 / 10',
+              width: isMobile ? 'min(92vw, 430px, 50svh)' : 'min(76vw, 680px, 74svh)',
+              aspectRatio: isMobile ? '4 / 4.65' : '16 / 10',
             }}
           >
             {photos.map((photo, idx) => {
@@ -373,17 +376,17 @@ export default function Gallery({ gallery }) {
             })}
           </div>
 
-          {/* 2. Signature 3D Curved Cylindrical Thumbnail Strip (clean, no caption text above) */}
+          {/* 2. Signature 3D Curved Cylindrical Thumbnail Strip (compact on mobile, unchanged on desktop) */}
           <div
             onPointerDown={handleStripPointerDown}
             onPointerMove={handleStripPointerMove}
             onPointerUp={handleStripPointerEnd}
             onPointerCancel={handleStripPointerEnd}
             onPointerLeave={handleStripPointerEnd}
-            className="relative w-full max-w-[680px] mx-auto mt-4 sm:mt-5 h-[90px] sm:h-[104px] flex items-center justify-center shrink-0 overflow-hidden cursor-grab active:cursor-grabbing"
+            className="relative w-full max-w-[680px] mx-auto mt-3 sm:mt-5 h-[66px] sm:h-[104px] flex items-center justify-center shrink-0 overflow-hidden cursor-grab active:cursor-grabbing"
             style={{
               touchAction: 'none',
-              perspective: isMobile ? '540px' : '740px',
+              perspective: isMobile ? '620px' : '740px',
               perspectiveOrigin: '50% 50%',
               WebkitMaskImage:
                 'linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)',
@@ -420,8 +423,8 @@ export default function Gallery({ gallery }) {
                       WebkitBackfaceVisibility: 'hidden',
                       backfaceVisibility: 'hidden',
                     }}
-                    className={`absolute rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer focus:outline-none transition-[border-color,box-shadow] duration-200 ${
-                      isMobile ? 'w-[58px] h-[58px]' : 'w-[70px] h-[70px]'
+                    className={`absolute rounded-lg sm:rounded-2xl overflow-hidden cursor-pointer focus:outline-none transition-[border-color,box-shadow] duration-200 ${
+                      isMobile ? 'w-[42px] h-[42px]' : 'w-[70px] h-[70px]'
                     } ${
                       isCentered
                         ? 'border-2 border-[#163b2f] shadow-[0_8px_22px_rgba(22,59,47,0.3)]'

@@ -7,6 +7,7 @@
 export const shikaraConfig = {
   // Brand & Contact details
   brandName: 'AlleppeyShikara',
+  siteUrl: 'https://www.alleppeyshikara.online',
   tagline: 'Private Shikara Rides in Alleppey, Kerala',
   phoneFormatted: '+91 97473 62645',
   phoneNumberClean: '+919747362645',

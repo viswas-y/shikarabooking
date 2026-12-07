@@ -26,6 +26,7 @@ import RideDetailPage from './pages/RideDetailPage';
 
 import { shikaraConfig } from './config/shikaraConfig';
 import { fetchContent, FALLBACK_CONTENT } from './api';
+import { applyRouteSeo } from './utils/seo';
 
 export default function App() {
   const [content, setContent] = useState(FALLBACK_CONTENT);
@@ -43,6 +44,11 @@ export default function App() {
     }
     loadData();
   }, []);
+
+  // Update document title, canonical URL, and Open Graph / Twitter tags per route
+  useEffect(() => {
+    applyRouteSeo(currentPath);
+  }, [currentPath]);
 
   // Listen for browser back / forward buttons
   useEffect(() => {

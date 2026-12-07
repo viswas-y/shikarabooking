@@ -3,10 +3,9 @@ import { resolveImageUrl } from '../api';
 import SectionHeader from './SectionHeader';
 
 // ============================================================================
-// SCROLL-DRIVEN SHOWCASE GALLERY + 3D CURVED THUMBNAIL STRIP
-// - Matches uploaded gallery_animation.mp4 model cleanly across mobile & desktop
-// - Continuous scroll-linked showcase crossfade/slide + curved 3D bottom wheel
-// - Supports clicking thumbnails or swiping photos while preserving vertical scroll
+// SIDE-SCROLL SHOWCASE GALLERY + 3D CURVED THUMBNAIL STRIP
+// - Horizontal side-scroll only (swipe/drag photo, scrub/tap 3D thumbnail wheel, trackpad deltaX)
+// - Vertical page scroll passes naturally without hijacking or advancing gallery slides
 // ============================================================================
 export const CAROUSEL_PHOTOS = [
   {
@@ -96,15 +95,15 @@ export default function Gallery({ gallery }) {
     };
   });
   const totalPhotos = photos.length;
+  const initialIdx = Math.min(2, Math.max(0, totalPhotos - 1));
 
-  const sectionRef = useRef(null);
-  const touchStartX = useRef(null);
-  const targetFloatRef = useRef(0);
-  const currentFloatRef = useRef(0);
-  const lastScrollFloatRef = useRef(0);
+  const targetFloatRef = useRef(initialIdx);
+  const currentFloatRef = useRef(initialIdx);
   const animRafRef = useRef(null);
-  const dragStateRef = useRef({ active: false, startX: 0, startFloat: 0, moved: false });
-  const [floatIndex, setFloatIndex] = useState(0);
+  const dragStateRef = useRef({ active: false, startX: 0, startFloat: initialIdx, moved: false });
+  const stageDragRef = useRef({ active: false, startX: 0, startY: 0, startFloat: initialIdx, mode: null });
+  const wheelSnapTimerRef = useRef(null);
+  const [floatIndex, setFloatIndex] = useState(initialIdx);
   const [isMobile, setIsMobile] = useState(
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
   );
@@ -117,7 +116,7 @@ export default function Gallery({ gallery }) {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // 60fps smooth spring/lerp loop so scroll, taps, and drags animate the 3D wheel cleanly
+  // 60fps smooth spring/lerp loop so side swipes, drags, and thumbnail taps animate cleanly
   const startAnimationLoop = () => {
     if (animRafRef.current) return;
     const tick = () => {
@@ -132,7 +131,8 @@ export default function Gallery({ gallery }) {
         return;
       }
 
-      const next = current + diff * (dragStateRef.current.active ? 0.38 : 0.18);
+      const isDragging = dragStateRef.current.active || stageDragRef.current.mode === 'horizontal';
+      const next = current + diff * (isDragging ? 0.38 : 0.18);
       currentFloatRef.current = next;
       setFloatIndex(next);
       animRafRef.current = requestAnimationFrame(tick);
@@ -146,47 +146,11 @@ export default function Gallery({ gallery }) {
         cancelAnimationFrame(animRafRef.current);
         animRafRef.current = null;
       }
-    };
-  }, []);
-
-  // Continuous scroll-linked progression; yields cleanly when user taps/drags thumbnails directly
-  useEffect(() => {
-    let scrollRafId = null;
-
-    const updateProgress = () => {
-      const el = sectionRef.current;
-      if (!el) return;
-
-      const rect = el.getBoundingClientRect();
-      const maxScroll = Math.max(1, el.offsetHeight - window.innerHeight);
-      const scrolled = Math.min(maxScroll, Math.max(0, -rect.top));
-      const rawProgress = scrolled / maxScroll;
-
-      const adjusted = Math.min(1, Math.max(0, (rawProgress - 0.05) / 0.9));
-      const scrollFloat = adjusted * Math.max(0, totalPhotos - 1);
-
-      if (Math.abs(scrollFloat - lastScrollFloatRef.current) > 0.006 && !dragStateRef.current.active) {
-        lastScrollFloatRef.current = scrollFloat;
-        targetFloatRef.current = scrollFloat;
-        startAnimationLoop();
+      if (wheelSnapTimerRef.current) {
+        clearTimeout(wheelSnapTimerRef.current);
       }
     };
-
-    const onScroll = () => {
-      if (scrollRafId) cancelAnimationFrame(scrollRafId);
-      scrollRafId = requestAnimationFrame(updateProgress);
-    };
-
-    updateProgress();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (scrollRafId) cancelAnimationFrame(scrollRafId);
-    };
-  }, [totalPhotos]);
+  }, []);
 
   // Select any photo immediately by tap/click or swipe (updates both top preview & rotating wheel)
   const selectPhoto = (targetIdx) => {
@@ -196,21 +160,71 @@ export default function Gallery({ gallery }) {
     startAnimationLoop();
   };
 
-  // Horizontal touch swipe on the top main showcase photo
-  const handleStageTouchStart = (e) => {
-    if (e.touches && e.touches.length === 1) {
-      touchStartX.current = e.touches[0].clientX;
+  // Horizontal touch swipe / mouse drag on the top main showcase photo (vertical scroll passes through)
+  const handleStageStart = (clientX, clientY) => {
+    stageDragRef.current = {
+      active: true,
+      startX: clientX,
+      startY: clientY,
+      startFloat: targetFloatRef.current,
+      mode: null,
+    };
+  };
+
+  const handleStageMove = (clientX, clientY) => {
+    const st = stageDragRef.current;
+    if (!st.active) return;
+    const dx = clientX - st.startX;
+    const dy = clientY - st.startY;
+
+    if (!st.mode) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)) {
+        // User intends vertical page scroll — release horizontal handler cleanly
+        st.active = false;
+        st.mode = 'vertical';
+        return;
+      }
+      st.mode = 'horizontal';
+    }
+
+    if (st.mode === 'horizontal') {
+      const pxPerPhoto = isMobile ? 190 : 280;
+      const nextFloat = Math.max(0, Math.min(totalPhotos - 1, st.startFloat - dx / pxPerPhoto));
+      targetFloatRef.current = nextFloat;
+      startAnimationLoop();
     }
   };
 
-  const handleStageTouchEnd = (e) => {
-    if (touchStartX.current === null || !e.changedTouches || e.changedTouches.length === 0) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartX.current;
-    touchStartX.current = null;
-    if (Math.abs(deltaX) > 36) {
-      const currentRounded = Math.round(targetFloatRef.current);
-      selectPhoto(deltaX < 0 ? currentRounded + 1 : currentRounded - 1);
+  const handleStageEnd = () => {
+    const st = stageDragRef.current;
+    if (!st.active) return;
+    const wasHorizontal = st.mode === 'horizontal';
+    st.active = false;
+    st.mode = null;
+    if (wasHorizontal) {
+      const delta = targetFloatRef.current - st.startFloat;
+      let snapIdx = Math.round(targetFloatRef.current);
+      if (Math.abs(delta) > 0.14 && snapIdx === Math.round(st.startFloat)) {
+        snapIdx = Math.round(st.startFloat) + (delta > 0 ? 1 : -1);
+      }
+      selectPhoto(snapIdx);
     }
+  };
+
+  // Trackpad sideways wheel (deltaX only — vertical wheel scrolls the page normally)
+  const handleSideWheel = (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 4) return;
+    const nextFloat = Math.max(
+      0,
+      Math.min(totalPhotos - 1, targetFloatRef.current + e.deltaX / 220)
+    );
+    targetFloatRef.current = nextFloat;
+    startAnimationLoop();
+    if (wheelSnapTimerRef.current) clearTimeout(wheelSnapTimerRef.current);
+    wheelSnapTimerRef.current = setTimeout(() => {
+      selectPhoto(Math.round(targetFloatRef.current));
+    }, 160);
   };
 
   // Direct horizontal drag/scrub on the bottom 3D curved thumbnail wheel
@@ -297,23 +311,14 @@ export default function Gallery({ gallery }) {
     };
   };
 
-  // Scroll travel height proportional to photo count so user smoothly glides through all images
-  const scrollTravelHeight = isMobile
-    ? `${totalPhotos * 190 + 180}px`
-    : `${totalPhotos * 220 + 200}px`;
-
   return (
     <section
       id="gallery"
-      ref={sectionRef}
-      className="relative w-full bg-[#fcfbf8] scroll-mt-16 select-none"
-      style={{
-        height: `calc(100svh + ${scrollTravelHeight})`,
-      }}
+      onWheel={handleSideWheel}
+      className="relative w-full bg-[#fcfbf8] pt-8 sm:pt-12 pb-10 sm:pb-14 scroll-mt-20 select-none overflow-x-clip"
       aria-label="Alleppey Backwaters Photos"
     >
-      {/* Sticky Viewport Stage: Pins smoothly while user scrolls through all photos */}
-      <div className="sticky top-0 z-10 h-[100svh] w-full flex flex-col justify-between pt-14 sm:pt-[72px] pb-4 sm:pb-6 overflow-x-clip">
+      <div className="w-full flex flex-col items-center">
 
         {/* Compact Section Header */}
         <SectionHeader
@@ -323,21 +328,35 @@ export default function Gallery({ gallery }) {
               Backwaters in <span className="italic font-normal text-[#16A34A]">Pictures</span>
             </>
           }
-          subtitle="Scroll gently through tranquil village canals, wide open lakes, and daily backwater life."
-          className="mb-2 sm:mb-3 px-4 shrink-0"
-          headingClassName="mb-1"
+          subtitle="Swipe sideways or tap any photo below to explore serene village canals and open backwaters."
+          className="mb-5 sm:mb-7 px-4 shrink-0"
+          headingClassName="mb-1.5"
         />
 
-        {/* Center Showcase Stage + Label + Curved 3D Thumbnail Carousel */}
+        {/* Center Showcase Stage + Curved 3D Thumbnail Carousel */}
         <div
-          className="w-full max-w-[1180px] mx-auto px-3 sm:px-6 flex-1 min-h-0 flex flex-col items-center justify-center"
+          className="w-full max-w-[1180px] mx-auto px-3 sm:px-6 flex flex-col items-center justify-center"
         >
-          {/* 1. Large Featured Photo Frame (enlarged on mobile view only) */}
+          {/* 1. Large Featured Photo Frame (side-swipe / drag enabled, vertical scroll free) */}
           <div
-            className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] bg-slate-900 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] border border-white/80 shrink-0"
-            onTouchStart={handleStageTouchStart}
-            onTouchEnd={handleStageTouchEnd}
+            className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] bg-slate-900 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] border border-white/80 shrink-0 cursor-grab active:cursor-grabbing"
+            onTouchStart={(e) => {
+              if (e.touches && e.touches.length === 1) {
+                handleStageStart(e.touches[0].clientX, e.touches[0].clientY);
+              }
+            }}
+            onTouchMove={(e) => {
+              if (e.touches && e.touches.length === 1) {
+                handleStageMove(e.touches[0].clientX, e.touches[0].clientY);
+              }
+            }}
+            onTouchEnd={handleStageEnd}
+            onMouseDown={(e) => handleStageStart(e.clientX, e.clientY)}
+            onMouseMove={(e) => handleStageMove(e.clientX, e.clientY)}
+            onMouseUp={handleStageEnd}
+            onMouseLeave={handleStageEnd}
             style={{
+              touchAction: 'pan-y',
               width: isMobile ? 'min(92vw, 430px, 50svh)' : 'min(76vw, 680px, 74svh)',
               aspectRatio: isMobile ? '4 / 4.65' : '16 / 10',
             }}

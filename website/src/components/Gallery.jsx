@@ -100,9 +100,16 @@ export default function Gallery({ gallery }) {
   const targetFloatRef = useRef(initialIdx);
   const currentFloatRef = useRef(initialIdx);
   const animRafRef = useRef(null);
-  const dragStateRef = useRef({ active: false, startX: 0, startFloat: initialIdx, moved: false });
-  const stageDragRef = useRef({ active: false, startX: 0, startY: 0, startFloat: initialIdx, mode: null });
   const wheelSnapTimerRef = useRef(null);
+  const dragRef = useRef({
+    active: false,
+    source: null,
+    startX: 0,
+    startY: 0,
+    startFloat: initialIdx,
+    mode: null,
+    moved: false,
+  });
   const [floatIndex, setFloatIndex] = useState(initialIdx);
   const [isMobile, setIsMobile] = useState(
     typeof window !== 'undefined' ? window.innerWidth < 768 : false
@@ -131,8 +138,8 @@ export default function Gallery({ gallery }) {
         return;
       }
 
-      const isDragging = dragStateRef.current.active || stageDragRef.current.mode === 'horizontal';
-      const next = current + diff * (isDragging ? 0.38 : 0.18);
+      const isHorizontalDragging = dragRef.current.active && dragRef.current.mode === 'horizontal';
+      const next = current + diff * (isHorizontalDragging ? 0.38 : 0.18);
       currentFloatRef.current = next;
       setFloatIndex(next);
       animRafRef.current = requestAnimationFrame(tick);
@@ -160,19 +167,21 @@ export default function Gallery({ gallery }) {
     startAnimationLoop();
   };
 
-  // Horizontal touch swipe / mouse drag on the top main showcase photo (vertical scroll passes through)
-  const handleStageStart = (clientX, clientY) => {
-    stageDragRef.current = {
+  // Unified horizontal drag/swipe helper (lets vertical page scroll pass freely up & down)
+  const startDrag = (source, clientX, clientY) => {
+    dragRef.current = {
       active: true,
+      source,
       startX: clientX,
       startY: clientY,
       startFloat: targetFloatRef.current,
       mode: null,
+      moved: false,
     };
   };
 
-  const handleStageMove = (clientX, clientY) => {
-    const st = stageDragRef.current;
+  const moveDrag = (clientX, clientY) => {
+    const st = dragRef.current;
     if (!st.active) return;
     const dx = clientX - st.startX;
     const dy = clientY - st.startY;
@@ -186,30 +195,38 @@ export default function Gallery({ gallery }) {
         return;
       }
       st.mode = 'horizontal';
+      st.moved = true;
     }
 
     if (st.mode === 'horizontal') {
-      const pxPerPhoto = isMobile ? 190 : 280;
-      const nextFloat = Math.max(0, Math.min(totalPhotos - 1, st.startFloat - dx / pxPerPhoto));
+      const pxPerStep = st.source === 'strip' ? (isMobile ? 56 : 74) : (isMobile ? 190 : 280);
+      const nextFloat = Math.max(0, Math.min(totalPhotos - 1, st.startFloat - dx / pxPerStep));
       targetFloatRef.current = nextFloat;
       startAnimationLoop();
     }
   };
 
-  const handleStageEnd = () => {
-    const st = stageDragRef.current;
+  const endDrag = () => {
+    const st = dragRef.current;
     if (!st.active) return;
     const wasHorizontal = st.mode === 'horizontal';
+    const startFloat = st.startFloat;
+    const source = st.source;
     st.active = false;
     st.mode = null;
+
     if (wasHorizontal) {
-      const delta = targetFloatRef.current - st.startFloat;
+      const delta = targetFloatRef.current - startFloat;
       let snapIdx = Math.round(targetFloatRef.current);
-      if (Math.abs(delta) > 0.14 && snapIdx === Math.round(st.startFloat)) {
-        snapIdx = Math.round(st.startFloat) + (delta > 0 ? 1 : -1);
+      if (source === 'stage' && Math.abs(delta) > 0.14 && snapIdx === Math.round(startFloat)) {
+        snapIdx = Math.round(startFloat) + (delta > 0 ? 1 : -1);
       }
       selectPhoto(snapIdx);
     }
+
+    setTimeout(() => {
+      dragRef.current.moved = false;
+    }, 60);
   };
 
   // Trackpad sideways wheel (deltaX only — vertical wheel scrolls the page normally)
@@ -225,45 +242,6 @@ export default function Gallery({ gallery }) {
     wheelSnapTimerRef.current = setTimeout(() => {
       selectPhoto(Math.round(targetFloatRef.current));
     }, 160);
-  };
-
-  // Direct horizontal drag/scrub on the bottom 3D curved thumbnail wheel
-  const handleStripPointerDown = (e) => {
-    dragStateRef.current = {
-      active: true,
-      startX: e.clientX,
-      startFloat: targetFloatRef.current,
-      moved: false,
-    };
-  };
-
-  const handleStripPointerMove = (e) => {
-    if (!dragStateRef.current.active) return;
-    const deltaX = e.clientX - dragStateRef.current.startX;
-    if (!dragStateRef.current.moved) {
-      if (Math.abs(deltaX) < 10) return;
-      dragStateRef.current.moved = true;
-    }
-    const pxPerStep = isMobile ? 56 : 74;
-    const nextFloat = Math.max(
-      0,
-      Math.min(totalPhotos - 1, dragStateRef.current.startFloat - deltaX / pxPerStep)
-    );
-    targetFloatRef.current = nextFloat;
-    startAnimationLoop();
-  };
-
-  const handleStripPointerEnd = () => {
-    if (!dragStateRef.current.active) return;
-    const wasMoved = dragStateRef.current.moved;
-    dragStateRef.current.active = false;
-    if (wasMoved) {
-      targetFloatRef.current = Math.round(targetFloatRef.current);
-      startAnimationLoop();
-    }
-    setTimeout(() => {
-      dragStateRef.current.moved = false;
-    }, 60);
   };
 
   /**
@@ -342,19 +320,19 @@ export default function Gallery({ gallery }) {
             className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] bg-slate-900 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] border border-white/80 shrink-0 cursor-grab active:cursor-grabbing"
             onTouchStart={(e) => {
               if (e.touches && e.touches.length === 1) {
-                handleStageStart(e.touches[0].clientX, e.touches[0].clientY);
+                startDrag('stage', e.touches[0].clientX, e.touches[0].clientY);
               }
             }}
             onTouchMove={(e) => {
               if (e.touches && e.touches.length === 1) {
-                handleStageMove(e.touches[0].clientX, e.touches[0].clientY);
+                moveDrag(e.touches[0].clientX, e.touches[0].clientY);
               }
             }}
-            onTouchEnd={handleStageEnd}
-            onMouseDown={(e) => handleStageStart(e.clientX, e.clientY)}
-            onMouseMove={(e) => handleStageMove(e.clientX, e.clientY)}
-            onMouseUp={handleStageEnd}
-            onMouseLeave={handleStageEnd}
+            onTouchEnd={endDrag}
+            onMouseDown={(e) => startDrag('stage', e.clientX, e.clientY)}
+            onMouseMove={(e) => moveDrag(e.clientX, e.clientY)}
+            onMouseUp={endDrag}
+            onMouseLeave={endDrag}
             style={{
               touchAction: 'pan-y',
               width: isMobile ? 'min(92vw, 430px, 50svh)' : 'min(76vw, 680px, 74svh)',
@@ -395,16 +373,26 @@ export default function Gallery({ gallery }) {
             })}
           </div>
 
-          {/* 2. Signature 3D Curved Cylindrical Thumbnail Strip (compact on mobile, unchanged on desktop) */}
+          {/* 2. Signature 3D Curved Cylindrical Thumbnail Strip (compact on mobile, vertical scroll free) */}
           <div
-            onPointerDown={handleStripPointerDown}
-            onPointerMove={handleStripPointerMove}
-            onPointerUp={handleStripPointerEnd}
-            onPointerCancel={handleStripPointerEnd}
-            onPointerLeave={handleStripPointerEnd}
+            onTouchStart={(e) => {
+              if (e.touches && e.touches.length === 1) {
+                startDrag('strip', e.touches[0].clientX, e.touches[0].clientY);
+              }
+            }}
+            onTouchMove={(e) => {
+              if (e.touches && e.touches.length === 1) {
+                moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+              }
+            }}
+            onTouchEnd={endDrag}
+            onMouseDown={(e) => startDrag('strip', e.clientX, e.clientY)}
+            onMouseMove={(e) => moveDrag(e.clientX, e.clientY)}
+            onMouseUp={endDrag}
+            onMouseLeave={endDrag}
             className="relative w-full max-w-[680px] mx-auto mt-3 sm:mt-5 h-[66px] sm:h-[104px] flex items-center justify-center shrink-0 overflow-hidden cursor-grab active:cursor-grabbing"
             style={{
-              touchAction: 'none',
+              touchAction: 'pan-y',
               perspective: isMobile ? '620px' : '740px',
               perspectiveOrigin: '50% 50%',
               WebkitMaskImage:
@@ -428,7 +416,7 @@ export default function Gallery({ gallery }) {
                     key={photo.id}
                     type="button"
                     onClick={() => {
-                      if (!dragStateRef.current.moved) {
+                      if (!dragRef.current.moved) {
                         selectPhoto(idx);
                       }
                     }}

@@ -5,7 +5,7 @@ const DEFAULT_IMAGE = `${SITE_URL}/images/hero-shikara.jpg`;
 
 export const ROUTE_SEO = {
   '/': {
-    title: 'AlleppeyShikara | Private Shikara Boat Ride in Alleppey (From ₹333/Person)',
+    title: 'Alleppey Shikara Booking | Private Boat Ride from ₹2,000',
     description:
       'Book a private Shikara boat ride in Alleppey backwaters, Kerala. 2, 3 & 4-hour rides starting ₹2,000 per boat (up to 6 guests) with Captain & fuel. Hold with ₹1,000 advance.',
     image: DEFAULT_IMAGE,
@@ -63,6 +63,12 @@ export const ROUTE_SEO = {
     description:
       'Compare a private Shikara ride vs a traditional Houseboat in Alleppey on price, canal access, and experience. See why Shikara boats reach narrower village canals.',
     image: `${SITE_URL}/images/gallery/gallery-narrow-canal-canopy.jpg`,
+  },
+  '/boarding-point': {
+    title: 'Punnamada Boarding Point & Jetty Directions | AlleppeyShikara',
+    description:
+      'Directions, parking, and jetty check-in guide for Jetty No. 4, Punnamada Finishing Point, Alappuzha. Distances from Railway Station, KSRTC Bus Stand, and Kochi.',
+    image: DEFAULT_IMAGE,
   },
   '/booking-policy': {
     title: 'Booking Policy & Advance Reservation Terms | AlleppeyShikara',

@@ -68,9 +68,13 @@ export default function RelatedPagesSection({ onNavigate }) {
         {pages.map((p) => {
           const IconComponent = p.icon;
           return (
-            <div
+            <a
               key={p.path}
-              onClick={() => onNavigate(p.path)}
+              href={p.path}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(p.path);
+              }}
               className="bg-white rounded-3xl p-6 sm:p-7 shadow-card border border-slate-200/90 hover:border-[#163b2f] hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between group"
             >
               <div>
@@ -92,7 +96,7 @@ export default function RelatedPagesSection({ onNavigate }) {
                 <span>Read Guide</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </div>
-            </div>
+            </a>
           );
         })}
       </div>

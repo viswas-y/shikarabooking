@@ -296,9 +296,13 @@ export default function Footer({ onNavigate }) {
                   </a>
                 </li>
                 <li>
-                  <span className="text-[11px] text-white/70 block pt-1">
-                    Punnamada Jetty #4
-                  </span>
+                  <a
+                    href="/boarding-point"
+                    onClick={(e) => handleLink(e, '/boarding-point')}
+                    className="text-[11px] text-white/80 hover:text-emerald-200 transition-colors block pt-1"
+                  >
+                    Boarding Point (Jetty #4)
+                  </a>
                 </li>
               </ul>
             </div>

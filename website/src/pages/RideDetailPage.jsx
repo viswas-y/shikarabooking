@@ -557,7 +557,17 @@ export default function RideDetailPage({ initialDuration = 3, onNavigate }) {
               <span>Boarding Location &amp; How to Reach</span>
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-              All AlleppeyShikara private rides depart from <strong>{shikaraConfig.boardingJetty}</strong>. It is located 3.5 km from the Alappuzha KSRTC Bus Stand and 6 km from Alappuzha Railway Station. Auto-rickshaws, taxis, and ride apps reach the jetty easily. Our captain will meet you right at the boat stand.
+              All AlleppeyShikara private rides depart from <strong>{shikaraConfig.jettyAddress}</strong>. It is located 3.5 km from the Alappuzha KSRTC Bus Stand and 6 km from Alappuzha Railway Station. Auto-rickshaws, taxis, and ride apps reach the jetty easily. Our captain will meet you right at the boat stand.{' '}
+              <a
+                href="/boarding-point"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/boarding-point');
+                }}
+                className="font-bold text-[#163b2f] underline hover:text-emerald-700"
+              >
+                View full boarding point directions ↗
+              </a>
             </p>
             <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-[#163b2f]">
               <span className="inline-flex items-center gap-1.5 p-2 rounded-lg bg-slate-50 border border-slate-200">

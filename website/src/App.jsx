@@ -23,6 +23,7 @@ import FromKochiPage from './pages/FromKochiPage';
 import ShikaraVsHouseboatPage from './pages/ShikaraVsHouseboatPage';
 import PolicyPages from './pages/PolicyPages';
 import RideDetailPage from './pages/RideDetailPage';
+import BoardingPointPage from './pages/BoardingPointPage';
 
 import { shikaraConfig } from './config/shikaraConfig';
 import { fetchContent, FALLBACK_CONTENT } from './api';
@@ -96,6 +97,8 @@ export default function App() {
         return <FromKochiPage onNavigate={navigate} />;
       case '/shikara-vs-houseboat':
         return <ShikaraVsHouseboatPage onNavigate={navigate} />;
+      case '/boarding-point':
+        return <BoardingPointPage onNavigate={navigate} />;
       case '/booking-policy':
         return <PolicyPages type="booking-policy" onNavigate={navigate} />;
       case '/refund-policy':

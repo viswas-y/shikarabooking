@@ -7,17 +7,17 @@ const RIDE_HIGHLIGHTS = {
   2: {
     idealFor: 'Short Trips • Private Boat (Up to 6 Guests)',
     route: 'Punnamada Lake & Narrow Village Canals',
-    includes: '2 hours ₹2,000 per boat • Captain & fuel included',
+    includes: 'Captain & fuel included',
   },
   3: {
     idealFor: 'Canals & Lake • Private Boat (Up to 6 Guests)',
     route: 'Village Canals & Open Vembanad Lake',
-    includes: '3 hours ₹3,000 per boat • Captain & fuel included',
+    includes: 'Captain & fuel included',
   },
   4: {
     idealFor: 'Extended Route • Private Boat (Up to 6 Guests)',
     route: 'Kainakary, Paddy Fields & Water Lilies',
-    includes: '4 hours ₹4,000 per boat • Captain & fuel included',
+    includes: 'Captain & fuel included',
   },
 };
 
@@ -249,9 +249,9 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
           const isActiveCard = currentIndex === idx;
           const badgeLabel = 'Private Boat';
           const highlights = RIDE_HIGHLIGHTS[ride.durationHours] || {
-            idealFor: 'Alleppey Backwaters • Private Boat',
+            idealFor: 'Alleppey Backwaters • Private Boat (Up to 6 Guests)',
             route: ride.shortDescription,
-            includes: `Captain & Fuel included • ₹${ride.basePrice.toLocaleString('en-IN')} per boat`,
+            includes: 'Captain & fuel included',
           };
 
           return (
@@ -264,14 +264,14 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               } ${
                 isActiveCard
-                  ? 'scale-100 shadow-[0_22px_50px_-14px_rgba(15,23,42,0.16)] border border-slate-200/90'
-                  : 'scale-[0.95] opacity-90 sm:opacity-95 shadow-[0_12px_30px_-12px_rgba(15,23,42,0.08)] border border-slate-200/70 hover:scale-[0.98] hover:opacity-100'
+                  ? 'shadow-[0_22px_50px_-14px_rgba(15,23,42,0.16)] border border-slate-200/90'
+                  : 'opacity-95 shadow-[0_12px_30px_-12px_rgba(15,23,42,0.08)] border border-slate-200/80 hover:opacity-100'
               }`}
             >
               {/* 1. Top Clean White Info Header */}
-              <div className="px-5 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-5 flex-1 flex flex-col justify-between">
+              <div className="px-5 pt-5 pb-3.5 sm:px-6 sm:pt-6 sm:pb-4 flex-1 flex flex-col">
                 <div>
-                  {/* Row 1: Title + Top-Right Outlined Pill */}
+                  {/* 1. Title + "Private Boat" badge */}
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-xl sm:text-[22px] font-semibold text-slate-900 tracking-tight leading-snug">
                       {ride.durationHours} Hour Ride
@@ -281,12 +281,12 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                     </span>
                   </div>
 
-                  {/* Row 2: Friendly Sub-Label (Best For + No Sharing) */}
+                  {/* 2. Green subtitle */}
                   <p className="mt-1.5 text-xs text-emerald-700 font-medium">
                     {highlights.idealFor}
                   </p>
 
-                  {/* Row 3: Scannable Route & Inclusion Highlights */}
+                  {/* 3 & 4. Location line + Captain & fuel included */}
                   <div className="mt-3 space-y-1.5 text-xs text-slate-600">
                     <div className="flex items-start gap-2">
                       <MapPin className="w-3.5 h-3.5 text-[#16A34A] shrink-0 mt-0.5" />
@@ -299,55 +299,63 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                   </div>
                 </div>
 
-                {/* Row 4: Price (Left) + Pill CTA (Right) */}
-                <div className="mt-4 pt-1 flex items-center justify-between gap-3">
-                  <div>
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-lg sm:text-[19px] font-semibold text-slate-900 tracking-tight">
+                {/* Bottom Aligned Stack: 5. Price Row + 6. Thin Divider & Disclosure */}
+                <div className="mt-auto pt-4">
+                  {/* 5. Price on the left ("₹2,000" large, "per boat · up to 6 guests" small below), Book Now on the right */}
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="text-[22px] sm:text-2xl font-bold text-slate-900 tracking-tight leading-none">
                         ₹{ride.basePrice.toLocaleString('en-IN')}
-                      </span>
-                      <span className="text-xs sm:text-sm text-slate-500 font-normal">
-                        / boat (up to 6 guests)
-                      </span>
+                      </div>
+                      <div className="text-[11px] sm:text-xs text-slate-500 font-normal mt-1 leading-tight">
+                        per boat · up to 6 guests
+                      </div>
                     </div>
-                    {ride.durationHours === 2 && (
-                      <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">
-                        ₹333 per person — Based on 6 guests on a 2-hour ride. Minimum charge ₹2,000 per boat.
-                      </p>
-                    )}
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleRideNavigate(ride);
+                      }}
+                      className="inline-flex items-center gap-2.5 pl-3.5 pr-1.5 py-1.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-medium shadow-sm transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer shrink-0"
+                    >
+                      <span>Book Now</span>
+                      <span className="w-6 h-6 rounded-full bg-white text-slate-950 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.2]" />
+                      </span>
+                    </button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleRideNavigate(ride);
-                    }}
-                    className="inline-flex items-center gap-2.5 pl-3.5 pr-1.5 py-1.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-medium shadow-sm transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] cursor-pointer shrink-0"
-                  >
-                    <span>Book Now</span>
-                    <span className="w-6 h-6 rounded-full bg-white text-slate-950 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                      <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.2]" />
-                    </span>
-                  </button>
-                </div>
+                  {/* Directly under the price: per-person clarification on 2h card (mirrored height spacer on 3h & 4h so all cards align) */}
+                  {ride.durationHours === 2 ? (
+                    <p className="mt-1.5 text-[11px] text-slate-500 leading-snug">
+                      ₹333/person for 6 guests · minimum ₹2,000
+                    </p>
+                  ) : (
+                    <p className="mt-1.5 text-[11px] text-slate-500 leading-snug invisible select-none" aria-hidden="true">
+                      ₹333/person for 6 guests · minimum ₹2,000
+                    </p>
+                  )}
 
-                {/* Operator & Policy Disclosure near each card booking CTA */}
-                <div className="mt-2.5 text-[10px] text-slate-500 flex flex-wrap items-center justify-between gap-1">
-                  <span>{shikaraConfig.operatorDisclosure}</span>
-                  <a
-                    href="/booking-policy"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (onNavigate) {
-                        e.preventDefault();
-                        onNavigate('/booking-policy');
-                      }
-                    }}
-                    className="underline text-[#163b2f] hover:text-emerald-700 font-medium"
-                  >
-                    Booking, Cancellation &amp; Refund Policy
-                  </a>
+                  {/* 6. Thin divider, then small grey text + policy link */}
+                  <div className="mt-3 pt-2.5 border-t border-slate-100 text-[10.5px] text-slate-500 leading-snug">
+                    <span>Rides operated by local boat owners</span>
+                    {' · '}
+                    <a
+                      href="/booking-policy"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (onNavigate) {
+                          e.preventDefault();
+                          onNavigate('/booking-policy');
+                        }
+                      }}
+                      className="underline text-slate-600 hover:text-[#163b2f] font-medium"
+                    >
+                      Booking, Cancellation &amp; Refund Policy
+                    </a>
+                  </div>
                 </div>
               </div>
 

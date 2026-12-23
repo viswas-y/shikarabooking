@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, Clock, MapPin, Check, Phone, ShieldCheck, Star, Users, Calendar, Sparkles, ArrowRight, Zap, Car, Accessibility, Compass, Maximize2, X, Coffee, Utensils, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, Clock, MapPin, Check, Phone, ShieldCheck, Users, Calendar, Car, Accessibility, Compass, Maximize2, X, Coffee, Utensils, ChevronLeft, ChevronRight } from 'lucide-react';
 import { shikaraConfig, calculateRidePrice } from '../config/shikaraConfig';
 
 export default function RideDetailPage({ initialDuration = 3, onNavigate }) {
@@ -224,17 +224,9 @@ export default function RideDetailPage({ initialDuration = 3, onNavigate }) {
           <span className="px-3 py-1 rounded-full bg-[#163b2f] text-white text-xs font-bold">
             {ride.durationLabel} Private Cruise
           </span>
-          {ride.isPopular && (
-            <span className="text-xs uppercase font-bold tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full inline-flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-              <span>Most Popular Choice</span>
-            </span>
-          )}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200">
-            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-            <span>{ride.rating}</span>
-            <span className="text-slate-500 font-normal">({ride.reviewsCount} reviews)</span>
-          </div>
+          <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200">
+            Operated by Local Boat Owners
+          </span>
         </div>
 
         {/* Main Title */}
@@ -296,9 +288,14 @@ export default function RideDetailPage({ initialDuration = 3, onNavigate }) {
                 / private boat
               </span>
             </div>
-            <p className="text-xs text-slate-500 mb-5">
-              Covers up to 6 guests included • ₹1,000 advance to hold the boat
+            <p className="text-xs text-slate-500 mb-2">
+              Covers up to 6 guests included • ₹1,000 advance confirms the booking
             </p>
+            {duration === 2 && guestCount <= 6 && (
+              <p className="text-[11px] text-slate-500 mb-5">
+                ₹333 per person — {shikaraConfig.pricing.perPersonClarification}
+              </p>
+            )}
 
             {/* Interactive Booking Selectors: Date, Time & Guests */}
             <div className="space-y-4 pt-4 border-t border-slate-100 mb-5">
@@ -374,18 +371,26 @@ export default function RideDetailPage({ initialDuration = 3, onNavigate }) {
 
             {/* Price Split & Advance Summary */}
             <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 mb-5">
-              <div className="flex items-center justify-between text-xs text-slate-600 mb-1.5">
-                <span>Per Person Cost ({guestCount} guests):</span>
+              <div className="flex items-center justify-between text-xs text-slate-600 mb-1">
+                <span>Split Cost ({guestCount} guests):</span>
                 <strong className="text-slate-900 font-bold">₹{calculation.perPersonActual} / person</strong>
               </div>
+              {duration === 2 && (
+                <p className="text-[10px] text-slate-500 mb-2">
+                  If 6 guests share: ₹333 per person. {shikaraConfig.pricing.perPersonClarification}
+                </p>
+              )}
               <div className="flex items-center justify-between text-xs text-slate-600 pt-1.5 border-t border-slate-200/80">
-                <span>Advance to hold now:</span>
+                <span>Advance to confirm (UPI):</span>
                 <strong className="text-emerald-700 font-bold">₹1,000</strong>
               </div>
               <div className="flex items-center justify-between text-xs text-slate-600 pt-1">
-                <span>Balance payable at jetty:</span>
+                <span>Balance (at jetty before ride, cash/UPI):</span>
                 <strong className="text-slate-900 font-bold">₹{calculation.balanceAtJetty}</strong>
               </div>
+              <p className="text-[10px] text-slate-600 pt-2 mt-2 border-t border-slate-200/80">
+                {shikaraConfig.upi.paymentText}
+              </p>
             </div>
 
             {/* Conversion Action Buttons */}
@@ -407,14 +412,25 @@ export default function RideDetailPage({ initialDuration = 3, onNavigate }) {
                 className="w-full py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all"
               >
                 <Phone className="w-4 h-4 text-[#163b2f]" />
-                <span>Call Captain {shikaraConfig.phoneFormatted}</span>
+                <span>Call {shikaraConfig.phoneFormatted}</span>
               </a>
             </div>
 
-            <p className="text-center text-[11px] text-amber-800 font-medium mt-3 flex items-center justify-center gap-1.5">
-              <Zap className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
-              <span>Sunset &amp; weekend slots sell out fast. ₹1,000 holds the boat.</span>
-            </p>
+            <div className="text-center text-[11px] text-slate-600 font-medium mt-3 space-y-1">
+              <p>{shikaraConfig.operatorDisclosure}</p>
+              <a
+                href="/booking-policy"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate('/booking-policy');
+                  }
+                }}
+                className="inline-block underline font-bold text-[#163b2f] hover:text-emerald-700"
+              >
+                Booking, Cancellation &amp; Refund Policy
+              </a>
+            </div>
           </div>
 
           {/* Daily Departure Times */}
@@ -446,19 +462,19 @@ export default function RideDetailPage({ initialDuration = 3, onNavigate }) {
             <ul className="space-y-2">
               <li className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>100% Private wooden boat (no strangers)</span>
+                <span>Private wooden boat (no sharing)</span>
               </li>
               <li className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>Licensed native captain &amp; guide</span>
+                <span>Experienced local captain &amp; guide</span>
               </li>
               <li className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>Boat fuel &amp; backwater entry permits</span>
+                <span>Boat fuel included</span>
               </li>
               <li className="flex items-center gap-2">
                 <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span>Approved marine life jackets (adult &amp; kids)</span>
+                <span>Life jackets onboard (adult &amp; kids)</span>
               </li>
             </ul>
           </div>
@@ -557,7 +573,7 @@ export default function RideDetailPage({ initialDuration = 3, onNavigate }) {
               <span>Boarding Location &amp; How to Reach</span>
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-              All AlleppeyShikara private rides depart from <strong>{shikaraConfig.jettyAddress}</strong>. It is located 3.5 km from the Alappuzha KSRTC Bus Stand and 6 km from Alappuzha Railway Station. Auto-rickshaws, taxis, and ride apps reach the jetty easily. Our captain will meet you right at the boat stand.{' '}
+              All Alleppey Shikara private rides depart from <strong>{shikaraConfig.jettyAddress}</strong>. It is located 3.5 km from the Alappuzha KSRTC Bus Stand and 6 km from Alappuzha Railway Station. Auto-rickshaws and taxis reach Finishing Point easily.{' '}
               <a
                 href="/boarding-point"
                 onClick={(e) => {

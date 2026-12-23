@@ -11,13 +11,13 @@ export default function WhyChooseUs() {
 
       {/* Section Header */}
       <SectionHeader
-        eyebrow="THE ALLEPPEYSHIKARA PROMISE"
+        eyebrow="LOCAL BOOKING SERVICE"
         title={
           <>
-            Why Choose Our <span className="italic font-normal text-[#16A34A]">Private Shikara?</span>
+            Why Book With <span className="italic font-normal text-[#16A34A]">Alleppey Shikara?</span>
           </>
         }
-        subtitle="Three fundamental reasons why travelers choose us over crowded tour boats and commercial houseboats."
+        subtitle="Alleppey Shikara is a local booking service. We arrange private Shikara rides operated by local boat owners in Alleppey."
         className="mb-6 sm:mb-8"
       />
 
@@ -47,7 +47,7 @@ export default function WhyChooseUs() {
 
               <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-[#163b2f]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#163b2f]" />
-                <span>Verified Alleppey Standard</span>
+                <span>Rides operated by local boat owners</span>
               </div>
             </div>
           );

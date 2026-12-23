@@ -7,97 +7,103 @@ export const ROUTE_SEO = {
   '/': {
     title: 'Alleppey Shikara Booking | Private Boat Ride from ₹2,000',
     description:
-      'Book a private Shikara boat ride in Alleppey backwaters, Kerala. 2, 3 & 4-hour rides starting ₹2,000 per boat (up to 6 guests) with Captain & fuel. Hold with ₹1,000 advance.',
+      'Alleppey Shikara is a local booking service arranging private Shikara rides operated by local boat owners in Alleppey. 2 hours ₹2,000, 3 hours ₹3,000, 4 hours ₹4,000 per boat (up to 6 guests).',
+    image: DEFAULT_IMAGE,
+  },
+  '/about': {
+    title: 'About Us | Alleppey Shikara Local Booking Service',
+    description:
+      'Alleppey Shikara is a local booking service. We arrange private Shikara rides operated by local boat owners in Alleppey from Finishing Point, Alleppey, Kerala.',
     image: DEFAULT_IMAGE,
   },
   '/shikara-ride-2-hours': {
-    title: '2 Hour Private Shikara Ride in Alleppey – ₹2,000 Full Boat | AlleppeyShikara',
+    title: '2 Hour Private Shikara Ride in Alleppey – ₹2,000 per boat | Alleppey Shikara',
     description:
-      'Explore Punnamada Lake & narrow village canals on a 2-hour private Shikara boat ride in Alleppey. ₹2,000 full boat (₹333/person for 6 guests) with captain & fuel.',
+      'Private 2-hour Shikara boat ride in Alleppey for ₹2,000 per boat (up to 6 guests). ₹333 per person based on 6 guests on a 2-hour ride (minimum charge ₹2,000 per boat). Rides operated by local boat owners.',
     image: `${SITE_URL}/images/shikara-card3-cover.jpg`,
   },
   '/shikara-ride-3-hours': {
-    title: '3 Hour Classic Shikara Ride in Alleppey & Vembanad Lake – ₹3,000 | AlleppeyShikara',
+    title: '3 Hour Classic Shikara Ride in Alleppey – ₹3,000 per boat | Alleppey Shikara',
     description:
-      'Our most popular 3-hour private Shikara cruise through Alleppey village canals and open Vembanad Lake. ₹3,000 per boat (up to 6 guests). Ideal for sunsets.',
+      'Private 3-hour Shikara boat ride in Alleppey through village canals and Vembanad Lake for ₹3,000 per boat (up to 6 guests). Rides operated by local boat owners.',
     image: `${SITE_URL}/images/shikara-card1-cover.jpg`,
   },
   '/shikara-ride-4-hours': {
-    title: '4 Hour Deep Canals & Kainakary Paddy Fields Shikara Ride – ₹4,000 | AlleppeyShikara',
+    title: '4 Hour Deep Canals & Paddy Fields Shikara Ride – ₹4,000 per boat | Alleppey Shikara',
     description:
-      'Discover remote Kainakary canals, water lily ponds, and below-sea-level Kuttanad paddy fields on a 4-hour private Shikara boat cruise in Alleppey.',
+      'Private 4-hour Shikara boat ride covering Kainakary canals, water lily lagoons, and Kuttanad paddy fields for ₹4,000 per boat (up to 6 guests). Operated by local boat owners.',
     image: `${SITE_URL}/images/shikara-card2-cover.jpg`,
   },
   '/shikara-ride-price': {
-    title: 'Alleppey Shikara Boat Ride Price & Charges (2026 Tariff) | AlleppeyShikara',
+    title: 'Alleppey Shikara Boat Ride Price (₹2,000 – ₹4,000 per boat) | Alleppey Shikara',
     description:
-      'Transparent private Shikara boat pricing in Alleppey: 2h ₹2,000, 3h ₹3,000, 4h ₹4,000 for up to 6 guests. No hidden fuel fees or sharing. Book direct on WhatsApp.',
+      'Transparent private Shikara boat rates in Alleppey: 2 hours ₹2,000, 3 hours ₹3,000, 4 hours ₹4,000 per boat for up to 6 guests. Advance ₹1,000 by UPI; balance paid at jetty.',
     image: DEFAULT_IMAGE,
   },
   '/sunset-shikara-ride': {
-    title: 'Sunset Shikara Ride in Alleppey (Vembanad Lake Golden Hour) | AlleppeyShikara',
+    title: 'Sunset Shikara Ride in Alleppey (3:30 PM Slot) | Alleppey Shikara',
     description:
-      'Experience golden-hour sunset views across Vembanad Lake and calm backwater canals on a private 3-hour Sunset Shikara boat ride departing 3:30 PM from Punnamada.',
+      'Private evening Shikara boat ride across Vembanad Lake and Alleppey backwater canals (3 hours ₹3,000, 4 hours ₹4,000 per boat, up to 6 guests). Operated by local boat owners.',
     image: `${SITE_URL}/images/gallery/gallery-crimson-sunset.jpg`,
   },
   '/shikara-ride-timings': {
-    title: 'Alleppey Shikara Ride Timings & Daily Departure Schedule | AlleppeyShikara',
+    title: 'Alleppey Shikara Ride Timings & Daily Departure Slots | Alleppey Shikara',
     description:
-      'Check daily Alleppey Shikara departure slots from 6:00 AM sunrise to 3:30 PM sunset cruises. Flexible private departures from Punnamada Finishing Point.',
+      'Daily Alleppey Shikara departure slots at 6:00 AM, 9:00 AM, 12:00 PM, and 3:30 PM from Finishing Point, Alleppey, Kerala. Rides operated by local boat owners.',
     image: DEFAULT_IMAGE,
   },
   '/shikara-routes': {
-    title: 'Alleppey Shikara Backwater Routes, Canals & Stops | AlleppeyShikara',
+    title: 'Alleppey Shikara Backwater Routes & 13 Canal Stops | Alleppey Shikara',
     description:
-      'Explore the 13 scenic stops along our Alleppey Shikara routes: Punnamada Lake, Nehru Trophy race course, narrow village canals, Vembanad Lake & Kainakary.',
+      'Route stops along Alleppey Shikara rides departing Finishing Point, Alleppey: Punnamada Lake, Nehru Trophy course, narrow village canals, Vembanad Lake & Kainakary.',
     image: `${SITE_URL}/images/gallery/gallery-aerial-backwaters.jpg`,
   },
   '/shikara-ride-from-kochi': {
-    title: 'Alleppey Shikara Day Trip from Kochi (Distance, Timings & Booking) | AlleppeyShikara',
+    title: 'Alleppey Shikara Day Trip from Kochi (Guide & Timings) | Alleppey Shikara',
     description:
-      'Planning a backwater day trip from Kochi to Alleppey? Book a 2 to 4 hour private Shikara cruise departing Punnamada Jetty, just 1.5 hours from Kochi.',
+      'Day trip guide from Kochi to Finishing Point, Alleppey for private 2h (₹2,000), 3h (₹3,000), or 4h (₹4,000) Shikara rides operated by local boat owners.',
     image: DEFAULT_IMAGE,
   },
   '/shikara-vs-houseboat': {
-    title: 'Shikara Boat vs Houseboat in Alleppey – Which Should You Choose? | AlleppeyShikara',
+    title: 'Shikara Boat vs Houseboat in Alleppey | Alleppey Shikara',
     description:
-      'Compare a private Shikara ride vs a traditional Houseboat in Alleppey on price, canal access, and experience. See why Shikara boats reach narrower village canals.',
+      'Compare a private Shikara boat ride (2h ₹2,000, 3h ₹3,000, 4h ₹4,000 per boat) vs a Houseboat in Alleppey on cost, narrow canal access, and seating.',
     image: `${SITE_URL}/images/gallery/gallery-narrow-canal-canopy.jpg`,
   },
   '/boarding-point': {
-    title: 'Punnamada Boarding Point & Jetty Directions | AlleppeyShikara',
+    title: 'Boarding Point & Directions (Finishing Point, Alleppey) | Alleppey Shikara',
     description:
-      'Directions, parking, and jetty check-in guide for Jetty No. 4, Punnamada Finishing Point, Alappuzha. Distances from Railway Station, KSRTC Bus Stand, and Kochi.',
+      'Boarding point details and directions for Finishing Point, Alleppey, Kerala. Distances from Alappuzha KSRTC Bus Stand, Railway Station, and Kochi.',
     image: DEFAULT_IMAGE,
   },
   '/booking-policy': {
-    title: 'Booking Policy & Advance Reservation Terms | AlleppeyShikara',
+    title: 'Booking, Cancellation & Refund Policy | Alleppey Shikara',
     description:
-      'Read AlleppeyShikara booking terms, ₹1,000 advance hold details, jetty check-in guidelines, and transparent full-boat pricing rules.',
+      'Read booking, advance UPI payment, 24-hour cancellation, weather refund, and 1-2 day UPI refund terms for private Shikara rides arranged by Alleppey Shikara.',
     image: DEFAULT_IMAGE,
   },
   '/refund-policy': {
-    title: 'Cancellation & Refund Policy | AlleppeyShikara',
+    title: 'Booking, Cancellation & Refund Policy | Alleppey Shikara',
     description:
-      'View our transparent cancellation and weather-related refund policy for private Shikara rides at Punnamada Finishing Point, Alleppey.',
+      'Full advance refund for cancellations over 24 hours before the ride, rain/weather cancellations, or operator cancellations. Refunds sent by UPI within 1-2 days.',
     image: DEFAULT_IMAGE,
   },
   '/privacy-policy': {
-    title: 'Privacy Policy | AlleppeyShikara',
+    title: 'Privacy Policy | Alleppey Shikara',
     description:
-      'Learn how AlleppeyShikara protects your contact and reservation details when booking private backwater cruises.',
+      'Read what information Alleppey Shikara collects when you inquire via WhatsApp, phone, or email, and analytics tags on alleppeyshikara.online.',
     image: DEFAULT_IMAGE,
   },
   '/terms': {
-    title: 'Terms & Conditions | AlleppeyShikara',
+    title: 'Terms & Conditions | Alleppey Shikara',
     description:
-      'Passenger safety guidelines, departure timings, and terms of service for private Shikara cruises with AlleppeyShikara.',
+      'Passenger safety guidelines, departure timings, and booking service terms for private Shikara rides arranged through Alleppey Shikara.',
     image: DEFAULT_IMAGE,
   },
   '/contact': {
-    title: 'Contact & Boarding Jetty Location (Punnamada, Alleppey) | AlleppeyShikara',
+    title: 'Contact Alleppey Shikara | Finishing Point, Alleppey, Kerala',
     description:
-      'Contact AlleppeyShikara on WhatsApp or phone and get directions to Jetty No. 4, Punnamada Finishing Point, Alappuzha, Kerala 688013.',
+      'Contact Alleppey Shikara at Finishing Point, Alleppey, Kerala. Phone: 097473 62645, Email: bookshikara@gmail.com.',
     image: DEFAULT_IMAGE,
   },
 };

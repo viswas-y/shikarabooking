@@ -6,70 +6,69 @@ export const CMS_URL = import.meta.env.VITE_CMS_URL || 'http://localhost:5000';
 // Fallback seed data in case CMS is not reachable
 export const FALLBACK_CONTENT = {
   settings: {
-    businessName: 'AlleppeyShikara',
-    brandTagline: 'Authentic Backwater Journeys',
-    phone: '+91 97473 62645',
-    secondaryPhone: '+91 62824 47261',
-    email: 'bookings@alleppeyshikara.com',
-    address: 'Jetty No. 4, Punnamada Finishing Point, Alappuzha, Kerala 688013',
+    businessName: 'Alleppey Shikara',
+    brandTagline: 'Local Shikara Booking Service',
+    phone: '097473 62645',
+    email: 'bookshikara@gmail.com',
+    address: 'Finishing Point, Alleppey, Kerala',
     whatsapp: '+916282447261',
     currency: '₹',
     operatingHours: '06:00 AM – 06:30 PM Daily'
   },
   hero: {
-    title: 'AlleppeyShikara',
+    title: 'Alleppey Shikara',
     subtitle: 'SHIKARA CRUISE • ALLEPPEY',
-    tagline: 'Experience the pristine beauty of Kerala backwaters aboard our handcrafted wooden Shikara boat.',
-    description: 'Drift silently along emerald canals, tranquil palm-shaded lagoons, and traditional village shores. Intimate, serene, and tailored to you.',
-    backgroundImage: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=2000&q=85',
+    tagline: 'Private Shikara rides arranged by local boat owners in Alleppey.',
+    description: 'Drift along emerald canals, tranquil palm-shaded lagoons, and traditional village shores.',
+    backgroundImage: '/images/hero-shikara.jpg',
     ctaText: 'Book Now',
-    ctaTarget: '#shikara-details'
+    ctaTarget: '#rides'
   },
   shikara: {
-    name: 'AlleppeyShikara Traditional Shikara',
-    subtitle: 'The Pure Spirit of Backwater Serenity',
-    tagline: 'Exclusively Shikara. No Crowds, No Noise.',
-    description: 'Handcrafted by master boat builders using indigenous Anjili wood, AlleppeyShikara is a traditional Kerala shikara engineered for tranquil cruising. Unlike large noisy double-decker houseboats, our sleek shikara glides effortlessly into shallow village tributaries and under low rustic bridges where real backwater life unfolds. Featuring plush cushions, woven bamboo blinds for weather comfort, and an ultra-quiet four-stroke engine, AlleppeyShikara delivers an authentic, private, and leisurely voyage.',
-    capacity: 'Up to 8 Guests',
-    capacityDetails: 'Intimate cushioned sofa seating designed for couples, families, and private groups of up to 8 persons.',
-    basePrice: '₹1,200',
-    priceUnit: 'per hour (entire boat, private)',
-    priceNote: 'Flat rate for the private boat regardless of group size (up to 8 guests). No hidden fuel surcharges.',
-    timings: 'Morning: 06:00 AM – 10:00 AM | Afternoon & Sunset: 02:00 PM – 06:30 PM',
+    name: 'Private Alleppey Shikara',
+    subtitle: 'Backwater Day Cruises',
+    tagline: 'Private Shikara Rides Operated by Local Boat Owners',
+    description: 'Alleppey Shikara is a local booking service. We arrange private Shikara rides operated by local boat owners in Alleppey across village canals and Vembanad Lake.',
+    capacity: 'Up to 6 Guests',
+    capacityDetails: 'Base price covers up to 6 guests per boat.',
+    basePrice: '₹2,000',
+    priceUnit: 'for 2 hours (entire boat, up to 6 guests)',
+    priceNote: '2 hours ₹2,000, 3 hours ₹3,000, 4 hours ₹4,000 per boat (up to 6 guests).',
+    timings: 'Morning: 06:00 AM – 10:00 AM | Afternoon & Sunset: 03:30 PM – 06:30 PM',
     durationOptions: [
       {
         id: 'dur-2h',
         name: '2 Hours Canal Glimpse',
         duration: '2 Hours',
-        price: '₹2,400',
+        price: '₹2,000',
         popular: false,
-        highlight: 'Ideal for short visits',
-        description: 'Cruises through Punnamada Lake, starting point of the Nehru Trophy Boat Race, and enters quiet village canals.'
+        highlight: 'Short canal ride',
+        description: 'Cruises through Punnamada Lake and narrow village canals.'
       },
       {
         id: 'dur-3h',
-        name: '3 Hours Classic Heritage Cruise',
+        name: '3 Hours Classic Backwaters & Lake Cruise',
         duration: '3 Hours',
-        price: '₹3,400',
-        popular: true,
-        highlight: 'Most Recommended',
-        description: 'Deeper voyage through narrow Kainakary village canals, scenic paddy fields below sea level, and migratory bird spots.'
+        price: '₹3,000',
+        popular: false,
+        highlight: 'Canals & Vembanad Lake',
+        description: 'Combines village canal exploration with open Vembanad Lake cruising.'
       },
       {
         id: 'dur-4h',
         name: '4 Hours Backwaters Explorer',
         duration: '4 Hours',
-        price: '₹4,400',
+        price: '₹4,000',
         popular: false,
-        highlight: 'Complete Relaxation',
-        description: 'Comprehensive route visiting remote artisan hamlets, heritage water locks, and tranquil lotus sanctuaries with time for refreshments.'
+        highlight: 'Extended route',
+        description: 'Extended cruise covering Kainakary canals, water lily ponds, and below-sea-level paddy fields.'
       }
     ],
     amenities: [
       'Plush, deep-cushioned seating & backrests',
       'Natural woven bamboo roll-up weather blinds',
       'Certified adult & child life jackets for all guests',
-      'Experienced licensed local captain & guide',
+      'Local captain for backwater canal navigation',
       'Ultra-silent, eco-compliant four-stroke engine & bamboo pole paddle',
       'Complimentary bottled mineral water & welcome tender coconut',
       'Binoculars available for bird watching',
@@ -164,37 +163,37 @@ export const FALLBACK_CONTENT = {
     {
       id: 'faq-1',
       question: 'What is a Shikara and how is it different from a large Houseboat?',
-      answer: 'A Shikara is a traditional, nimble wooden boat with open sides and cushioned seating designed for leisurely scenic cruising. Because of its compact size, our Shikara "AlleppeyShikara" can glide through narrow canals, village waterways, and under low footbridges where large motor houseboats simply cannot fit. It offers a much closer, quieter, and authentic connection to local backwater life.',
+      answer: 'A Shikara is a traditional wooden boat with open sides and cushioned seating designed for daytime backwater cruising. Because of its compact size, a Shikara can glide through narrow canals and under low footbridges where large houseboats cannot fit.',
       sortOrder: 1
     },
     {
       id: 'faq-2',
-      question: 'How many guests can AlleppeyShikara accommodate?',
-      answer: 'AlleppeyShikara is certified and comfortably equipped for up to 8 guests. The booking is entirely private — whether you are a solo traveler, a couple, or a family, you will have the entire boat exclusively for yourselves with a dedicated local captain.',
+      question: 'How many guests can a Shikara accommodate?',
+      answer: 'The base boat fare covers up to 6 guests (with extra guest option up to 10 guests at ₹100 per person per hour). All rides arranged by Alleppey Shikara are private and operated by local boat owners.',
       sortOrder: 2
     },
     {
       id: 'faq-3',
-      question: 'What are the best cruise timings?',
-      answer: 'The morning cruise (06:00 AM – 09:00 AM) is magical for quiet waters, misty reflections, and migratory bird-watching. The afternoon and sunset cruise (03:30 PM – 06:30 PM) is spectacular for breezy cruising and watching the sunset cast golden hues across the lake.',
+      question: 'What are the cruise timings?',
+      answer: 'Daily slots depart at 6:00 AM, 9:00 AM, 12:00 PM, and 3:30 PM.',
       sortOrder: 3
     },
     {
       id: 'faq-4',
-      question: 'Can we order food or bring our own snacks on board?',
-      answer: 'Yes! We offer authentic freshly prepared Kerala snacks and meals (such as Karimeen Pollichathu, traditional Sadhya, banana fritters, and chilled tender coconuts) which you can request in advance. You are also welcome to bring your own dry snacks and non-alcoholic beverages.',
+      question: 'Can we stop for food or refreshments?',
+      answer: 'Yes. On request, the captain can stop at a lakeside stall or village eatery during the cruise. Food and drinks are paid directly at the stop.',
       sortOrder: 4
     },
     {
       id: 'faq-5',
       question: 'What safety gear is available onboard?',
-      answer: 'Your safety is our top priority. AlleppeyShikara carries certified life jackets for every passenger (including children), a life-saving ring, a marine first aid medical kit, and is operated by an experienced government-licensed boat master.',
+      answer: 'Life jackets are provided onboard for passengers.',
       sortOrder: 5
     },
     {
       id: 'faq-6',
-      question: 'Where is the boarding point and how do I reach it?',
-      answer: 'Boarding takes place at Finishing Point Jetty, Punnamada, Alappuzha (Alleppey). It is easily accessible by auto-rickshaw, taxi, or car, and has ample secure parking. Upon booking confirmation, our captain will share an exact GPS location pin and meet you at the pier.',
+      question: 'Where is the boarding point?',
+      answer: 'Rides depart from Finishing Point, Alleppey, Kerala.',
       sortOrder: 6
     }
   ],

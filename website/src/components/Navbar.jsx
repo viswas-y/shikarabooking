@@ -224,6 +224,20 @@ export default function Navbar({ onNavigate, currentPath = '/' }) {
                 </span>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <a
+                    href="/about"
+                    onClick={(e) => { e.preventDefault(); setMenuOpen(false); onNavigate('/about'); }}
+                    className="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold"
+                  >
+                    About Us
+                  </a>
+                  <a
+                    href="/boarding-point"
+                    onClick={(e) => { e.preventDefault(); setMenuOpen(false); onNavigate('/boarding-point'); }}
+                    className="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold"
+                  >
+                    Boarding Point
+                  </a>
+                  <a
                     href="/shikara-ride-timings"
                     onClick={(e) => { e.preventDefault(); setMenuOpen(false); onNavigate('/shikara-ride-timings'); }}
                     className="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold"
@@ -245,17 +259,17 @@ export default function Navbar({ onNavigate, currentPath = '/' }) {
                     Canal Routes
                   </a>
                   <a
-                    href="/shikara-vs-houseboat"
-                    onClick={(e) => { e.preventDefault(); setMenuOpen(false); onNavigate('/shikara-vs-houseboat'); }}
+                    href="/booking-policy"
+                    onClick={(e) => { e.preventDefault(); setMenuOpen(false); onNavigate('/booking-policy'); }}
                     className="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold"
                   >
-                    Shikara vs Houseboat
+                    Booking &amp; Refund Policy
                   </a>
                 </div>
               </div>
 
               {/* Direct Booking CTA */}
-              <div className="mt-4 pt-3 border-t border-slate-100">
+              <div className="mt-4 pt-3 border-t border-slate-100 space-y-2">
                 <a
                   href="#booking-widget"
                   onClick={(e) => {
@@ -274,15 +288,25 @@ export default function Navbar({ onNavigate, currentPath = '/' }) {
                   <span>Book Private Shikara Now</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
+                <p className="text-[11px] text-slate-500 text-center">
+                  {shikaraConfig.operatorDisclosure}{' '}
+                  <a
+                    href="/booking-policy"
+                    onClick={(e) => { e.preventDefault(); setMenuOpen(false); onNavigate('/booking-policy'); }}
+                    className="text-emerald-700 font-semibold underline hover:text-emerald-900"
+                  >
+                    Booking, Cancellation &amp; Refund Policy
+                  </a>
+                </p>
               </div>
 
-              {/* Direct Contact Phone & WhatsApp */}
+              {/* Direct Contact Phone & Address */}
               <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span>Call: <a href={`tel:${shikaraConfig.phoneNumberClean}`} className="font-bold text-slate-900">{shikaraConfig.phoneFormatted}</a></span>
-                  <span>WhatsApp: <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-700">{shikaraConfig.whatsappFormatted}</a></span>
+                  <span>Phone: <a href={`tel:${shikaraConfig.phoneNumberClean}`} className="font-bold text-slate-900">{shikaraConfig.phoneFormatted}</a></span>
+                  <span>Email: <a href={`mailto:${shikaraConfig.email}`} className="font-bold text-emerald-700">{shikaraConfig.email}</a></span>
                 </div>
-                <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Punnamada Jetty</span>
+                <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">{shikaraConfig.jettyAddress}</span>
               </div>
 
             </div>

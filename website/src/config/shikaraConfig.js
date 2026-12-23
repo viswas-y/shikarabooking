@@ -6,16 +6,24 @@
 
 export const shikaraConfig = {
   // Brand & Contact details
-  brandName: 'AlleppeyShikara',
+  brandName: 'Alleppey Shikara',
   siteUrl: 'https://www.alleppeyshikara.online',
   tagline: 'Private Shikara Rides in Alleppey, Kerala',
-  phoneFormatted: '+91 97473 62645',
+  businessDescription: 'Alleppey Shikara is a local booking service. We arrange private Shikara rides operated by local boat owners in Alleppey.',
+  operatorDisclosure: 'Rides operated by local boat owners.',
+  contactLabel: '9747362645',
+  phoneFormatted: '097473 62645',
   phoneNumberClean: '+919747362645',
-  whatsappFormatted: '+91 62824 47261',
+  whatsappFormatted: '097473 62645',
   whatsappNumber: '916282447261',
-  email: 'bookings@alleppeyshikara.com',
-  jettyAddress: 'Jetty No. 4, Punnamada Finishing Point, Alappuzha (Alleppey), Kerala 688013',
-  googleMapsUrl: 'https://maps.google.com/?q=Punnamada+Finishing+Point+Alleppey',
+  email: 'bookshikara@gmail.com',
+  jettyAddress: 'Finishing Point, Alleppey, Kerala',
+  googleMapsUrl: 'https://maps.google.com/?q=Finishing+Point+Alleppey+Kerala',
+  upi: {
+    name: 'Viswas Y',
+    id: 'ambadyviswas7@oksbi',
+    paymentText: 'Pay the advance by UPI to Viswas Y, ambadyviswas7@oksbi, on behalf of Alleppey Shikara.',
+  },
 
   // 13 Master Route Stops across Alleppey Backwaters
   masterRouteStops: [
@@ -36,13 +44,16 @@ export const shikaraConfig = {
 
   // Pricing Logic
   pricing: {
-    advanceAmount: 1000, // Fixed advance required to hold the boat (in INR)
+    advanceAmount: 1000, // Fixed advance required to confirm booking (in INR)
     baseGuestLimit: 6, // Base price covers up to 6 guests
     maxGuests: 10, // Maximum allowed on a single Shikara
     extraGuestRatePerHour: 100, // INR 100 per extra guest beyond 6, per hour
     childrenUnder5Free: true,
     currencySymbol: '₹',
-    urgencyNotice: 'Sunset and weekend slots fill quickly. A ₹1,000 advance confirms your boat.',
+    balancePaymentText: 'at the jetty before the ride, by cash or UPI',
+    refundTimelineText: 'within 1-2 days',
+    perPersonClarification: 'Based on 6 guests on a 2-hour ride. Minimum charge ₹2,000 per boat.',
+    policyNotice: 'Rides operated by local boat owners. ₹1,000 advance confirms the booking; balance paid at the jetty before the ride, by cash or UPI.',
   },
 
   // Ride Tiers (2h, 3h, 4h cumulative routes)
@@ -56,12 +67,9 @@ export const shikaraConfig = {
       basePrice: 2000,
       guestLimitText: 'Up to 6 guests included',
       stopsCount: 4,
-      isPopular: false,
-      rating: '4.9',
-      reviewsCount: '180+',
       imageUrl: '/images/shikara-card3-cover.jpg',
-      badge: 'Quick Glimpse',
-      highlight: 'Best for travelers with tight schedules wanting genuine village canals on a private Shikara.',
+      badge: '2 Hour Ride',
+      highlight: 'Private 2-hour Shikara ride through Punnamada Lake and quiet village canals, operated by local boat owners.',
       boatPhotos: [
         {
           url: '/images/shikara-card3-cover.jpg',
@@ -101,16 +109,13 @@ export const shikaraConfig = {
       durationHours: 3,
       durationLabel: '3 Hours',
       name: 'Classic Backwaters & Lake Cruise',
-      shortDescription: 'Our most popular cruise! Combines deep village canal exploration with vast open lake cruising.',
+      shortDescription: 'Combines deep village canal exploration with open Vembanad Lake cruising.',
       basePrice: 3000,
       guestLimitText: 'Up to 6 guests included',
       stopsCount: 6,
-      isPopular: true,
-      rating: '5.0',
-      reviewsCount: '320+',
       imageUrl: '/images/shikara-card1-cover.jpg',
-      badge: 'Most Popular',
-      highlight: 'The sweet spot for relaxation, canal life, and lake views on a private Shikara.',
+      badge: '3 Hour Ride',
+      highlight: 'Private 3-hour Shikara cruise covering village canals and open Vembanad Lake, operated by local boat owners.',
       boatPhotos: [
         {
           url: '/images/shikara-card1-cover.jpg',
@@ -146,12 +151,9 @@ export const shikaraConfig = {
       basePrice: 4000,
       guestLimitText: 'Up to 6 guests included',
       stopsCount: 8,
-      isPopular: false,
-      rating: '4.9',
-      reviewsCount: '210+',
       imageUrl: '/images/shikara-card2-cover.jpg',
-      badge: 'Full Immersion',
-      highlight: 'Deepest canal penetration, water lilies, and famous below-sea-level farms on a private Shikara.',
+      badge: '4 Hour Ride',
+      highlight: 'Extended 4-hour private Shikara cruise covering Kainakary canals, water lilies, and Kuttanad paddy fields.',
       boatPhotos: [
         {
           url: '/images/shikara-card2-cover.jpg',
@@ -175,7 +177,7 @@ export const shikaraConfig = {
         }
       ],
       routeStops: [
-        { title: 'Punnamada Boarding Jetty', desc: 'Departure and safety overview from Jetty No. 4.' },
+        { title: 'Finishing Point Boarding Jetty', desc: 'Departure and safety overview from Finishing Point, Alleppey.' },
         { title: 'Punnamada Lake & Houseboat Mooring', desc: 'Begin glide past anchored heritage houseboats.' },
         { title: 'Snake Boat Racing Track', desc: 'Historic waterway of Kerala boat race traditions.' },
         { title: 'Narrow Village Canals', desc: 'Village life, coir spinning wheels, and children by the water.' },
@@ -197,36 +199,36 @@ export const shikaraConfig = {
 
   // Inclusions and Optional Add-ons
   inclusions: [
-    { title: '100% Private Boat', desc: 'The entire Shikara is reserved exclusively for your family or group.' },
-    { title: 'Licensed Local Captain', desc: 'Skilled native boatman who knows every canal and village history.' },
-    { title: 'Fuel & Taxes Included', desc: 'No hidden charges or surprise fuel surcharges at the jetty.' },
-    { title: 'Approved Life Jackets', desc: 'Certified safety gear for all passengers including toddlers and kids.' },
-    { title: 'Cushioned Reclining Lounge', desc: 'Traditional wooden frame with thick mattresses, pillows & shaded canopy.' },
-    { title: 'Canal Entry Permits', desc: 'Permits to cruise environmentally protected Kuttanad village canals.' }
+    { title: '100% Private Boat', desc: 'The entire Shikara is reserved exclusively for your family or group, operated by a local boat owner.' },
+    { title: 'Experienced Local Captain', desc: 'Skilled local boatman who knows the backwater canals and village routes.' },
+    { title: 'Fuel Included', desc: 'No extra fuel surcharges for your selected ride duration.' },
+    { title: 'Safety Life Jackets', desc: 'Life jackets available onboard for adult and child passengers.' },
+    { title: 'Cushioned Seating Lounge', desc: 'Traditional wooden Shikara with cushioned seating, pillows, and shaded canopy.' },
+    { title: 'Route & Sightseeing', desc: 'Access to narrow village canals, backwater waterways, and open lake views.' }
   ],
 
   optionalExtras: [
-    { title: 'Hot Kerala Tea & Snacks', desc: 'Fresh banana fritters (pazham pori) and spiced chai from a lakeside stall.' },
-    { title: 'Traditional Kerala Lunch', desc: 'Homestyle fish curry meals or vegetarian sadya served on a banana leaf.' },
-    { title: 'Village Toddy Shop Stop', desc: 'Sample fresh sweet coconut toddy and spicy regional delicacies (paid at shop).' }
+    { title: 'Hot Kerala Tea & Snacks', desc: 'Tea and snacks at a lakeside stall on request.' },
+    { title: 'Traditional Kerala Lunch', desc: 'Meals at a village restaurant on request.' },
+    { title: 'Village Toddy Shop Stop', desc: 'Local village eatery stop on request (paid directly at the stop).' }
   ],
 
   // Why Choose Us (3 Core Pillars)
   whyChooseUs: [
     {
-      title: 'Licensed Captains',
-      subtitle: 'Native to Alleppey canals',
-      desc: 'Our captains grew up steering these waterways. They navigate shallow canals with ease, explain local culture, and prioritize your safety at all times.'
+      title: 'Local Boat Owners & Captains',
+      subtitle: 'Operated locally in Alleppey',
+      desc: 'Alleppey Shikara arranges rides operated directly by experienced local boat owners and captains familiar with backwater canals.'
     },
     {
       title: 'Fully Private Boat',
       subtitle: 'No shared strangers',
-      desc: 'Whether you are 2 people on a honeymoon or a family of 6, the entire boat is exclusively yours to relax, stop for photos, and enjoy in total privacy.'
+      desc: 'Whether you are 2 people or a group of up to 6 guests, the entire boat is reserved exclusively for your group.'
     },
     {
-      title: 'Enters Narrow Canals',
-      subtitle: 'Where houseboats cannot fit',
-      desc: 'Large houseboats must stay on wide, busy commercial channels. Our low-draft Shikara slips quietly under low bridges into untouched village life.'
+      title: 'Reaches Narrow Canals',
+      subtitle: 'Small wooden Shikara access',
+      desc: 'Large houseboats stay on wider main channels, whereas a low-draft wooden Shikara enters shallow, shaded village canals and passes under low bridges.'
     }
   ],
 
@@ -235,22 +237,22 @@ export const shikaraConfig = {
     {
       step: '01',
       title: 'Pick Your Ride',
-      desc: 'Choose 2, 3, or 4 hours depending on how deep into the backwaters you wish to cruise.'
+      desc: 'Choose 2 hours (₹2,000), 3 hours (₹3,000), or 4 hours (₹4,000) per boat for up to 6 guests.'
     },
     {
       step: '02',
       title: 'Send on WhatsApp',
-      desc: 'Click Book on WhatsApp with your date, time slot, and guest count prefilled.'
+      desc: 'Send your date, time slot, and guest count via WhatsApp or phone to check slot availability.'
     },
     {
       step: '03',
-      title: 'Pay Small Advance',
-      desc: 'Pay a ₹1,000 advance via UPI or bank transfer to immediately lock in your boat.'
+      title: 'Pay ₹1,000 Advance',
+      desc: 'Pay the ₹1,000 advance by UPI to Viswas Y, ambadyviswas7@oksbi, on behalf of Alleppey Shikara.'
     },
     {
       step: '04',
-      title: 'Board at Jetty',
-      desc: 'Arrive at Punnamada Jetty, meet your captain, board your Shikara, and pay the balance at check-in.'
+      title: 'Board at Finishing Point',
+      desc: 'Arrive at Finishing Point, Alleppey, meet the boat operator, and pay the balance at the jetty before the ride, by cash or UPI.'
     }
   ],
 
@@ -258,93 +260,37 @@ export const shikaraConfig = {
   faqs: [
     {
       q: 'Is the shikara ride completely private or shared with other people?',
-      a: 'All our Shikara rides are 100% private. The boat is reserved solely for you and your travelling companions. We do not operate shared or pooled boat rides.'
+      a: 'All Shikara rides arranged through Alleppey Shikara are private. The boat is reserved solely for your group and operated by local boat owners, without pooling strangers.'
     },
     {
       q: 'What is the maximum group size per boat?',
-      a: 'Our traditional Shikara comfortably accommodates up to 6 guests under the base price. We can host up to a maximum of 10 guests with a small extra guest fee of ₹100 per person per hour.'
+      a: 'Base fares cover up to 6 guests per boat. Larger groups up to 10 guests can be accommodated with an extra guest charge of ₹100 per person per hour.'
     },
     {
       q: 'How does the pricing work? Is it per boat or per person?',
-      a: 'Our pricing is strictly per boat, not per person. A 2-hour cruise is ₹2,000, 3 hours is ₹3,000, and 4 hours is ₹4,000 for the entire boat (up to 6 guests). For 4 people on a 2-hour cruise, it comes down to just ₹500 per person.'
+      a: 'Pricing is strictly per boat for up to 6 guests: 2 hours is ₹2,000, 3 hours is ₹3,000, and 4 hours is ₹4,000. Any ₹333 per person figure is based on 6 guests on a 2-hour ride. Minimum charge ₹2,000 per boat.'
     },
     {
       q: 'Are food and drinks provided during the cruise?',
-      a: 'We provide complimentary packaged drinking water bottles. On request, your captain can stop at a clean riverside tea stall for hot Kerala chai and banana fritters, or a village restaurant for lunch. Food is paid directly at the stops.'
+      a: 'Food is not included in the boat fare. On request, the captain can stop at a riverside tea stall or village restaurant, where guests pay directly.'
     },
     {
       q: 'What is the difference between a Shikara and a Houseboat?',
-      a: 'A Shikara is smaller, lower, and quieter, allowing it to navigate narrow, shallow village canals and glide under low bridges where massive multi-deck houseboats cannot enter. Shikaras are also 70% more affordable and give a much closer, intimate connection to village life.'
+      a: 'A Shikara is a smaller open-sided wooden day boat that can enter narrow village canals and go under low bridges where larger overnight houseboats cannot fit. Day houseboats typically cost much more and stay on wider channels.'
     },
     {
       q: 'Where is the starting point / boarding jetty?',
-      a: 'All cruises depart from Jetty No. 4, Punnamada Finishing Point, Alleppey. There is ample car parking, clean restrooms, and easy taxi access. We send exact Google Maps location pins upon advance payment.'
+      a: 'Rides depart from Finishing Point, Alleppey, Kerala. Details and directions are shared on WhatsApp upon booking confirmation.'
     },
     {
-      q: 'Which time slot is best: Sunrise or Sunset?',
-      a: 'The 6:00 AM Sunrise cruise offers cool morning mist, exceptional birdwatching, and serene glassy waters. The 3:30 PM Sunset cruise offers a gentle evening breeze and stunning golden hour reflections over the open Vembanad Lake.'
+      q: 'Which time slots are available?',
+      a: 'Daily slots depart at 6:00 AM (Sunrise), 9:00 AM (Morning), 12:00 PM (Afternoon), and 3:30 PM (Sunset), subject to availability.'
     },
     {
-      q: 'How do I book and what is the payment process?',
-      a: 'Simply select your ride length, date, time, and guest count on our booking widget and click "Book on WhatsApp". We confirm availability, you pay a small ₹1,000 advance to hold the boat, and the remaining balance is paid directly at the jetty upon boarding.'
+      q: 'How do advance payment and cancellation refunds work?',
+      a: 'A ₹1,000 advance confirms the booking (paid by UPI to Viswas Y, ambadyviswas7@oksbi, on behalf of Alleppey Shikara), and the balance is paid at the jetty before the ride, by cash or UPI. Cancellations more than 24 hours before the ride receive a full refund; cancellations within 24 hours or no-shows receive no refund. Weather/rain cancellations or operator cancellations receive a full refund by UPI within 1-2 days.'
     }
-  ],
-
-  // Verified Google Reviews
-  googleReviewsData: {
-    averageRating: 4.9,
-    totalReviews: 120,
-    reviews: [
-      {
-        name: 'Arjun & Meera Nair',
-        location: 'Kochi • Couple',
-        tripTag: '3h Sunset Cruise',
-        rating: 5,
-        date: '2 weeks ago',
-        text: 'Booked the 3-hour private Shikara for sunset. Our captain took us deep into tiny village canals under bamboo bridges where big houseboats cannot enter. Super peaceful and transparent ₹1,000 advance.'
-      },
-      {
-        name: 'David & Sarah Thomas',
-        location: 'London, UK • Couple',
-        tripTag: '3h Morning Ride',
-        rating: 5,
-        date: '3 weeks ago',
-        text: 'Best way to see Alleppey backwaters at a fraction of houseboat cost. Clean cushioned seats, shady canopy, and stopping for hot Kerala tea and pazham pori along the canal bank made our morning unforgettable.'
-      },
-      {
-        name: 'Priya Venkatesh',
-        location: 'Chennai • Family of 5',
-        tripTag: '4h Sunrise Explorer',
-        rating: 5,
-        date: '1 month ago',
-        text: 'Picked the 6:00 AM sunrise 4-hour explorer ride with parents and kids. Saw water lily lagoons, below-sea-level Kuttanad paddy fields, and kingfishers with zero boat traffic. Punnamada Jetty boarding was effortless.'
-      },
-      {
-        name: 'Rahul Deshmukh',
-        location: 'Pune • Group of 4',
-        tripTag: '2h Canal Glimpse',
-        rating: 5,
-        date: '1 month ago',
-        text: 'Direct WhatsApp booking was confirmed in two minutes! Paid ₹1,000 advance on UPI and settled the rest at the jetty. No hidden fuel charges or pushy middlemen — genuinely honest local boatmen.'
-      },
-      {
-        name: 'Elena & Lukas Weber',
-        location: 'Munich • Couple',
-        tripTag: '2h Village Canals',
-        rating: 5,
-        date: '2 months ago',
-        text: 'So quiet compared to motorised tourist ferries. Gliding beneath the palms on our private Shikara and crossing Vembanad Lake at golden hour was the highlight of our entire Kerala trip.'
-      },
-      {
-        name: 'Karthik Subramanian',
-        location: 'Bengaluru • Family of 6',
-        tripTag: '4h Explorer Ride',
-        rating: 5,
-        date: '2 months ago',
-        text: 'Took our family of 6 on a 4-hour private Shikara. Everyone sat comfortably on the plush daybed and cane chairs. Stopping at a traditional village toddy shop for karimeen and kappa was brilliant!'
-      }
-    ]
-  }
+  ]
 };
 
 /**

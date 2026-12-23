@@ -31,13 +31,13 @@ export default function SeoTextSection({ onNavigate }) {
           </h3>
           <div className="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
             <p>
-              <strong>2 Hours (₹2,000):</strong> Perfect if you are on a day tour between Kochi and Kovalam or have limited time. You get a swift, peaceful cruise along the Nehru Trophy race track and into authentic residential village canals.
+              <strong>2 Hours (₹2,000 per boat, up to 6 guests):</strong> Suitable if you have limited time and want a peaceful ride along the Nehru Trophy race track and village canals.
             </p>
             <p>
-              <strong>3 Hours (₹3,000 - Recommended):</strong> Our most booked ride. It gives you enough time to venture deep into narrow, palm-canopied canals, observe coir spinning, and still sail out onto the vast, open waters of Vembanad Lake for the cooling breeze.
+              <strong>3 Hours (₹3,000 per boat, up to 6 guests):</strong> Time to enter narrow, palm-shaded canals and cruise out onto open Vembanad Lake.
             </p>
             <p>
-              <strong>4 Hours (₹4,000):</strong> The definitive experience for photographers, birdwatchers, and slow travelers. It reaches the remote below-sea-level paddy fields of Kuttanad and quiet water lily lagoons that short cruises never reach.
+              <strong>4 Hours (₹4,000 per boat, up to 6 guests):</strong> Extended route reaching remote Kainakary waterways, below-sea-level Kuttanad paddy fields, and water lily lagoons.
             </p>
           </div>
         </div>
@@ -52,16 +52,16 @@ export default function SeoTextSection({ onNavigate }) {
           </h3>
           <div className="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
             <p>
-              Unlike commercial sightseeing ferries, our pricing is strictly <strong>per boat</strong>, which makes it exceptionally affordable for couples, families, and small friend circles.
+              Pricing is strictly <strong>per boat</strong> for up to 6 guests: 2 hours ₹2,000, 3 hours ₹3,000, and 4 hours ₹4,000.
             </p>
             <p>
-              On a 2-hour cruise (₹2,000):
+              On a 2-hour ride (₹2,000 per boat):
               <br />• 2 guests = <strong>₹1,000 per person</strong>
               <br />• 4 guests = <strong>₹500 per person</strong>
-              <br />• 6 guests = <strong>₹333 per person</strong>
+              <br />• 6 guests = <strong>₹333 per person</strong> (Based on 6 guests on a 2-hour ride. Minimum charge ₹2,000 per boat.)
             </p>
             <p>
-              Children under 5 ride free. You pay just ₹1,000 in advance to lock the boat, and settle the remaining balance in cash or UPI when you arrive at the jetty.
+              A ₹1,000 advance confirms the booking by UPI (to Viswas Y, ambadyviswas7@oksbi, on behalf of Alleppey Shikara). The balance is paid at the jetty before the ride, by cash or UPI.
             </p>
           </div>
         </div>
@@ -72,40 +72,52 @@ export default function SeoTextSection({ onNavigate }) {
             <Ship className="w-5 h-5" />
           </div>
           <h3 className="text-xl font-bold text-[#004730] font-serif tracking-tight mb-3">
-            Shikara vs Houseboat: Which is Better for Day Cruising?
+            Shikara vs Houseboat: Which Suits Daytime Sightseeing?
           </h3>
           <div className="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
             <p>
-              Houseboats are large floating villas designed primarily for overnight stays. However, because of their massive size and deep hulls, they cannot enter narrow village canals and are restricted to congested commercial highways. Day houseboat rentals typically start around ₹9,000 to ₹15,000.
+              Houseboats are large vessels designed primarily for overnight stays. Because of their width and draft, they stay on wider channels and cannot pass under low village bridges.
             </p>
             <p>
-              A <strong>Shikara boat</strong> costs 70% less (starting at just ₹2,000), glides quietly with minimal diesel fumes, passes under low footbridges, and brings you directly beside village life, blooming lotus ponds, and calm shallow streams.
+              A <strong>Shikara boat</strong> starts at ₹2,000 for 2 hours (up to 6 guests), has open sides for canal views, passes under low footbridges, and reaches narrow village waterways.
             </p>
             <p>
-              For daytime sightseeing in Alleppey, a private Shikara is universally praised as the more genuine and serene experience.
+              Rides arranged through Alleppey Shikara are operated by local boat owners for private day sightseeing.
             </p>
           </div>
         </div>
 
-        {/* Card 4: How to Reach the Boarding Jetty */}
+        {/* Card 4: How to Reach the Boarding Point */}
         <div className="bg-white rounded-3xl p-7 sm:p-8 shadow-card border border-slate-200/90">
           <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
             <MapPin className="w-5 h-5" />
           </div>
           <h3 className="text-xl font-bold text-[#004730] font-serif tracking-tight mb-3">
-            How to Reach Punnamada Jetty, Alleppey
+            Boarding Point: Finishing Point, Alleppey
           </h3>
           <div className="space-y-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
             <p>
-              All our cruises depart from <strong>Jetty No. 4, Punnamada Finishing Point</strong>, Alappuzha (the historic venue of the Nehru Trophy Snake Boat Race).
+              Private rides depart from <strong>Finishing Point, Alleppey, Kerala</strong>.
             </p>
             <p>
-              • <strong>From Alleppey Railway Station (ALLP):</strong> Approx. 5.5 km (15 minutes by auto-rickshaw or taxi).
-              <br />• <strong>From Alappuzha KSRTC Bus Stand:</strong> Approx. 3 km (8 to 10 minutes).
+              • <strong>From Alleppey Railway Station (ALLP):</strong> Approx. 5.5 km to 6 km (about 15 minutes by auto-rickshaw or taxi).
+              <br />• <strong>From Alappuzha KSRTC Bus Stand:</strong> Approx. 3 km to 3.5 km (8 to 10 minutes).
               <br />• <strong>From Cochin International Airport (COK):</strong> Approx. 85 km (2 to 2.5 hours via NH 66).
             </p>
             <p>
-              The jetty features dedicated parking for private cars, clean waiting lounges, and direct boat ramp access. Exact GPS coordinates are sent to your WhatsApp immediately upon booking.
+              Exact meeting directions are sent via WhatsApp upon booking confirmation.{' '}
+              <a
+                href="/boarding-point"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate('/boarding-point');
+                  }
+                }}
+                className="font-bold text-[#163b2f] underline hover:text-emerald-700"
+              >
+                View Boarding Point guide
+              </a>
             </p>
           </div>
         </div>

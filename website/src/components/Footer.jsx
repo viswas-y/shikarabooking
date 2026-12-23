@@ -79,16 +79,16 @@ export default function Footer({ onNavigate }) {
               </span>
             </div>
 
-            {/* Tagline */}
+            {/* Tagline / Business Description */}
             <p className="text-white/95 text-xs sm:text-sm leading-relaxed max-w-md drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] font-medium">
-              Authentic private Shikara boat cruises through Alleppey backwaters. Transparent pricing, verified local captains, and instant jetty boarding.
+              {shikaraConfig.businessDescription}
             </p>
 
             {/* Direct Contact Buttons: Solid White Button Boxes with Proper Icons */}
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               {/* WhatsApp Button (White Box with Official WhatsApp Icon) */}
               <a
-                href={`https://wa.me/${whatsapp}?text=Hello%20AlleppeyShikara,%20I%20would%20like%20to%20book%20a%20private%20shikara%20ride.`}
+                href={`https://wa.me/${whatsapp}?text=Hello%20Alleppey%20Shikara,%20I%20would%20like%20to%20book%20a%20private%20shikara%20ride.`}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-white hover:bg-slate-100 text-slate-900 text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition-all transform hover:scale-105 active:scale-95"
@@ -114,12 +114,22 @@ export default function Footer({ onNavigate }) {
                 className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-white hover:bg-slate-100 text-slate-900 text-xs sm:text-sm font-extrabold shadow-md hover:shadow-lg transition-all transform hover:scale-105 active:scale-95"
               >
                 <Mail className="w-4 h-4 text-sky-600 flex-shrink-0" />
-                <span>Email</span>
+                <span>{email}</span>
               </a>
             </div>
 
-            <p className="text-[11px] text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)] flex items-center gap-1">
-              <span>Jetty: {address}</span>
+            <p className="text-[11px] text-white/85 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
+              Address: {address} • Phone: {phone} • Email: {email}
+            </p>
+            <p className="text-[11px] text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
+              {shikaraConfig.operatorDisclosure}{' '}
+              <a
+                href="/booking-policy"
+                onClick={(e) => handleLink(e, '/booking-policy')}
+                className="underline hover:text-emerald-200"
+              >
+                Booking, Cancellation &amp; Refund Policy
+              </a>
             </p>
 
           </div>
@@ -217,7 +227,7 @@ export default function Footer({ onNavigate }) {
               </ul>
             </div>
 
-            {/* Column 3: Policies */}
+            {/* Column 3: Policies & Info */}
             <div>
               <div className="text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase pb-1.5 border-b border-white/30 mb-3 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
                 Policies
@@ -225,20 +235,20 @@ export default function Footer({ onNavigate }) {
               <ul className="space-y-2 text-xs sm:text-sm text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] font-medium">
                 <li>
                   <a
-                    href="/booking-policy"
-                    onClick={(e) => handleLink(e, '/booking-policy')}
+                    href="/about"
+                    onClick={(e) => handleLink(e, '/about')}
                     className="hover:text-emerald-200 transition-colors"
                   >
-                    Booking Policy
+                    About Us
                   </a>
                 </li>
                 <li>
                   <a
-                    href="/refund-policy"
-                    onClick={(e) => handleLink(e, '/refund-policy')}
+                    href="/booking-policy"
+                    onClick={(e) => handleLink(e, '/booking-policy')}
                     className="hover:text-emerald-200 transition-colors"
                   >
-                    Refund &amp; Cancel
+                    Booking, Cancellation &amp; Refund Policy
                   </a>
                 </li>
                 <li>
@@ -270,13 +280,11 @@ export default function Footer({ onNavigate }) {
               <ul className="space-y-2 text-xs sm:text-sm text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] font-medium">
                 <li>
                   <a
-                    href={`https://wa.me/${whatsapp}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-emerald-200 transition-colors flex items-center gap-1"
+                    href="/contact"
+                    onClick={(e) => handleLink(e, '/contact')}
+                    className="hover:text-emerald-200 transition-colors"
                   >
-                    <span>Direct WhatsApp</span>
-                    <ArrowUpRight className="w-3 h-3 text-emerald-300" />
+                    Contact Details
                   </a>
                 </li>
                 <li>
@@ -284,15 +292,15 @@ export default function Footer({ onNavigate }) {
                     href={`tel:${shikaraConfig.phoneNumberClean}`}
                     className="hover:text-emerald-200 transition-colors"
                   >
-                    Call Captain
+                    {phone}
                   </a>
                 </li>
                 <li>
                   <a
                     href={`mailto:${email}`}
-                    className="hover:text-emerald-200 transition-colors"
+                    className="hover:text-emerald-200 transition-colors break-all"
                   >
-                    Email Support
+                    {email}
                   </a>
                 </li>
                 <li>
@@ -301,7 +309,7 @@ export default function Footer({ onNavigate }) {
                     onClick={(e) => handleLink(e, '/boarding-point')}
                     className="text-[11px] text-white/80 hover:text-emerald-200 transition-colors block pt-1"
                   >
-                    Boarding Point (Jetty #4)
+                    Boarding Point ({address})
                   </a>
                 </li>
               </ul>
@@ -311,7 +319,7 @@ export default function Footer({ onNavigate }) {
 
         </div>
 
-        {/* Bottom Sub-Footer Bar (Acme Style: Minimalist & Clean) */}
+        {/* Bottom Sub-Footer Bar (Clean & Transparent) */}
         <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/80 drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)]">
           
           <div className="flex items-center gap-2">
@@ -319,12 +327,12 @@ export default function Footer({ onNavigate }) {
               {shikaraConfig.brandName}
             </span>
             <span className="text-[10px] uppercase font-bold tracking-wider text-emerald-200 bg-white/15 px-2 py-0.5 rounded-full border border-white/30">
-              Government Licensed
+              Local Booking Service
             </span>
           </div>
 
           <div className="text-[11px] sm:text-xs text-center sm:text-right text-white/85">
-            &copy; {new Date().getFullYear()} {shikaraConfig.brandName}. All rights reserved. Made for Alleppey Backwaters.
+            &copy; {new Date().getFullYear()} {shikaraConfig.brandName}. Local booking service in Alleppey.
           </div>
 
         </div>

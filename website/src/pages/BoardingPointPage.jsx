@@ -17,7 +17,7 @@ import SectionHeader from '../components/SectionHeader';
 
 export default function BoardingPointPage({ onNavigate }) {
   const whatsappUrl = `https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
-    'Hello AlleppeyShikara! Please share directions and availability for Punnamada Jetty No. 4.'
+    'Hello Alleppey Shikara! Please share directions and availability for Finishing Point, Alleppey, Kerala.'
   )}`;
 
   return (
@@ -42,7 +42,7 @@ export default function BoardingPointPage({ onNavigate }) {
             Alleppey Shikara <span className="italic font-normal text-[#16A34A]">Boarding Point</span>
           </>
         }
-        subtitle={`All private cruises depart directly from ${shikaraConfig.jettyAddress} — the historic venue of the Nehru Trophy Snake Boat Race.`}
+        subtitle={`Private Shikara rides arranged through Alleppey Shikara depart from ${shikaraConfig.jettyAddress}.`}
         headingClassName="text-3xl sm:text-5xl lg:text-5xl"
         className="mb-10"
       />
@@ -56,13 +56,13 @@ export default function BoardingPointPage({ onNavigate }) {
               <span>Official Departure Stand</span>
             </span>
             <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#004730]">
-              Jetty No. 4, Punnamada Finishing Point
+              {shikaraConfig.jettyAddress}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              {shikaraConfig.jettyAddress}
+              {shikaraConfig.businessDescription}
             </p>
             <p className="text-xs text-slate-500">
-              Landmark: <strong>Nehru Trophy Finishing Point</strong>. Exact Google Maps GPS pins are sent directly to your WhatsApp upon advance payment.
+              Exact meeting location pin is shared via WhatsApp after your ₹1,000 advance confirms the booking.
             </p>
           </div>
 
@@ -92,11 +92,11 @@ export default function BoardingPointPage({ onNavigate }) {
           </div>
           <div className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
             <ShieldCheck className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
-            <span>Your licensed captain welcomes you at the stand with certified life jackets for all passengers.</span>
+            <span>{shikaraConfig.operatorDisclosure} Life jackets are provided onboard.</span>
           </div>
           <div className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
             <Clock className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
-            <span>Pay the remaining balance (total fare minus ₹1,000 advance) in cash or UPI at check-in.</span>
+            <span>Balance is paid {shikaraConfig.pricing.balancePaymentText}.</span>
           </div>
         </div>
       </div>
@@ -198,8 +198,21 @@ export default function BoardingPointPage({ onNavigate }) {
             className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-[#163b2f]"
           >
             <Phone className="w-3.5 h-3.5" />
-            <span>Call Captain: {shikaraConfig.phoneFormatted}</span>
+            <span>Phone: {shikaraConfig.phoneFormatted}</span>
           </a>
+          <span className="text-[11px] text-slate-500 text-right">
+            {shikaraConfig.operatorDisclosure}{' '}
+            <a
+              href="/booking-policy"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/booking-policy');
+              }}
+              className="underline text-[#163b2f] font-semibold"
+            >
+              Booking, Cancellation &amp; Refund Policy
+            </a>
+          </span>
         </div>
       </div>
     </div>

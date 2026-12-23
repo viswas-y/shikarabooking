@@ -33,7 +33,7 @@ export default function PricePage({ onNavigate }) {
         }
         subtitle={
           <>
-            Our prices are strictly <strong>per boat</strong>, not per person. A private Shikara comes with an experienced captain, full fuel, and life jackets for up to 6 guests included.
+            Pricing is strictly <strong>per boat</strong>, up to 6 guests: 2 hours ₹2,000, 3 hours ₹3,000, 4 hours ₹4,000. Rides are operated by local boat owners with captain, fuel, and life jackets included.
           </>
         }
         headingClassName="text-3xl sm:text-5xl lg:text-5xl"
@@ -62,11 +62,6 @@ export default function PricePage({ onNavigate }) {
                   <td className="py-4 font-bold text-slate-900">
                     <div className="flex items-center gap-2">
                       <span>{ride.durationLabel}</span>
-                      {ride.isPopular && (
-                        <span className="text-[10px] uppercase font-bold tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full">
-                          Popular
-                        </span>
-                      )}
                     </div>
                     <span className="text-xs text-slate-500 font-normal block">{ride.name}</span>
                   </td>
@@ -118,6 +113,11 @@ export default function PricePage({ onNavigate }) {
                   <strong className="text-emerald-700">₹{Math.round(ride.basePrice / 6)} / person</strong>
                 </li>
               </ul>
+              {ride.durationHours === 2 && (
+                <p className="text-[10px] text-slate-500 mt-2 leading-snug">
+                  {shikaraConfig.pricing.perPersonClarification}
+                </p>
+              )}
             </div>
           ))}
         </div>
@@ -132,15 +132,15 @@ export default function PricePage({ onNavigate }) {
         <ul className="space-y-2.5 text-xs sm:text-sm leading-relaxed">
           <li className="flex items-start gap-2">
             <Check className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
-            <span><strong>₹1,000 Advance to Reserve:</strong> Paid securely via Google Pay, PhonePe, UPI, or bank transfer to hold the boat and captain for your date and time.</span>
+            <span><strong>₹1,000 Advance Confirms Booking:</strong> {shikaraConfig.upi.paymentText}</span>
           </li>
           <li className="flex items-start gap-2">
             <Check className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
-            <span><strong>Balance Paid at Check-in:</strong> The remaining balance is paid directly in cash or UPI when you arrive at Punnamada Boarding Jetty.</span>
+            <span><strong>Balance Payment:</strong> The balance is paid {shikaraConfig.pricing.balancePaymentText} at {shikaraConfig.jettyAddress}.</span>
           </li>
           <li className="flex items-start gap-2">
             <Check className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
-            <span><strong>Free Rescheduling:</strong> Free date/time rescheduling up to 24 hours prior to departure.</span>
+            <span><strong>Cancellation &amp; Refunds:</strong> Full refund for cancellations more than 24 hours before the ride, rain/weather cancellations, or operator cancellations. Refunds are sent by UPI {shikaraConfig.pricing.refundTimelineText}.</span>
           </li>
         </ul>
       </div>
@@ -148,10 +148,10 @@ export default function PricePage({ onNavigate }) {
       {/* Call to Action */}
       <div className="text-center bg-white rounded-3xl p-8 border border-slate-200 shadow-card">
         <h3 className="text-2xl font-bold font-serif text-[#004730] mb-2">
-          Ready to Book Your Private Shikara?
+          Ready to Book a Private Shikara?
         </h3>
         <p className="text-xs sm:text-sm text-slate-500 mb-6 max-w-md mx-auto">
-          Send your date and preferred duration on WhatsApp for instant confirmation.
+          Send your date and preferred duration on WhatsApp or call to check availability.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
@@ -170,6 +170,19 @@ export default function PricePage({ onNavigate }) {
             <span>Call {shikaraConfig.phoneFormatted}</span>
           </a>
         </div>
+        <p className="text-xs text-slate-500 mt-4">
+          {shikaraConfig.operatorDisclosure}{' '}
+          <a
+            href="/booking-policy"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/booking-policy');
+            }}
+            className="underline font-semibold text-[#163b2f] hover:text-emerald-700"
+          >
+            Booking, Cancellation &amp; Refund Policy
+          </a>
+        </p>
       </div>
 
     </div>

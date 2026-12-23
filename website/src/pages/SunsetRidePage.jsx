@@ -31,7 +31,7 @@ export default function SunsetRidePage({ onNavigate }) {
             <span className="italic font-normal text-[#16A34A]">Sunset</span> Shikara Ride in Alleppey
           </>
         }
-        subtitle="The most breathtaking backwater journey of the day. Watch the tropical sun set over the vast, calm waters of Vembanad Lake from the cushioned comfort of your private wooden boat."
+        subtitle="Evening backwater cruise across village canals and Vembanad Lake from the comfort of a private wooden boat."
         headingClassName="text-3xl sm:text-5xl lg:text-5xl"
         className="mb-10"
       />
@@ -39,7 +39,7 @@ export default function SunsetRidePage({ onNavigate }) {
       {/* Highlights Box */}
       <div className="bg-white rounded-3xl p-6 sm:p-9 shadow-card border border-slate-200/90 mb-10 space-y-6">
         <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#004730]">
-          Why the Sunset Ride is Our Most Loved Experience:
+          Sunset Cruise Highlights:
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-600">
           <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/80">
@@ -65,9 +65,21 @@ export default function SunsetRidePage({ onNavigate }) {
           <div>
             <span className="text-xs uppercase font-bold text-slate-400">Available Sunset Options:</span>
             <div className="text-base font-bold text-slate-900 mt-0.5">
-              3 Hours (₹3,000) • 4 Hours (₹4,000)
+              2 Hours (₹2,000) • 3 Hours (₹3,000) • 4 Hours (₹4,000) per boat (up to 6 guests)
             </div>
-            <span className="text-xs text-slate-500">Includes private boat, captain, fuel &amp; life jackets</span>
+            <span className="text-xs text-slate-500 block mt-0.5">
+              {shikaraConfig.operatorDisclosure}{' '}
+              <a
+                href="/booking-policy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/booking-policy');
+                }}
+                className="underline font-semibold text-[#163b2f] hover:text-emerald-700"
+              >
+                Booking, Cancellation &amp; Refund Policy
+              </a>
+            </span>
           </div>
 
           <a

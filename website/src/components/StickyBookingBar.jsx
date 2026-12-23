@@ -8,30 +8,30 @@ export default function StickyBookingBar({ selectedRide, onOpenBookingWidget, on
 
   const ride = selectedRide || shikaraConfig.rides[1];
 
-  // Animated step-by-step messages from Chikku
+  // Step-by-step transparent booking info from Chikku
   const CHIKKU_MESSAGES = [
     {
-      badge: "CHIKKU",
+      badge: "INFO",
       badgeColor: "bg-amber-400 text-slate-950",
-      text: "Hi, I'm Chikku!",
+      text: "Alleppey Shikara",
       icon: "👋",
     },
     {
-      badge: "OFFER",
+      badge: "ADVANCE",
       badgeColor: "bg-emerald-500 text-white",
-      text: "Pay ₹1,000 to hold boat!",
+      text: "₹1,000 advance confirms",
       icon: "🚤",
     },
     {
-      badge: "DIRECT DEAL",
+      badge: "BOAT RATE",
       badgeColor: "bg-emerald-500 text-white",
-      text: `Private ride ₹${ride.basePrice.toLocaleString('en-IN')}`,
+      text: `₹${ride.basePrice.toLocaleString('en-IN')} per boat`,
       icon: "✨",
     },
     {
-      badge: "NO RISK",
+      badge: "BALANCE",
       badgeColor: "bg-sky-500 text-white",
-      text: "Balance at jetty check-in!",
+      text: "Cash or UPI at jetty",
       icon: "🛡️",
     }
   ];
@@ -75,7 +75,7 @@ export default function StickyBookingBar({ selectedRide, onOpenBookingWidget, on
   if (!isVisible || isDismissed) return null;
 
   const whatsappUrl = `https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
-    `Hello AlleppeyShikara! I saw your direct offer for the *${ride.durationLabel} (${ride.name})* at ₹${ride.basePrice}. Please confirm availability.`
+    `Hello Alleppey Shikara! I would like to enquire about the ${ride.durationLabel} (${ride.name}) at ₹${ride.basePrice} per boat.`
   )}`;
 
   const handleDetailsClick = () => {
@@ -151,17 +151,26 @@ export default function StickyBookingBar({ selectedRide, onOpenBookingWidget, on
             </div>
           </div>
 
-          {/* Offer & Speech Message */}
+          {/* Selected Ride & Operator Disclosure */}
           <div className="min-w-0">
-            {/* Offer Tag Badge */}
-            <div className="flex items-center gap-1.5 mb-0.5">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide">
-                <Sparkles className="w-3 h-3 text-emerald-700" />
-                <span>CHIKKU'S DIRECT DEAL</span>
+            {/* Tag Badge */}
+            <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wide">
+                <ShieldCheck className="w-3 h-3 text-emerald-700" />
+                <span>Local Boat Owners</span>
               </span>
-              <span className="hidden sm:inline-block text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
-                Pay ₹1,000 to hold
-              </span>
+              <a
+                href="/booking-policy"
+                onClick={(e) => {
+                  if (onNavigate) {
+                    e.preventDefault();
+                    onNavigate('/booking-policy');
+                  }
+                }}
+                className="text-[10px] sm:text-[11px] font-semibold text-[#163b2f] underline hover:text-emerald-700"
+              >
+                Policy
+              </a>
             </div>
 
             {/* Selected Ride info */}
@@ -173,11 +182,7 @@ export default function StickyBookingBar({ selectedRide, onOpenBookingWidget, on
               <span className="text-sm sm:text-base font-extrabold text-[#163b2f] font-sans">
                 ₹{ride.basePrice.toLocaleString('en-IN')}
               </span>
-              <span>/ private boat</span>
-              <span className="hidden md:inline">•</span>
-              <span className="hidden md:inline text-slate-500">Up to 6 guests</span>
-              <span className="hidden lg:inline">•</span>
-              <span className="hidden lg:inline text-emerald-700 font-medium">Balance at jetty</span>
+              <span>/ boat (up to 6 guests)</span>
             </div>
           </div>
 

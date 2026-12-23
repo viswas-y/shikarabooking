@@ -55,10 +55,10 @@ export default function ShikaraVsHouseboatPage({ onNavigate }) {
               <tr>
                 <td className="py-4 font-bold text-slate-900">Day Rental Cost</td>
                 <td className="py-4 px-3 bg-emerald-50/30 font-bold text-emerald-800">
-                  ₹2,000 – ₹4,000 total (70% cheaper)
+                  2h ₹2,000, 3h ₹3,000, 4h ₹4,000 per boat (up to 6 guests)
                 </td>
                 <td className="py-4 px-3 text-slate-600">
-                  ₹9,000 – ₹16,000+ for day cruise
+                  Typically higher (full-day / overnight packages)
                 </td>
               </tr>
               <tr>
@@ -105,18 +105,18 @@ export default function ShikaraVsHouseboatPage({ onNavigate }) {
       {/* Summary Advice */}
       <div className="bg-slate-50 border border-slate-200 rounded-3xl p-7 sm:p-9 mb-10 text-slate-700">
         <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#004730] mb-3">
-          Our Recommendation:
+          How to Choose:
         </h2>
         <p className="text-xs sm:text-sm leading-relaxed mb-3">
           If you are looking to <strong>sleep overnight on the backwaters</strong> with a bedroom, AC, and a cook, choose a houseboat.
         </p>
         <p className="text-xs sm:text-sm leading-relaxed">
-          If you want a <strong>2 to 4-hour daytime cruise</strong> to actually see traditional Kerala village life, palm tree canopies, coir weaving, and the open lake at a fraction of the cost, a <strong>private Shikara is undeniably the superior choice</strong>.
+          If you want a <strong>2 to 4-hour daytime cruise</strong> through narrow village canals and open lake waters at per-boat rates starting at ₹2,000 (up to 6 guests), a private Shikara arranged with local boat owners suits daytime sightseeing.
         </p>
       </div>
 
       {/* CTA */}
-      <div className="text-center">
+      <div className="text-center space-y-2.5">
         <a
           href={whatsappUrl}
           target="_blank"
@@ -126,6 +126,19 @@ export default function ShikaraVsHouseboatPage({ onNavigate }) {
           <span>Book Your Private Shikara on WhatsApp</span>
           <ArrowRight className="w-4 h-4" />
         </a>
+        <p className="text-xs text-slate-600">
+          Rides operated by local boat owners.{' '}
+          <a
+            href="/booking-policy"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/booking-policy');
+            }}
+            className="text-emerald-800 font-semibold underline hover:text-emerald-950"
+          >
+            Booking, Cancellation &amp; Refund Policy
+          </a>
+        </p>
       </div>
 
     </div>

@@ -492,7 +492,7 @@ export default function ShikaraDetails({ shikara, settings }) {
                 'Plush, deep-cushioned seating & backrests',
                 'Natural woven bamboo roll-up weather blinds',
                 'Certified adult & child life jackets for all',
-                'Experienced licensed local captain & guide',
+                'Local captain for canal navigation',
                 'Ultra-silent, eco-compliant four-stroke engine',
                 'Complimentary bottled spring water & tender coconut',
                 'Binoculars available for bird watching',

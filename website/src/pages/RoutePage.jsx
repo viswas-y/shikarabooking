@@ -27,7 +27,7 @@ export default function RoutePage({ onNavigate }) {
             Alleppey Shikara <span className="italic font-normal text-[#16A34A]">Routes</span> &amp; Canal Map
           </>
         }
-        subtitle="All our rides depart from Jetty No. 4, Punnamada. All rides share the same classic starting route, and each extra hour ventures deeper into secluded waterways."
+        subtitle="Private Shikara rides arranged through Alleppey Shikara depart from Finishing Point, Alleppey, Kerala and extend further along the waterways depending on ride duration."
         headingClassName="text-3xl sm:text-5xl lg:text-5xl"
         className="mb-10"
       />
@@ -56,7 +56,7 @@ export default function RoutePage({ onNavigate }) {
           </div>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#163b2f] flex-shrink-0" />
-            <span className="font-semibold">Departs from Punnamada Finishing Point</span>
+            <span className="font-semibold">Departs from {shikaraConfig.jettyAddress}</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-600 flex-shrink-0" />

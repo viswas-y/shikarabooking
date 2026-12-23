@@ -1,11 +1,12 @@
 import React, { useState, useId } from 'react';
-import { Calendar, Clock, Users, ArrowRight, ShieldCheck, Check, Phone, Zap } from 'lucide-react';
+import { Calendar, Clock, Users, ArrowRight, ShieldCheck, Phone, CreditCard } from 'lucide-react';
 import { shikaraConfig, calculateRidePrice } from '../config/shikaraConfig';
 import SectionHeader from './SectionHeader';
 
 export default function BookingWidget({ 
   selectedDuration = 3, 
   onDurationChange,
+  onNavigate,
   id = "booking-widget" 
 }) {
   const todayStr = new Date().toISOString().split('T')[0];
@@ -62,7 +63,7 @@ export default function BookingWidget({
               Configure Your <span className="italic font-normal text-[#16A34A]">Private Shikara</span> Ride
             </>
           }
-          subtitle="Pay a small ₹1,000 advance to hold the boat. Balance paid directly at check-in at the jetty."
+          subtitle="A ₹1,000 advance confirms the booking. Balance is paid at the jetty before the ride, by cash or UPI."
           as="h3"
           headingClassName="text-2xl sm:text-3xl lg:text-4xl"
           className="mb-8"
@@ -87,10 +88,8 @@ export default function BookingWidget({
                       : 'border-slate-200 hover:border-slate-300 bg-white'
                   }`}
                 >
-                  {ride.isPopular && (
-                    <span className="absolute -top-2.5 right-3 text-[10px] uppercase font-bold tracking-wider text-amber-800 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full shadow-xs">
-                      Most Popular
-                    </span>
+                  {ride.durationLabel && (
+                    <span className="sr-only">{ride.durationLabel}</span>
                   )}
                   <div className="flex items-center justify-between mb-1">
                     <span className="font-bold text-base text-slate-900 font-sans">
@@ -221,13 +220,13 @@ export default function BookingWidget({
           {/* Payment Terms Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 text-xs">
             <div className="flex items-center justify-between bg-white/80 p-3 rounded-xl border border-slate-200/70">
-              <span className="text-slate-600 font-medium">Advance to hold boat:</span>
+              <span className="text-slate-600 font-medium">Advance to confirm:</span>
               <span className="font-extrabold text-slate-900 text-sm">
                 ₹{calculation.advanceAmount.toLocaleString('en-IN')}
               </span>
             </div>
             <div className="flex items-center justify-between bg-white/80 p-3 rounded-xl border border-slate-200/70">
-              <span className="text-slate-600 font-medium">Balance at jetty check-in:</span>
+              <span className="text-slate-600 font-medium">Balance at jetty (cash/UPI):</span>
               <span className="font-extrabold text-emerald-700 text-sm">
                 ₹{calculation.balanceAtJetty.toLocaleString('en-IN')}
               </span>
@@ -236,7 +235,7 @@ export default function BookingWidget({
 
           {/* Per-person split examples for 2, 4, 6 guests */}
           <div className="mt-3 pt-3 border-t border-slate-200/60 flex flex-wrap items-center justify-between text-[11px] text-slate-500 gap-2">
-            <span>Per-person split examples:</span>
+            <span>Per-person split examples ({durationHours === 2 ? shikaraConfig.pricing.perPersonClarification : 'up to 6 guests base fare'}):</span>
             <div className="flex items-center gap-3 font-semibold text-slate-700">
               <span>2 guests: ₹{calculation.perPersonFor2} each</span>
               <span>•</span>
@@ -244,6 +243,12 @@ export default function BookingWidget({
               <span>•</span>
               <span>6 guests: ₹{calculation.perPersonFor6} each</span>
             </div>
+          </div>
+
+          {/* Required UPI Advance Disclosure */}
+          <div className="mt-3 pt-3 border-t border-slate-200/60 text-xs text-slate-800 flex items-start gap-2">
+            <CreditCard className="w-4 h-4 text-[#163b2f] shrink-0 mt-0.5" />
+            <span>{shikaraConfig.upi.paymentText}</span>
           </div>
 
         </div>
@@ -265,7 +270,7 @@ export default function BookingWidget({
             <ArrowRight className="w-4 h-4" />
           </a>
 
-          {/* Secondary Button: Call Captain */}
+          {/* Secondary Button: Call */}
           <a
             href={`tel:${shikaraConfig.phoneNumberClean}`}
             className="w-full sm:w-auto py-4 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center gap-2 transition-all"
@@ -276,18 +281,24 @@ export default function BookingWidget({
 
         </div>
 
-        {/* Urgency & Trust Guarantee Footer */}
-        <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center sm:text-left">
-          <span className="text-amber-800 font-semibold flex items-center justify-center sm:justify-start gap-1">
-            <Zap className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
-            <span>{shikaraConfig.pricing.urgencyNotice}</span>
+        {/* Operator & Policy Footer */}
+        <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600 text-center sm:text-left">
+          <span className="font-medium">
+            {shikaraConfig.operatorDisclosure}
           </span>
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1 text-emerald-700 font-medium">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Free cancellation up to 24h</span>
-            </span>
-          </div>
+          <a
+            href="/booking-policy"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('/booking-policy');
+              }
+            }}
+            className="inline-flex items-center gap-1 text-[#163b2f] font-bold underline hover:text-emerald-700"
+          >
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>Booking, Cancellation &amp; Refund Policy</span>
+          </a>
         </div>
 
       </div>

@@ -1,36 +1,23 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Sparkles, ChevronLeft, ChevronRight, Star, ArrowUpRight, MapPin, CheckCircle2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowUpRight, MapPin, CheckCircle2 } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
 import SectionHeader from './SectionHeader';
 
-const SNOWFLAKES = [
-  { left: '4%', size: 17, sway: '6px', duration: '3.4s', delay: '0s' },
-  { left: '12%', size: 22, sway: '-8px', duration: '4.1s', delay: '1.2s' },
-  { left: '22%', size: 13, sway: '5px', duration: '3.2s', delay: '0.5s' },
-  { left: '33%', size: 17, sway: '-6px', duration: '4.4s', delay: '2.0s' },
-  { left: '44%', size: 22, sway: '8px', duration: '3.6s', delay: '0.3s' },
-  { left: '55%', size: 13, sway: '-5px', duration: '3.9s', delay: '1.6s' },
-  { left: '65%', size: 17, sway: '7px', duration: '3.3s', delay: '0.9s' },
-  { left: '75%', size: 22, sway: '-7px', duration: '4.2s', delay: '2.3s' },
-  { left: '85%', size: 14, sway: '5px', duration: '3.5s', delay: '0.7s' },
-  { left: '94%', size: 17, sway: '-6px', duration: '4.0s', delay: '1.4s' },
-];
-
 const RIDE_HIGHLIGHTS = {
   2: {
-    idealFor: 'Short Trips • No Sharing Private Boat',
+    idealFor: 'Short Trips • Private Boat (Up to 6 Guests)',
     route: 'Punnamada Lake & Narrow Village Canals',
-    includes: 'Captain & Fuel included • ₹2,000 full boat',
+    includes: '2 hours ₹2,000 per boat • Captain & fuel included',
   },
   3: {
-    idealFor: 'Couples & Sunsets • No Sharing Private Boat',
-    route: 'Village Canals, Vembanad Lake & Sunset',
-    includes: 'Captain, Fuel & Tea Stop • ₹3,000 full boat',
+    idealFor: 'Canals & Lake • Private Boat (Up to 6 Guests)',
+    route: 'Village Canals & Open Vembanad Lake',
+    includes: '3 hours ₹3,000 per boat • Captain & fuel included',
   },
   4: {
-    idealFor: 'Full Explorer • No Sharing Private Boat',
+    idealFor: 'Extended Route • Private Boat (Up to 6 Guests)',
     route: 'Kainakary, Paddy Fields & Water Lilies',
-    includes: 'Captain, Fuel & Lunch Stop • ₹4,000 full boat',
+    includes: '4 hours ₹4,000 per boat • Captain & fuel included',
   },
 };
 
@@ -223,15 +210,6 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                 }`}
               >
                 <span>{ride.durationLabel}</span>
-                {ride.isPopular && (
-                  <span
-                    className={`text-[9px] px-1.5 py-0.2 rounded-full uppercase tracking-wider font-extrabold ${
-                      isSelected ? 'bg-amber-400 text-slate-950' : 'bg-amber-100 text-amber-800'
-                    }`}
-                  >
-                    Popular
-                  </span>
-                )}
               </button>
             );
           })}
@@ -269,12 +247,11 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
             : [{ url: ride.imageUrl, title: ride.name }];
           const activePhotoIdx = (photoSteps[ride.id] || 0) % photosList.length;
           const isActiveCard = currentIndex === idx;
-          const perPersonRate = Math.round(ride.basePrice / 6);
-          const badgeLabel = ride.durationHours === 3 ? 'Top rated' : 'Private Boat';
+          const badgeLabel = 'Private Boat';
           const highlights = RIDE_HIGHLIGHTS[ride.durationHours] || {
             idealFor: 'Alleppey Backwaters • Private Boat',
             route: ride.shortDescription,
-            includes: `Captain & Fuel included • ₹${ride.basePrice.toLocaleString('en-IN')} full boat`,
+            includes: `Captain & Fuel included • ₹${ride.basePrice.toLocaleString('en-IN')} per boat`,
           };
 
           return (
@@ -322,15 +299,22 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                   </div>
                 </div>
 
-                {/* Row 4: Price (Left) + Black Pill CTA with White Arrow Circle (Right) */}
+                {/* Row 4: Price (Left) + Pill CTA (Right) */}
                 <div className="mt-4 pt-1 flex items-center justify-between gap-3">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-lg sm:text-[19px] font-semibold text-slate-900 tracking-tight">
-                      ₹{perPersonRate.toLocaleString('en-IN')}
-                    </span>
-                    <span className="text-xs sm:text-sm text-slate-500 font-normal">
-                      / person
-                    </span>
+                  <div>
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-lg sm:text-[19px] font-semibold text-slate-900 tracking-tight">
+                        ₹{ride.basePrice.toLocaleString('en-IN')}
+                      </span>
+                      <span className="text-xs sm:text-sm text-slate-500 font-normal">
+                        / boat (up to 6 guests)
+                      </span>
+                    </div>
+                    {ride.durationHours === 2 && (
+                      <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">
+                        ₹333 per person — Based on 6 guests on a 2-hour ride. Minimum charge ₹2,000 per boat.
+                      </p>
+                    )}
                   </div>
 
                   <button
@@ -347,9 +331,27 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                     </span>
                   </button>
                 </div>
+
+                {/* Operator & Policy Disclosure near each card booking CTA */}
+                <div className="mt-2.5 text-[10px] text-slate-500 flex flex-wrap items-center justify-between gap-1">
+                  <span>{shikaraConfig.operatorDisclosure}</span>
+                  <a
+                    href="/booking-policy"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('/booking-policy');
+                      }
+                    }}
+                    className="underline text-[#163b2f] hover:text-emerald-700 font-medium"
+                  >
+                    Booking, Cancellation &amp; Refund Policy
+                  </a>
+                </div>
               </div>
 
-              {/* 2. Bottom Flush Rounded-Top Photo with Top Dots + Frosted Tags + Rating */}
+              {/* 2. Bottom Flush Rounded-Top Photo with Top Dots + Frosted Tags */}
               <div className="relative w-full h-[235px] sm:h-[250px] shrink-0 rounded-t-[20px] overflow-hidden bg-slate-900">
                 {photosList.map((photo, pIdx) => {
                   const isCurrentPhoto = pIdx === activePhotoIdx;
@@ -390,10 +392,10 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                   </div>
                 )}
 
-                {/* Bottom gradient for frosted tags & rating legibility */}
+                {/* Bottom gradient for frosted tags legibility */}
                 <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 via-black/20 to-transparent pointer-events-none" />
 
-                {/* Bottom Overlay Row: Frosted Feature Pills (Left) + Star Rating (Right) */}
+                {/* Bottom Overlay Row: Frosted Feature Pills */}
                 <div className="absolute bottom-3 inset-x-3.5 flex items-center justify-between gap-2 z-10">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span className="px-2.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-[11px] font-medium border border-white/15">
@@ -403,11 +405,6 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
                       Life Jackets
                     </span>
                   </div>
-
-                  <div className="inline-flex items-center gap-1 text-xs font-semibold text-white shrink-0 drop-shadow-xs">
-                    <Star className="w-3.5 h-3.5 fill-white text-white" />
-                    <span>{ride.rating || '4.9'}</span>
-                  </div>
                 </div>
               </div>
             </article>
@@ -415,41 +412,23 @@ export default function RideSelector({ onSelectDuration, onNavigate }) {
         })}
       </div>
 
-      {/* Animated Seasonal Booking Offer Pill (centered between Rides & Gallery) */}
-      <div className="mt-7 sm:mt-9 flex justify-center px-4">
-        <a
-          href="#booking-widget"
-          className="relative overflow-hidden inline-flex items-center justify-center gap-2 sm:gap-2.5 bg-gradient-to-r from-[#0a2d4a]/95 to-[#0e5478]/95 backdrop-blur-[10px] px-4 sm:px-6 py-2.5 rounded-2xl sm:rounded-full border border-[#1a7aad]/40 shadow-[0_0_20px_rgba(14,84,120,0.35)] hover:shadow-[0_0_28px_rgba(14,84,120,0.6)] transition-all duration-300 hover:scale-[1.01] max-w-[94vw] sm:max-w-fit mx-auto text-center"
-        >
-          {SNOWFLAKES.map((flake, i) => (
-            <svg
-              key={i}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="white"
-              strokeWidth="2"
-              strokeLinecap="round"
-              className="absolute top-0 pointer-events-none"
-              style={{
-                left: flake.left,
-                width: `${flake.size}px`,
-                height: `${flake.size}px`,
-                '--sway': flake.sway,
-                animation: `snowfall ${flake.duration} linear ${flake.delay} infinite`,
-              }}
-              aria-hidden="true"
-            >
-              <path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 2l-2.5 2.5M12 2l2.5 2.5M12 22l-2.5-2.5M12 22l2.5-2.5M3.3 7l3.4-.5M3.3 7l.9 3.3M20.7 17l-3.4.5M20.7 17l-.9-3.3M3.3 17l3.4.5M3.3 17l.9-3.3M20.7 7l-3.4-.5M20.7 7l-.9 3.3" />
-            </svg>
-          ))}
-
-          <Sparkles className="w-4 h-4 text-yellow-300 animate-pulse relative z-10 shrink-0" />
-          <span className="text-white font-medium tracking-wide text-xs sm:text-sm drop-shadow-md relative z-10 leading-snug">
-            Winter is Coming:{' '}
-            <span className="font-bold">Book now &amp; hold for just ₹1,000.</span>{' '}
-            <span className="block sm:inline">Pay balance at check-in.</span>
-          </span>
-        </a>
+      {/* Clear Booking & Operator Notice below Ride Cards */}
+      <div className="mt-6 sm:mt-8 flex justify-center px-4">
+        <p className="text-xs sm:text-sm text-slate-600 text-center max-w-2xl leading-relaxed bg-white border border-slate-200/90 rounded-2xl px-5 py-3 shadow-xs">
+          {shikaraConfig.pricing.policyNotice}{' '}
+          <a
+            href="/booking-policy"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('/booking-policy');
+              }
+            }}
+            className="font-bold text-[#163b2f] underline hover:text-emerald-700"
+          >
+            Booking, Cancellation &amp; Refund Policy
+          </a>
+        </p>
       </div>
     </section>
   );

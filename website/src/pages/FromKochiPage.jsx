@@ -31,7 +31,7 @@ export default function FromKochiPage({ onNavigate }) {
             Shikara Ride <span className="italic font-normal text-[#16A34A]">from Kochi</span>: Complete Day Trip Guide
           </>
         }
-        subtitle="Alleppey is situated just 55 km to 85 km south of Cochin (Fort Kochi / Ernakulam). A private Shikara ride is the top-rated day excursion for travelers staying in Kochi."
+        subtitle="Alleppey is located south of Kochi (Fort Kochi / Ernakulam). Travelers visiting for a day trip can arrange private 2, 3, or 4-hour Shikara rides from Finishing Point, Alleppey, Kerala."
         headingClassName="text-3xl sm:text-5xl lg:text-5xl"
         className="mb-10"
       />
@@ -50,7 +50,7 @@ export default function FromKochiPage({ onNavigate }) {
           <ul className="space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
             <li>• <strong>Distance:</strong> ~55 km from Fort Kochi / 85 km from Kochi Airport.</li>
             <li>• <strong>Driving Time:</strong> Approx. 1 hour 30 mins via coastal NH 66 highway.</li>
-            <li>• <strong>Parking:</strong> Secure, ample parking right at Punnamada Finishing Point Jetty.</li>
+            <li>• <strong>Parking:</strong> Parking available at Finishing Point, Alleppey.</li>
           </ul>
         </div>
 
@@ -82,7 +82,7 @@ export default function FromKochiPage({ onNavigate }) {
             <strong>07:30 AM:</strong> Depart Fort Kochi or Ernakulam hotel by taxi or train.
           </div>
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <strong>09:30 AM:</strong> Arrive at Punnamada Jetty No. 4; meet your captain and board your private Shikara.
+            <strong>09:30 AM:</strong> Arrive at {shikaraConfig.jettyAddress}; meet the local boat operator and board your private Shikara.
           </div>
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
             <strong>09:30 AM – 12:30 PM:</strong> 3-Hour cruise through village canals and Vembanad Lake.
@@ -97,7 +97,7 @@ export default function FromKochiPage({ onNavigate }) {
       </div>
 
       {/* WhatsApp CTA */}
-      <div className="text-center">
+      <div className="text-center space-y-2.5">
         <a
           href={whatsappUrl}
           target="_blank"
@@ -107,6 +107,19 @@ export default function FromKochiPage({ onNavigate }) {
           <span>Plan Your Kochi Day Trip on WhatsApp</span>
           <ArrowRight className="w-4 h-4" />
         </a>
+        <p className="text-xs text-slate-500">
+          {shikaraConfig.operatorDisclosure}{' '}
+          <a
+            href="/booking-policy"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/booking-policy');
+            }}
+            className="underline font-semibold text-[#163b2f] hover:text-emerald-700"
+          >
+            Booking, Cancellation &amp; Refund Policy
+          </a>
+        </p>
       </div>
 
     </div>

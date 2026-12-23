@@ -31,7 +31,7 @@ export default function TimingsPage({ onNavigate }) {
             Shikara Ride <span className="italic font-normal text-[#16A34A]">Timings</span> in Alleppey
           </>
         }
-        subtitle="Choosing the right departure time transforms your backwater experience. Here is an honest breakdown of our 4 daily departure slots."
+        subtitle="Breakdown of the 4 daily departure slots arranged with local boat owners from Finishing Point, Alleppey, Kerala."
         headingClassName="text-3xl sm:text-5xl lg:text-5xl"
         className="mb-10"
       />
@@ -57,10 +57,10 @@ export default function TimingsPage({ onNavigate }) {
               </p>
             </div>
 
-            <div className="flex-shrink-0">
+            <div className="flex-shrink-0 flex flex-col items-start md:items-end gap-1.5">
               <a
                 href={`https://wa.me/${shikaraConfig.whatsappNumber}?text=${encodeURIComponent(
-                  `Hello AlleppeyShikara! I would like to book the ${slot.label} slot. Please let me know if it is open.`
+                  `Hello Alleppey Shikara! I would like to book the ${slot.label} slot. Please let me know if it is available.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -69,6 +69,19 @@ export default function TimingsPage({ onNavigate }) {
                 <span>Reserve {slot.time}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
+              <span className="text-[10px] text-slate-500">
+                {shikaraConfig.operatorDisclosure}{' '}
+                <a
+                  href="/booking-policy"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/booking-policy');
+                  }}
+                  className="underline text-[#163b2f]"
+                >
+                  Policy
+                </a>
+              </span>
             </div>
           </div>
         ))}
@@ -80,9 +93,9 @@ export default function TimingsPage({ onNavigate }) {
           Local Boatman Tips for Best Timings:
         </h2>
         <ul className="space-y-3 text-xs sm:text-sm leading-relaxed">
-          <li>• <strong>Sunrise (6:00 AM):</strong> Best for peace, morning mist, glassy calm waters, and rare migratory kingfishers and cormorants. Zero boat traffic.</li>
-          <li>• <strong>Sunset (3:30 PM):</strong> Most romantic slot. Cool afternoon breeze picking up across Vembanad Lake, with orange and violet sunset reflections. Highly recommended to book at least 2 days ahead.</li>
-          <li>• <strong>Midday (12:00 PM):</strong> Best paired with an authentic Kerala village lunch stop or toddy shop visit. All Shikaras have thick UV-protective canopies to keep you cool and shaded.</li>
+          <li>• <strong>Sunrise (6:00 AM):</strong> Morning mist, calm waters, and birdwatching with quieter canals.</li>
+          <li>• <strong>Sunset (3:30 PM):</strong> Cooler evening breeze and golden hour reflections over Vembanad Lake.</li>
+          <li>• <strong>Midday (12:00 PM):</strong> Suited for a daytime canal ride or optional lakeside lunch stop (paid directly at the eatery).</li>
         </ul>
       </div>
 

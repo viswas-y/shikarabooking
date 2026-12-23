@@ -24,6 +24,7 @@ import ShikaraVsHouseboatPage from './pages/ShikaraVsHouseboatPage';
 import PolicyPages from './pages/PolicyPages';
 import RideDetailPage from './pages/RideDetailPage';
 import BoardingPointPage from './pages/BoardingPointPage';
+import AboutPage from './pages/AboutPage';
 
 import { shikaraConfig } from './config/shikaraConfig';
 import { fetchContent, FALLBACK_CONTENT } from './api';
@@ -97,6 +98,8 @@ export default function App() {
         return <FromKochiPage onNavigate={navigate} />;
       case '/shikara-vs-houseboat':
         return <ShikaraVsHouseboatPage onNavigate={navigate} />;
+      case '/about':
+        return <AboutPage onNavigate={navigate} />;
       case '/boarding-point':
         return <BoardingPointPage onNavigate={navigate} />;
       case '/booking-policy':
@@ -122,7 +125,7 @@ export default function App() {
         return (
           <main className="flex-grow">
             {/* a & b. Hero Section with clear H1 & one-line description */}
-            <Hero hero={content?.hero} />
+            <Hero hero={content?.hero} onNavigate={navigate} />
 
             {/* e & f. Ride Selector ("Select Your Ride Duration") */}
             <RideSelector onNavigate={navigate} onSelectDuration={(d) => setSelectedDuration(d)} />
@@ -138,6 +141,7 @@ export default function App() {
               <BookingWidget 
                 selectedDuration={selectedDuration} 
                 onDurationChange={(d) => setSelectedDuration(d)} 
+                onNavigate={navigate}
               />
             </section>
 
@@ -145,7 +149,7 @@ export default function App() {
             <WhyChooseUs />
 
             {/* h. How Booking Works (4 Steps) */}
-            <HowBookingWorks onBookNowClick={handleScrollToBooking} />
+            <HowBookingWorks onBookNowClick={handleScrollToBooking} onNavigate={navigate} />
 
             {/* i. What is Included List */}
             <WhatIsIncluded />

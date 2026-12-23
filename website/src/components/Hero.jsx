@@ -3,7 +3,7 @@ import { Star, Phone, ShieldCheck, ChevronDown } from 'lucide-react';
 import { shikaraConfig } from '../config/shikaraConfig';
 import { resolveImageUrl } from '../api';
 
-export default function Hero({ hero }) {
+export default function Hero({ hero, onNavigate }) {
   const bgImage = resolveImageUrl(hero?.backgroundImage) || '/images/hero-shikara.jpg';
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -142,10 +142,24 @@ export default function Hero({ hero }) {
 
         </div>
 
-        {/* 5. Short Line on Advance Payment */}
-        <p className="text-xs sm:text-sm text-amber-300 font-semibold mt-5 sm:mt-6 drop-shadow-sm flex items-center justify-center gap-1.5 select-none">
+        {/* 5. Operator Disclosure & Policy Link near booking buttons */}
+        <p className="text-xs sm:text-sm text-amber-200 font-semibold mt-5 sm:mt-6 drop-shadow-sm flex flex-wrap items-center justify-center gap-1.5 select-none">
           <ShieldCheck className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-          <span>Pay ₹1,000 advance to hold boat • Balance at jetty</span>
+          <span>
+            Rides operated by local boat owners. ₹1,000 advance confirms booking •{' '}
+            <a
+              href="/booking-policy"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('/booking-policy');
+                }
+              }}
+              className="underline text-white hover:text-emerald-200"
+            >
+              Booking, Cancellation &amp; Refund Policy
+            </a>
+          </span>
         </p>
 
       </div>
